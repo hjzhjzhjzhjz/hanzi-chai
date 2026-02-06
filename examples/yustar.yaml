@@ -1,0 +1,1147 @@
+version: '0.4'
+source: yustar
+info:
+  name: 星陈
+  author: 朱宇浩
+  version: 3.11.0-beta
+  description: |
+    十万汉字字形输入・繁简通打。
+    相似字根分九十九大类排布于二十五键。
+    方案名取自《尚书大传》之「明明上天烂然星陈」。
+analysis:
+  classifier:
+    竖钩: 5
+    竖提: 6
+    竖折: 6
+    竖弯: 6
+    竖弯钩: 6
+    竖折撇: 6
+    竖折折钩: 6
+    竖折折: 6
+    撇点: 6
+    撇折: 6
+    斜钩: 6
+  degenerator:
+    feature:
+      提: 横
+      捺: 点
+    no_cross: false
+  selector:
+    - 根少优先
+    - 结构完整
+    - 连续笔顺
+    - 能连不交
+    - 能散不连
+    - 少弱字根
+    - 取大优先
+  customize:
+    戋:
+      - '1'
+      - 戈
+    我:
+      - '3'
+      - 扌
+      - 戈
+    :
+      - 禾
+      - 戈
+    凸:
+      - '2'
+      - '1'
+      - '2'
+      - '5'
+      - '1'
+    :
+      - 耳
+      - 戈
+    隺:
+      - 冖
+      - 隹
+    两:
+      - '1'
+      - 冂
+      - 人
+      - 人
+    尨:
+      - 尤
+      - 彡
+    垂:
+      - 千
+      - 龷
+      - '1'
+    柬:
+      - 
+      - 囗
+      - 丷
+    禹:
+      - '3'
+      - 口
+      - 冂
+      - 
+    :
+      - 
+      - 
+      - 八
+    丙:
+      - '1'
+      - 冂
+      - 人
+    卞:
+      - '4'
+      - 下
+    主:
+      - '4'
+      - 王
+    再:
+      - '1'
+      - 冂
+      - 
+    乑:
+      - 亻
+      - 
+      - 
+    堇:
+      - 革
+      - 二
+    亙:
+      - '1'
+      - 
+      - '1'
+    :
+      - 二
+      - '5'
+      - 口
+      - 丄
+    㦮:
+      - 二
+      - 戈
+    严:
+      - '1'
+      - 业
+      - '3'
+    丼:
+      - 廾
+      - 亠
+    :
+      - 䒑
+      - 夫
+    匁:
+      - 勹
+      - 乂
+    :
+      - '1'
+      - 
+    :
+      - 二
+      - 儿
+    :
+      - '1'
+      - 夫
+    :
+      - 巛
+      - '1'
+    及-1:
+      - '3'
+      - '5'
+      - 又
+    重:
+      - 千
+      - 里
+    垂-1:
+      - 千
+      - 艹
+      - 二
+    㠯-1:
+      - '2'
+      - 
+      - 
+    -1:
+      - 土
+      - 
+    :
+      - 立
+      - 戈
+    畢-2:
+      - 日
+      - 艹
+      - 
+    畢-1:
+      - 日
+      - 艹
+      - 
+  weak:
+    - 
+    - 
+    - 
+form:
+  alphabet: abcdefghijklmnopqrstuvwxyz
+  mapping:
+    '1': fi
+    '2': us
+    '3': gp
+    '4': kd
+    '5': yi
+    '6': ei
+    高: ag
+    亠: at
+    木: am
+    來: al
+    㔾: aj
+    卩: aj
+    言: by
+    马: bm
+    尸: bs
+    弓: bg
+    皮: bp
+    又: bo
+    癶: bo
+    彐: bj
+    肀: bj
+    丑: bc
+    隶: bd
+    女: cn
+    冂: ck
+    见: cj
+    贝: cb
+    页: cy
+    雨: cv
+    彳: cc
+    彡: cp
+    讠: dy
+    白: db
+    爿: dq
+    臼: di
+    鬼: dg
+    甶: dg
+    向: dx
+    戶: dh
+    斤: dj
+    片: dp
+    申: ds
+    由: do
+    曲: dq
+    电: dd
+    車: dc
+    叀: dc
+    丰: df
+    至: dz
+    隹: eh
+    亻: er
+    風: ef
+    几: ej
+    母: em
+    彑: em
+    殳: es
+    尤: fo
+    尢: fo
+    手: fs
+    龵: fs
+    扌: fs
+    未: fw
+    末: fm
+    竹: gz
+    气: gq
+    乃: gn
+    廴: gy
+    十: gi
+    黑: gh
+    艮: gg
+    户: hh
+    戸: hh
+    匚: hf
+    丂: hk
+    牙: ha
+    犬: hq
+    犭: hq
+    臣: hc
+    土: ht
+    耂: ht
+    士: hs
+    龶: hs
+    走: hz
+    壴: hz
+    亍: ic
+    二: ir
+    冫: ir
+    宀: im
+    穴: ix
+    尚: is
+    龸: is
+    小: iv
+    火: ih
+    灬: ib
+    丁: jd
+    示: js
+    上: jv
+    丄: jv
+    下: jx
+    丅: jx
+    王: jw
+    日: jr
+    曰: jy
+    早: jz
+    古: jg
+    目: jm
+    且: jq
+    見: jj
+    貝: jb
+    頁: je
+    缶: jf
+    矢: ji
+    卯: km
+    纟: kj
+    了: ke
+    子: kz
+    予: kv
+    寸: kc
+    八: ka
+    入: kr
+    食: ks
+    弋: ki
+    戈: kg
+    戊: kw
+    立: kl
+    辛: kx
+    三: la
+    巛: lc
+    巜: lc
+    川: lc
+    耳: le
+    丌: lj
+    兀: lw
+    舌: ls
+    口: lv
+    鸟: mn
+    乌: mw
+    豸: mz
+    刀: md
+    刂: md
+    禾: mh
+    毛: mm
+    千: mq
+    壬: mr
+    夭: my
+    麻: ma
+    疒: mb
+    广: mg
+    鹿: ml
+    辰: mc
+    干: ng
+    甫: nf
+    厶: na
+    幺: na
+    匕: nb
+    长: nc
+    水: ns
+    氵: ns
+    糸: os
+    糹: os
+    辶: oc
+    之: oz
+    大: od
+    夫: of
+    巴: ob
+    已: oi
+    己: oj
+    巳: os
+    也: oe
+    乜: om
+    钅: oj
+    工: pg
+    酉: py
+    牛: pn
+    齒: pc
+    止: pi
+    足: pz
+    生: ps
+    西: px
+    虫: qc
+    丷: qk
+    米: qm
+    丬: qq
+    羊: qy
+    自: qi
+    身: qs
+    心: ri
+    忄: rx
+    人: re
+    合: rh
+    僉: rq
+    骨: rg
+    咼: rk
+    冎: rk
+    九: rj
+    瓦: rw
+    乂: si
+    力: sl
+    用: sy
+    面: sm
+    而: sr
+    革: sg
+    世: si
+    艹: so
+    卅: ss
+    文: te
+    方: tf
+    亥: th
+    亦: ti
+    门: tm
+    豕: ts
+    夊: tu
+    亡: tw
+    金: tj
+    业: ue
+    非: uf
+    其: uq
+    巾: uj
+    山: us
+    卜: ub
+    虎: uh
+    鹵: ul
+    瓜: ug
+    爪: uz
+    皿: um
+    罒: uw
+    舟: uo
+    髟: ub
+    長: uc
+    镸: uc
+    习: vx
+    丆: vh
+    厂: vh
+    石: vs
+    不: vu
+    甲: vj
+    里: vl
+    田: vt
+    禺: vv
+    魚: vv
+    儿: wr
+    屮: wc
+    丩: wj
+    凵: wk
+    勹: wb
+    囗: ww
+    月: wy
+    七: xi
+    车: xj
+    冖: xm
+    欠: xq
+    饣: xs
+    鱼: xv
+    夕: xx
+    衤: xy
+    阝: yf
+    : ez
+    : us
+    㐄: ak
+    : gy
+    : ls
+    : bo
+    : bo
+    : od
+    : ce
+    : dd
+    馬: wm
+    烏: dw
+    鳥: dn
+    鬥: du
+    門: dm
+    飛: yf
+    : gw
+    : uz
+    正: lz
+    : bw
+    : cv
+    : jv
+    : xv
+    :
+      element: 丷
+    䒑:
+      element: 丷
+    :
+      element: 丷
+    :
+      element: 羊
+    :
+      element: 羊
+    :
+      element: 月
+    :
+      element: 月
+    :
+      element: 勹
+    :
+      element: 勹
+    :
+      element: 屮
+    :
+      element: 彑
+    :
+      element: 彑
+    :
+      element: 亦
+    :
+      element: 亡
+    :
+      element: 豕
+    爫:
+      element: 爪
+    :
+      element: 卜
+    :
+      element: 卜
+    :
+      element: 
+    :
+      element: 小
+    :
+      element: 小
+    :
+      element: 尚
+    :
+      element: 巳
+    :
+      element: 足
+    牜:
+      element: 牛
+    :
+      element: 牛
+    朩:
+      element: 木
+    :
+      element: 木
+    :
+      element: 㐄
+    :
+      element: 㐄
+    :
+      element: 高
+    :
+      element: 高
+    :
+      element: 高
+    :
+      element: 艹
+    龷:
+      element: 艹
+    廾:
+      element: 艹
+    卝:
+      element: 艹
+    卄:
+      element: 艹
+    :
+      element: 电
+    :
+      element: 臼
+    :
+      element: 向
+    :
+      element: 向
+    :
+      element: 斤
+    :
+      element: 斤
+    :
+      element: 片
+    :
+      element: 爿
+    :
+      element: 
+    :
+      element: 竹
+    :
+      element: 竹
+    :
+      element: 竹
+    :
+      element: 乃
+    :
+      element: 丂
+    :
+      element: 丄
+    :
+      element: 八
+    :
+      element: 寸
+    :
+      element: 卯
+    :
+      element: 卯
+    :
+      element: 卯
+    :
+      element: 卯
+    :
+      element: 卯
+    :
+      element: 纟
+    :
+      element: 冖
+    :
+      element: 冖
+    :
+      element: 冖
+    :
+      element: 七
+    :
+      element: 冂
+    :
+      element: 冂
+    :
+      element: 彡
+    :
+      element: 彡
+    :
+      element: 彡
+    龴:
+      element: 又
+    :
+      element: 又
+    :
+      element: 又
+    :
+      element: 尸
+    :
+      element: 尸
+    :
+      element: 彐
+    :
+      element: 水
+    氺:
+      element: 水
+    :
+      element: 水
+    :
+      element: 干
+    :
+      element: 鹿
+    :
+      element: 辰
+    :
+      element: 鸟
+    :
+      element: 二
+    :
+      element: 二
+    :
+      element: 匕
+    :
+      element: 匕
+    :
+      element: 几
+    :
+      element: 儿
+    :
+      element: 卩
+    :
+      element: 儿
+    :
+      element: 丬
+    :
+      element: 七
+    :
+      element: 小
+    :
+      element: 八
+    :
+      element: 人
+    :
+      element: 止
+    :
+      element: 力
+    :
+      element: 母
+    :
+      element: 大
+    :
+      element: 卅
+    :
+      element: 彐
+    :
+      element: 彐
+    :
+      element: 日
+    :
+      element: 月
+    :
+      element: 王
+    :
+      element: 土
+    :
+      element: 㐄
+    :
+      element: 冂
+    :
+      element: 雨
+    :
+      element: 氵
+    :
+      element: 氵
+    :
+      element: 氵
+    :
+      element: 舌
+    :
+      element: 八
+    :
+      element: 車
+    :
+      element: 八
+    礻:
+      element: 示
+    :
+      element: 车
+    :
+      element: 
+    :
+      element: 臣
+    :
+      element: 亻
+    :
+      element: 用
+    :
+      element: 禾
+    :
+      element: 尸
+    :
+      element: 电
+    :
+      element: 爿
+    :
+      element: 小
+    攵:
+      element: 夊
+    :
+      element: 匚
+    䶹:
+      element: 屮
+    :
+      element: 鬼
+    :
+      element: 月
+    :
+      element: 且
+    :
+      element: 十
+    :
+      element: 
+    :
+      element: 辛
+    :
+      element: 乂
+    :
+      element: 鹿
+    :
+      element: 丰
+    丱:
+      element: 丩
+    :
+      element: 八
+    :
+      element: 木
+    冊:
+      element: 
+    襾:
+      element: 西
+    覀:
+      element: 西
+    龰:
+      element: 止
+    :
+      element: 鳥
+    卌:
+      element: 卅
+    :
+      element: 臣
+    :
+      element: 臣
+    :
+      element: 艹
+    :
+      element: 
+    :
+      element: 千
+    尙:
+      element: 尚
+    :
+      element: 卜
+    :
+      element: 月
+    飠:
+      element: 食
+    :
+      element: 食
+    :
+      element: 馬
+    :
+      element: 彳
+    :
+      element: 士
+    :
+      element: 彐
+    :
+      element: 虎
+    虍:
+      element: 虎
+    :
+      element: 羊
+    :
+      element: 日
+    :
+      element: 
+    :
+      element: 八
+    :
+      element: 
+    :
+      element: 勹
+    :
+      element: 水
+    孑:
+      element: 子
+    :
+      element: 彐
+    :
+      element: 彐
+    :
+      element: 冂
+    :
+      element: 艮
+    :
+      element: 儿
+    釒:
+      element: 金
+    :
+      element: 
+    :
+      element: 戈
+    :
+      element: 丌
+    :
+      element: 丩
+    :
+      element: 卅
+    :
+      element: 夕
+    :
+      element: 
+    :
+      element: 忄
+    :
+      element: 米
+    :
+      element: 
+    :
+      element: 合
+    :
+      element: 合
+    :
+      element: 片
+    :
+      element: 爿
+  mapping_type: 2
+  mapping_space: {}
+encoder:
+  max_length: 4
+  select_keys:
+    - _
+    - ;
+  sources:
+    s0:
+      object: null
+      next: s1
+    s1:
+      object: {type: 字根, rootIndex: 1}
+      index: 0
+      next: c0
+    s2:
+      object: {type: 字根, rootIndex: 2}
+      index: 0
+      next: c1
+    s3:
+      object: {type: 字根, rootIndex: 1}
+      index: 1
+      next: s6
+    s4:
+      object: {type: 字根, rootIndex: 2}
+      index: 1
+      next: s9
+    s5:
+      object: {type: 字根, rootIndex: 3}
+      index: 0
+      next: c2
+    s6:
+      object: {type: 字根, rootIndex: 1}
+      index: 1
+      next: null
+    s7:
+      object: {type: 字根, rootIndex: -1}
+      index: 0
+      next: null
+    s8:
+      object: {type: 字根, rootIndex: 3}
+      index: 1
+      next: null
+    s9:
+      object: {type: 字根, rootIndex: 1}
+      index: 1
+      next: null
+  conditions:
+    c0:
+      object: {type: 字根, rootIndex: 2}
+      operator: 存在
+      positive: s2
+      negative: s3
+    c1:
+      object: {type: 字根, rootIndex: 3}
+      operator: 存在
+      positive: s5
+      negative: s4
+    c2:
+      object: {type: 字根, rootIndex: 4}
+      operator: 存在
+      positive: s7
+      negative: s8
+  short_code:
+    - length_equal: 1
+      schemes: [{prefix: 1}, {prefix: 2, count: 1}, {prefix: 3, count: 1}]
+  rules:
+    - length_equal: 2
+      formula: AaAbBaBb
+    - length_equal: 3
+      formula: AaBaCaCb
+    - length_in_range: [4, 10]
+      formula: AaBaCaZa
+data:
+  glyph_customization:
+    熏:
+      type: compound
+      tags: [中竖截断]
+      operator: ⿱
+      operandList: [千, 黑]
+    卵:
+      type: compound
+      operator: ⿲
+      operandList: [卯, 丶, 丶]
+    克:
+      type: compound
+      tags: []
+      operator: ⿱
+      operandList: [古, 儿]
+    孑:
+      type: compound
+      operator: ⿻
+      operandList: [了, 一]
+    㐫:
+      type: compound
+      operator: ⿶
+      operandList: [凵, 文]
+      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    衰:
+      type: compound
+      operator: ⿳
+      operandList: [, 一, ]
+    兕:
+      type: compound
+      operator: ⿱
+      operandList: [, 兀]
+    哀:
+      type: compound
+      operator: ⿱
+      operandList: [, ]
+    容:
+      type: compound
+      operator: ⿳
+      operandList: [穴, , 口]
+    襄:
+      type: compound
+      operator: ⿱
+      operandList: [, ]
+    :
+      type: compound
+      tags: [横向包夹]
+      operator: ⿻
+      operandList: [, 米]
+      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    胤:
+      type: compound
+      tags: [横向包夹]
+      operator: ⿻
+      operandList: [儿, ]
+      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    龠:
+      - {type: compound, operator: ⿱, operandList: [, ]}
+    衷:
+      type: compound
+      operator: ⿳
+      operandList: [, 丨, ]
+    為:
+      type: compound
+      operator: ⿻
+      operandList: [丶, ]
+    :
+      type: compound
+      operator: ⿲
+      operandList: [, , 丄]
+    :
+      type: compound
+      tags: [中竖截断]
+      operator: ⿱
+      operandList: [, 氺]
+    黃:
+      type: compound
+      operator: ⿳
+      operandList: [艹, 二, ]
+    龜:
+      type: compound
+      operator: ⿱
+      operandList: [丿, ]
+    :
+      type: compound
+      operator: ⿱
+      operandList: [二, 业]
+    :
+      type: compound
+      operator: ⿵
+      operandList: [, 一]
+      order: [{index: 0, strokes: 6}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    :
+      type: compound
+      operator: ⿹
+      operandList: [, 一]
+      order: [{index: 0, strokes: 5}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    痲:
+      type: compound
+      operator: ⿰
+      operandList: [冫, 麻]
+      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    痳:
+      type: compound
+      operator: ⿰
+      operandList: [冫, 麻]
+      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    :
+      type: compound
+      operator: ⿳
+      operandList: [龷, 冂, 山]
+    :
+      type: compound
+      operator: ⿱
+      operandList: [, 一]
+    喪:
+      type: compound
+      operator: ⿱
+      operandList: [, ]
+    :
+      - {type: compound, operator: ⿱, operandList: [, ]}
+    䘮:
+      type: compound
+      operator: ⿱
+      operandList: [, ]
+    㝐:
+      type: compound
+      operator: ⿱
+      operandList: [穴, 厶]
+    㸃:
+      type: compound
+      operator: ⿺
+      operandList: [黑, 占]
+    :
+      type: derived_component
+      source: 乍
+      strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: 横, start: [21, 94], curveList: [{command: h, parameterList: [71]}]}]
+    㧉:
+      type: compound
+      operator: ⿰
+      operandList: [扌, 气]
+    奐:
+      type: compound
+      operator: ⿱
+      operandList: [, 大]
+    烉:
+      type: compound
+      operator: ⿱
+      operandList: [, 火]
+    㐯:
+      type: compound
+      operator: ⿳
+      operandList: [, 口, 香]
+    :
+      type: compound
+      operator: ⿲
+      operandList: [止, 百, 巳]
+      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}, {index: 2, strokes: 0}]
+    裛:
+      type: compound
+      operator: ⿳
+      operandList: [, 巴, ]
+    󲜬:
+      type: spliced_component
+      operator: ⿻
+      operandList: [, 丷]
+    卿:
+      type: compound
+      tags: [横向包夹]
+      operator: ⿴
+      operandList: [卯, ]
+      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    命:
+      - {type: compound, operator: ⿱, operandList: [亼, 叩], tags: [G, H, J, 'N', K, T, V]}
+      - {type: compound, tags: [G, H, T, J, K, 'N', V], operator: ⿸, operandList: [合, 卩]}
+    垂:
+      - {type: basic_component, tags: [G, J, 'N', K, V], strokes: [{feature: 平撇, start: [84, 7], curveList: [{command: z, parameterList: [-18, 4, -40, 5, -71, 6]}]}, {feature: 横, start: [12, 28], curveList: [{command: h, parameterList: [76]}]}, {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [79]}]}, {feature: 横, start: [6, 48], curveList: [{command: h, parameterList: [88]}]}, {feature: 竖, start: [26, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 竖, start: [74, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 横, start: [11, 70], curveList: [{command: h, parameterList: [78]}]}, {feature: 横, start: [13, 90], curveList: [{command: h, parameterList: [74]}]}]}
+      - {type: basic_component, tags: [G, J, 'N', K, V], strokes: [{feature: 平撇, start: [84, 7], curveList: [{command: z, parameterList: [-18, 4, -40, 5, -71, 6]}]}, {feature: 横, start: [12, 28], curveList: [{command: h, parameterList: [76]}]}, {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [79]}]}, {feature: 横, start: [6, 48], curveList: [{command: h, parameterList: [88]}]}, {feature: 竖, start: [26, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 竖, start: [74, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 横, start: [11, 70], curveList: [{command: h, parameterList: [78]}]}, {feature: 横, start: [13, 90], curveList: [{command: h, parameterList: [74]}]}]}
+    㠯:
+      - {type: derived_component, source: , strokes: [{feature: 竖, start: [20, 20], curveList: [{command: v, parameterList: [60]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 横折, start: [20, 55], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [25]}]}, {feature: 横, start: [20, 80], curveList: [{command: h, parameterList: [60]}]}], tags: [G, J, 'N', K, T]}
+      - {type: derived_component, source: , strokes: [{feature: 竖, start: [20, 20], curveList: [{command: v, parameterList: [60]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 横折, start: [20, 55], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [25]}]}, {feature: 横, start: [20, 80], curveList: [{command: h, parameterList: [60]}]}], tags: [G, J, 'N', K, T]}
+    :
+      - {type: derived_component, source: 夂, strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 平点, start: [43, 45], curveList: [{command: z, parameterList: [6, 3, 11, 7, 15, 12]}]}, {feature: reference, index: 2}]}
+      - {type: derived_component, source: 夂, strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: 平点, start: [43, 45], curveList: [{command: z, parameterList: [6, 3, 11, 7, 15, 12]}]}]}
+    :
+      - {type: derived_component, source: 戈, strokes: [{feature: 横, start: [15, 15], curveList: [{command: h, parameterList: [30]}]}, {feature: 竖, start: [30, 5], curveList: [{command: v, parameterList: [25]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+      - {type: derived_component, source: 戈, strokes: [{feature: 横, start: [15, 15], curveList: [{command: h, parameterList: [30]}]}, {feature: 竖, start: [30, 5], curveList: [{command: v, parameterList: [25]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+    :
+      - {type: derived_component, source: 戈, strokes: [{feature: 平撇, start: [40, 13], curveList: [{command: z, parameterList: [-5, 1, -10, 3, -16, 3]}]}, {feature: reference, index: 0}, {feature: 竖, start: [33, 14], curveList: [{command: v, parameterList: [37]}]}, {feature: 撇, start: [33, 30], curveList: [{command: c, parameterList: [-3, 5, -7, 8, -15, 14]}]}, {feature: 点, start: [33, 30], curveList: [{command: c, parameterList: [3, 7, 8, 10, 13, 14]}]}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+      - {type: derived_component, source: 戈, strokes: [{feature: 平撇, start: [40, 13], curveList: [{command: z, parameterList: [-5, 1, -10, 3, -16, 3]}]}, {feature: reference, index: 0}, {feature: 竖, start: [33, 14], curveList: [{command: v, parameterList: [37]}]}, {feature: 撇, start: [33, 30], curveList: [{command: c, parameterList: [-3, 5, -7, 8, -15, 14]}]}, {feature: 点, start: [33, 30], curveList: [{command: c, parameterList: [3, 7, 8, 10, 13, 14]}]}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+    :
+      - {type: derived_component, source: 戈, strokes: [{feature: 点, start: [34, 11], curveList: [{command: c, parameterList: [1, 2, 1, 3, 1, 5]}]}, {feature: 横, start: [23, 16], curveList: [{command: h, parameterList: [20]}]}, {feature: 点, start: [27, 24], curveList: [{command: c, parameterList: [1, 3, 1, 5, 1, 6]}]}, {feature: 撇, start: [41, 24], curveList: [{command: c, parameterList: [0, 2, -1, 4, -2, 6]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+      - {type: derived_component, source: 戈, strokes: [{feature: 点, start: [34, 11], curveList: [{command: c, parameterList: [1, 2, 1, 3, 1, 5]}]}, {feature: 横, start: [23, 16], curveList: [{command: h, parameterList: [20]}]}, {feature: 点, start: [27, 24], curveList: [{command: c, parameterList: [1, 3, 1, 5, 1, 6]}]}, {feature: 撇, start: [41, 24], curveList: [{command: c, parameterList: [0, 2, -1, 4, -2, 6]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
+  repertoire:
+    :
+      unicode: 61444
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      readings: []
+      glyphs: []
+      ambiguous: false
+      name: 亙无二
+      character: {码位: 61444}
+    :
+      unicode: 61441
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      gf3001_id: null
+      ambiguous: false
+      name: 戈无一
+      glyphs: []
+      character: {码位: 61441}
+  character_set: basic
+  glyph_sources:
+    - G
+    - H
+    - T
+  transformers:
+    - from: {operator: ⿱, operandList: [吂, {operator: ⿲, operandList: [月, {id: 1}, 凡]}]}
+      to: {operator: ⿵, operandList: [, {id: 1}]}
+    - from: {operator: ⿰, operandList: [{operator: ⿱, operandList: [, {id: 1}]}, 殳]}
+      to: {operator: ⿹, operandList: [, {id: 1}]}
+    - from: {operator: ⿰, operandList: [{operator: ⿱, operandList: [, {id: 1}]}, 殳]}
+      to: {operator: ⿹, operandList: [, {id: 1}]}
+    - from: {operator: ⿲, operandList: [彳, {operator: ⿳, operandList: [山, 一, {id: 1}]}, 攵]}
+      to: {operator: ⿵, operandList: [, {id: 1}]}
+    - from: {operator: ⿲, operandList: [彳, {operator: ⿱, operandList: [山, {id: 1}]}, 攵]}
+      to: {operator: ⿵, operandList: [, {id: 1}]}

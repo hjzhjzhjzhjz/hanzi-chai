@@ -1,0 +1,942 @@
+version: '0.4'
+source: huma
+info:
+  name: 虎码
+  author: ID;Peace B
+  version: 2024.06.17
+  description: 26 键、大字集、低重码、拥有舒适手感的高性能中文输入方案
+analysis:
+  classifier:
+    横折弯钩: 6
+  degenerator:
+    feature:
+      提: 横
+      捺: 点
+    no_cross: false
+  selector:
+    - 结构完整
+    - 根少优先
+    - 能连不交
+    - 能散不连
+    - 全符笔顺
+    - 取大优先
+  customize:
+    丈:
+      - '1'
+      - 乂
+    严:
+      - '1'
+      - "\ue408"
+      - 厂
+    "\ue02c":
+      - 土
+      - 丷
+    主:
+      - '4'
+      - 王
+    亓:
+      - 二
+      - "\ue0e3"
+    产:
+      - "\ue054"
+      - 厂
+    壬:
+      - '3'
+      - 士
+    我:
+      - '3'
+      - 扌
+      - 戈
+    龹:
+      - 丷
+      - 夫
+    果:
+      - 田
+      - 木
+    禺:
+      - 田
+      - "\ue005"
+    "\ue082":
+      - 大
+      - 丷
+    "\ue067":
+      - 丷
+      - 囗
+      - "\ue03e"
+    凹:
+      - "\ue060"
+      - '1'
+    "\ue0eb":
+      - 田
+      - 十
+    勿:
+      - 勹
+      - "\ue41e"
+    "\ue00f":
+      - 牛
+      - 巾
+    垂:
+      - 千
+      - 艹
+      - 士
+    "\ue048":
+      - 肀
+      - "\ue08c"
+    "\ue052":
+      - 十
+      - 田
+      - "\ue04d"
+    重:
+      - 千
+      - 里
+    戋:
+      - '1'
+      - 戈
+    "\ue053":
+      - 耳
+      - 戈
+    "\ue08a":
+      - 禾
+      - 戈
+    甩:
+      - 用
+      - '5'
+form:
+  alphabet: qwertyuiopasdfghjklzxcvbnm
+  mapping:
+    '1': fi
+    '2': gs
+    '3': tp
+    '4': id
+    '5': ae
+    '6': ai
+    疒: ab
+    丁: ad
+    丰: af
+    缶: af
+    鬼: ag
+    六: al
+    耒: al
+    门: am
+    皿: am
+    片: ap
+    舌: as
+    未: aw
+    弓: bg
+    乂: bi
+    彐: bj
+    "\ue057": bk
+    卵: bl
+    卯: bm
+    面: bm
+    女: bn
+    氏: bs
+    聿: bv
+    云: by
+    不: cb
+    虫: cc
+    飞: cf
+    古: cg
+    火: ch
+    支: ci
+    及: cj
+    尸: cs
+    业: cy
+    口: dk
+    里: dl
+    民: dm
+    黾: dm
+    无: du
+    由: dy
+    干: eg
+    见: ej
+    木: em
+    欠: eq
+    彡: es
+    "\ue078": et
+    穴: ex
+    也: ey
+    㡀: fb
+    辰: fc
+    骨: fg
+    且: fq
+    示: fs
+    亡: fw
+    歹: gd
+    高: gg
+    句: gj
+    士: gs
+    土: gt
+    韦: gw
+    羊: gy
+    八: hb
+    夫: hf
+    谷: hg
+    子: hi
+    夂: hi
+    攵: hp
+    壴: hu
+    心: hx
+    册: ic
+    艮: ig
+    丩: ij
+    立: il
+    舟: io
+    糸: is
+    予: iv
+    乡: ix
+    幺: iy
+    斗: jd
+    亼: ji
+    仑: jl
+    人: jr
+    豕: js
+    入: ju
+    寸: kc
+    亥: kh
+    㠯: ki
+    九: kj
+    母: km
+    水: ks
+    厶: ks
+    毋: ku
+    艹: lc
+    齿: lc
+    而: le
+    方: lf
+    廿: ln
+    千: lq
+    生: ls
+    卅: ls
+    夕: lx
+    卌: lx
+    牙: ly
+    巴: mb
+    大: md
+    二: me
+    光: mg
+    户: mh
+    豸: mi
+    冂: mk
+    两: ml
+    犬: mq
+    石: ms
+    甫: nf
+    鬲: ng
+    黄: nh
+    勹: nk
+    匚: nk
+    马: nm
+    十: ns
+    戊: nu
+    王: nw
+    辛: nx
+    贝: ob
+    川: oc
+    自: oi
+    几: oj
+    日: or
+    矢: os
+    尤: oy
+    长: pc
+    刀: pd
+    儿: pe
+    戈: pg
+    黑: ph
+    弋: pi
+    臼: pj
+    米: pm
+    鼠: ps
+    足: pu
+    行: px
+    走: pz
+    臣: qc
+    耳: qe
+    井: qj
+    老: ql
+    目: qm
+    牛: qn
+    齐: qq
+    食: qs
+    田: qt
+    非: rf
+    之: ri
+    巾: rj
+    囗: rk
+    了: rl
+    皮: rp
+    七: rq
+    殳: rs
+    竹: ru
+    瓦: rw
+    又: ry
+    屮: sc
+    各: sg
+    止: si
+    甲: sj
+    力: sl
+    尚: ss
+    言: sy
+    阝: te
+    弗: tf
+    革: tg
+    衣: ti
+    斤: tj
+    龙: tl
+    疋: ts
+    三: ts
+    雨: tv
+    用: ty
+    白: ub
+    辶: uc
+    工: ug
+    隹: ui
+    手: us
+    廴: uy
+    匕: vb
+    已: vi
+    己: vj
+    㐄: vk
+    毛: vm
+    乃: vn
+    气: vq
+    禸: vr
+    山: vs
+    巳: vs
+    文: vw
+    西: vx
+    月: vy
+    乍: wa
+    冫: wb
+    彳: wc
+    宀: wg
+    龟: wg
+    兔: wt
+    五: wu
+    鱼: wv
+    象: wx
+    页: wy
+    厂: xc
+    "\ue020": xd
+    广: xg
+    禾: xh
+    鹿: xl
+    鸟: xn
+    束: xs
+    乌: xu
+    音: xy
+    爪: ya
+    卜: yb
+    车: yc
+    瓜: yg
+    至: yi
+    曲: yq
+    四: ys
+    小: yx
+    酉: yy
+    豆: zd
+    甘: zg
+    虎: zh
+    金: zj
+    卩: zj
+    可: zk
+    麻: zm
+    身: zs
+    亠: zt
+    羽: zv
+    习: zx
+    "\ue003":
+      element: 丰
+    龶:
+      element: 丰
+    "\ue021":
+      element: 缶
+    爿:
+      element: 片
+    丬:
+      element: 片
+    "\ue012":
+      element: 片
+    "\ue0e1":
+      element: 片
+    "\ue0e0":
+      element: 片
+    "\ue0c2":
+      element: 舌
+    㐅:
+      element: 乂
+    "\ue431":
+      element: 彐
+    "\ue432":
+      element: 彐
+    彑:
+      element: 彐
+    "\ue0b4":
+      element: 彐
+    "\ue40c":
+      element: "\ue057"
+    "\ue8d9":
+      element: 卯
+    肀:
+      element: 聿
+    "\ue06d":
+      element: 聿
+    "\ue06e":
+      element: 聿
+    "\ue00a":
+      element: 云
+    "\uf000":
+      element: 聿
+    "\ue0c1":
+      element: 虫
+    "\ue42f":
+      element: 火
+    "\ue430":
+      element: 火
+    "\ue408":
+      element: 火
+    "\ue42e":
+      element: 火
+    灬:
+      element: 火
+    "\ue031":
+      element: 尸
+    "\ue06b":
+      element: 尸
+    旡:
+      element: 无
+    朩:
+      element: 木
+    "\ue41e":
+      element: 彡
+    冎:
+      element: 骨
+    礻:
+      element: 示
+    亾:
+      element: 亡
+    歺:
+      element: 歹
+    "\ue098":
+      element: 歹
+    "\ue0ac":
+      element: 高
+    "\ue006":
+      element: 高
+    "\ue804":
+      element: 高
+    "\ue093":
+      element: 羊
+    "\ue042":
+      element: 羊
+    "\ue016":
+      element: 羊
+    芈:
+      element: 羊
+    丷:
+      element: 八
+    "\ue446":
+      element: 八
+    䒑:
+      element: 八
+    "\ue450":
+      element: 八
+    癶:
+      element: 八
+    "\ue09b":
+      element: 八
+    "\ue948":
+      element: 谷
+    夊:
+      element: 夂
+    攴:
+      element: 攵
+    忄:
+      element: 心
+    "\ue051":
+      element: 心
+    "\ue055":
+      element: 册
+    "\ue44d":
+      element: 册
+    "\ue01c":
+      element: 艮
+    "\ue054":
+      element: 立
+    纟:
+      element: 糸
+    亽:
+      element: 亼
+    侖:
+      element: 仑
+    亻:
+      element: 人
+    "\ue420":
+      element: 豕
+    氵:
+      element: 水
+    "\ue42d":
+      element: 水
+    "\ue8e2":
+      element: 水
+    氺:
+      element: 水
+    "\ue059":
+      element: 水
+    "\ue0d9":
+      element: 水
+    龴:
+      element: 厶
+    "\ue04d":
+      element: 厶
+    毌:
+      element: 毋
+    廾:
+      element: 艹
+    丌:
+      element: 艹
+    艸:
+      element: 艹
+    龷:
+      element: 廿
+    "\ue050":
+      element: 卅
+    戶:
+      element: 户
+    凵:
+      element: 冂
+    "\ue02a":
+      element: 冂
+    "\ue060":
+      element: 冂
+    犭:
+      element: 犬
+    "\ue007":
+      element: 匚
+    "\ue009":
+      element: 匚
+    "\ue068":
+      element: 十
+    "\ue413":
+      element: 十
+    "\ue0ad":
+      element: 戊
+    戉:
+      element: 戊
+    "\ue0c9":
+      element: 辛
+    "\ue43d":
+      element: 人
+    "\ue448":
+      element: 川
+    "\ue07f":
+      element: 川
+    巛:
+      element: 川
+    巜:
+      element: 川
+    "\ue0d6":
+      element: 几
+    曰:
+      element: 日
+    "\ue00c":
+      element: 日
+    "\ue070":
+      element: 日
+    尢:
+      element: 尤
+    镸:
+      element: 长
+    "\ue001":
+      element: 刀
+    刂:
+      element: 刀
+    "\ue044":
+      element: 刀
+    "\ue0e3":
+      element: 刀
+    "\ue427":
+      element: 刀
+    "\ue089":
+      element: 刀
+    "\ue0de":
+      element: 刀
+    "\ue424":
+      element: 儿
+    "\ue03f":
+      element: 戈
+    "\ue421":
+      element: 臼
+    "\ue0d8":
+      element: 米
+    "\ue959":
+      element: 鼠
+    "\ue0c6":
+      element: 足
+    "\ue0d5":
+      element: 臣
+    "\uf001":
+      element: 井
+    耂:
+      element: 老
+    "\ue099":
+      element: 目
+    牜:
+      element: 牛
+    "\ue029":
+      element: 牛
+    饣:
+      element: 食
+    "\ue416":
+      element: 七
+    "\ue09e":
+      element: 竹
+    "\ue014":
+      element: 竹
+    "\ue434":
+      element: 又
+    䶹:
+      element: 屮
+    "\ue04e":
+      element: 屮
+    "\ue092":
+      element: 屮
+    "\ue437":
+      element: 止
+    "\ue073":
+      element: 止
+    龰:
+      element: 止
+    "\ue401":
+      element: 力
+    "\ue0c3":
+      element: 尚
+    龸:
+      element: 尚
+    讠:
+      element: 言
+    "\ue04a":
+      element: 弗
+    "\ue036":
+      element: 弗
+    衤:
+      element: 衣
+    "\ue0b7":
+      element: 衣
+    "\ue422":
+      element: 衣
+    "\ue07e":
+      element: 衣
+    "\ue400":
+      element: 斤
+    "\ue03a":
+      element: 疋
+    "\ue091":
+      element: 疋
+    "\ue0d0":
+      element: 雨
+    "\ue08c":
+      element: 用
+    扌:
+      element: 手
+    龵:
+      element: 手
+    "\uf002":
+      element: 手
+    "\ue002":
+      element: 手
+    "\ue410":
+      element: 手
+    "\ue011":
+      element: 匕
+    "\ue079":
+      element: 匕
+    "\ue44f":
+      element: 匕
+    "\ue411":
+      element: 㐄
+    "\ue05d":
+      element: 乃
+    "\ue005":
+      element: 禸
+    覀:
+      element: 西
+    "\ue0d2":
+      element: 月
+    "\ue988":
+      element: 月
+    "\ue034":
+      element: 月
+    "\ue083":
+      element: 月
+    "\ue088":
+      element: 冫
+    "\ue00d":
+      element: 冫
+    亍:
+      element: 彳
+    冖:
+      element: 宀
+    "\ue010":
+      element: 兔
+    頁:
+      element: 页
+    "\ue024":
+      element: 厂
+    "\ue0bc":
+      element: "\ue020"
+    "\ue423":
+      element: "\ue020"
+    "\ue40e":
+      element: 禾
+    "\ue0da":
+      element: 鸟
+    爫:
+      element: 爪
+    "\ue018":
+      element: 卜
+    "\ue0c8":
+      element: 车
+    車:
+      element: 车
+    罒:
+      element: 四
+    "\ue03e":
+      element: 小
+    "\ue06c":
+      element: 小
+    "\ue442":
+      element: 小
+    "\ue096":
+      element: 甘
+    虍:
+      element: 虎
+    钅:
+      element: 金
+    "\ue0cf":
+      element: 金
+    "\ue0b2":
+      element: 卩
+    㔾:
+      element: 卩
+    㐆:
+      element: 身
+    "\ue44b":
+      element: 禾
+    "\ue80a":
+      element: 衣
+    "\ue43a":
+      element: 土
+    "\ue04c":
+      element: 木
+    "\ue043":
+      element: 大
+    "\ue98e":
+      element: 页
+    "\uf004":
+      element: 水
+    "\ue9f0":
+      element: 鱼
+    "\ue838":
+      element: 鹿
+    "\ue451":
+      element: 止
+    "\ue102":
+      element: 王
+    "\ue439":
+      element: 冂
+  mapping_type: 2
+encoder:
+  max_length: 4
+  auto_select_length: 4
+  select_keys:
+    - _
+    - ;
+  sources:
+    s0:
+      object: null
+      next: s1
+    s1:
+      object: {type: 字根, rootIndex: 1}
+      index: 0
+      next: c0
+    s2:
+      object: {type: 字根, rootIndex: 2}
+      index: 0
+      next: c1
+    s3:
+      object: {type: 字根, rootIndex: 1}
+      index: 1
+      next: null
+    s4:
+      object: {type: 字根, rootIndex: 2}
+      index: 1
+      next: null
+    s5:
+      object: {type: 字根, rootIndex: 3}
+      index: 0
+      next: c2
+    s6:
+      object: {type: 字根, rootIndex: -1}
+      index: 0
+      next: null
+    s7:
+      object: {type: 字根, rootIndex: 3}
+      index: 1
+      next: null
+  conditions:
+    c0:
+      object: {type: 字根, rootIndex: 2}
+      operator: 存在
+      positive: s2
+      negative: s3
+    c1:
+      object: {type: 字根, rootIndex: 3}
+      operator: 存在
+      positive: s5
+      negative: s4
+    c2:
+      object: {type: 字根, rootIndex: 4}
+      operator: 存在
+      positive: s6
+      negative: s7
+  short_code:
+    - length_equal: 1
+      schemes: [{prefix: 1}, {prefix: 2, count: 1}, {prefix: 3, count: 1}]
+  rules:
+    - length_equal: 2
+      formula: AaAbBaBb
+    - length_equal: 3
+      formula: AaBaCaCb
+    - length_in_range: [4, 10]
+      formula: AaBaCaZa
+data:
+  character_set: gb2312
+  repertoire:
+    "\uf000":
+      unicode: 61440
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      readings: []
+      glyphs: [{type: derived_component, source: 事, strokes: [{feature: reference, index: 4}, {feature: reference, index: 5}, {feature: reference, index: 6}, {feature: reference, index: 7}]}]
+      ambiguous: false
+      name: 事字底
+    "\uf001":
+      unicode: 61441
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      readings: []
+      glyphs: [{type: derived_component, source: "\ue415", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}]
+      ambiguous: false
+      name: 寒字腰无横
+    "\uf002":
+      unicode: 61442
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      readings: []
+      glyphs: [{type: derived_component, source: "\ue075", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}]
+      ambiguous: false
+      name: 段字旁无横
+    "\uf004":
+      unicode: 61444
+      tygf: 0
+      gb2312: 0
+      gf0014_id: null
+      readings: []
+      glyphs: [{type: derived_component, source: 乑, strokes: [{feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: reference, index: 4}, {feature: reference, index: 5}]}]
+      ambiguous: false
+      name: 乑无撇
+  glyph_customization:
+    丝:
+      type: compound
+      operator: ⿰
+      operandList: [纟, 纟]
+    具:
+      type: compound
+      tags: [兴字底]
+      operator: ⿱
+      operandList: ["\ue099", "\ue450"]
+    兰:
+      type: compound
+      operator: ⿱
+      operandList: [丷, 三]
+      tags: []
+    兴:
+      type: compound
+      tags: [兴字底]
+      operator: ⿱
+      operandList: ["\ue42d", "\ue450"]
+    兵:
+      type: compound
+      operator: ⿱
+      operandList: ["\ue400", "\ue450"]
+    其:
+      type: compound
+      operator: ⿱
+      operandList: ["\ue096", "\ue450"]
+    典:
+      type: compound
+      tags: [兴字底]
+      operator: ⿱
+      operandList: ["\ue44d", "\ue450"]
+    卿:
+      type: compound
+      tags: [横向包夹]
+      operator: ⿴
+      operandList: [卯, "\ue01c"]
+      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    "\ue022":
+      type: compound
+      operator: ⿱
+      operandList: ["\uf001", "\ue450"]
+    章:
+      type: compound
+      operator: ⿱
+      operandList: [音, 十]
+    熏:
+      type: compound
+      tags: [中竖截断]
+      operator: ⿱
+      operandList: [千, 黑]
+    "\ue0a5":
+      type: compound
+      tags: [戈部截断]
+      operator: ⿰
+      operandList: ["\ue81f", 戈]
+    "\ue9d0":
+      type: compound
+      tags: [横向包夹]
+      operator: ⿴
+      operandList: ["\ue0e3", 米]
+      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    隺:
+      type: compound
+      operator: ⿻
+      operandList: [冖, 隹]
+      tags: [笔画搭挂]
+    真:
+      type: compound
+      operator: ⿳
+      operandList: [十, "\ue099", "\ue450"]
+    胤:
+      type: compound
+      tags: [横向包夹]
+      operator: ⿴
+      operandList: [儿, "\ue99d"]
+      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
+    舆:
+      type: compound
+      tags: [兴字底]
+      operator: ⿱
+      operandList: ["\ue867", "\ue450"]
+    龠:
+      type: compound
+      operator: ⿴
+      operandList: [侖, "\ue0e4"]
+    孑:
+      type: compound
+      operator: ⿻
+      operandList: [了, 一]

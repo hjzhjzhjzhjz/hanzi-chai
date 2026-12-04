@@ -998,7 +998,7 @@ export const ElementInsightsDialog = ({
       zIndex={1100}
       // 换口径时要重算，给个最小高度，免得窗口先塌下去再弹回来
       styles={{
-        content: { position: "relative" },
+        wrapper: { position: "relative" },
         body: { maxHeight: 窗高, overflow: "auto", minHeight: 240 },
       }}
     >

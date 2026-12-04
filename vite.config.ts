@@ -90,11 +90,7 @@ export default defineConfig(({ mode, command }) => {
         },
       },
     },
-    esbuild: {
-      supported: {
-        "top-level-await": true,
-      },
-    },
+
     define: {
       APP_VERSION: JSON.stringify(APP_VERSION),
       "import.meta.env.APP_VERSION": JSON.stringify(APP_VERSION),

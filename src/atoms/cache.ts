@@ -122,8 +122,9 @@ export const 自定义分析数据库 = new MiniDb<自定义分析>({ name: "自
 
 export const 码表数据库 = new MiniDb<码表条目[]>({ name: "码表" });
 
-export const 原始词典原子 = atom((get) => {
-  return get(用户原始词典原子) ?? get(默认原始词典原子);
+export const 原始词典原子 = atom((get): 原始词典 => {
+  // jotai 3 下 jotai-minidb 的 item() 推断成 {}，显式收回类型
+  return (get(用户原始词典原子) as 原始词典 | undefined) ?? get(默认原始词典原子);
 });
 
 export const 词典原子 = atom((get) => {

@@ -955,7 +955,7 @@ function SingleMetricTable({
       ),
     [投影, type, partialMetric],
   );
-  const 当量映射 = useAtomValue(当量映射原子);
+  const 当量映射 = useAtomValue(当量映射原子) as Map<string, number>;
   const 分层当量 = useMemo(
     () => 计算分层当量(投影, type, partialMetric.tiers ?? [], 当量映射),
     [投影, type, partialMetric, 当量映射],

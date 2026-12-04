@@ -3,6 +3,8 @@ import type { ColumnsType } from "antd/es/table";
 import { type 字根, type 拆分方式与评价, 部件 } from "hanzi-chai";
 import { useAddAtom, 自定义拆分原子 } from "~/atoms";
 import { BoxedElementWithTooltip } from "./Utils";
+import { 全角无色空格连接 } from "~/components/组间分隔";
+
 
 export default function ResultDetail({
   glyph,
@@ -47,7 +49,7 @@ export default function ResultDetail({
       title: key,
       key,
       render: (_, { 评价 }) => {
-        return <span>{评价.get(key)?.join(", ")}</span>;
+        return <span>{全角无色空格连接(评价.get(key) ?? [])}</span>;
       },
     });
   }
@@ -76,7 +78,13 @@ export default function ResultDetail({
         {[...map].map(([s, v]) => (
           <Space key={s.获取名称()}>
             <BoxedElementWithTooltip element={s instanceof 部件 ? s.字符 : s} />
-            <span>{v.map((ar) => `(${ar.join(", ")})`).join(" ")}</span>
+            <span>
+              {全角无色空格连接(
+                v.map((ar, i) => (
+                  <span key={i}>({全角无色空格连接(ar)})</span>
+                )),
+              )}
+            </span>
           </Space>
         ))}
       </Flex>

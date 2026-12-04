@@ -29,6 +29,7 @@ import {
   字母表原子,
   最大码长原子,
 } from "~/atoms";
+import { 全角无色空格连接 } from "~/components/组间分隔";
 import KeySelect from "~/components/KeySelect";
 import {
   CodePositionDisplay,
@@ -128,6 +129,7 @@ const AnalyzerConfig = ({
           name="type"
           label="类型"
           width="xs"
+          allowClear={false}
           options={[
             { label: "全部", value: "all" },
             { label: "一字词", value: "single" },
@@ -205,7 +207,7 @@ const MultiDistribution = ({ init }: { init: AnalyzerForm }) => {
       title: "对象",
       dataIndex: "items",
       key: "items",
-      render: (items) => items.join("、"),
+      render: (items) => <>{全角无色空格连接(items)}</>,
     },
   ];
 
@@ -281,7 +283,9 @@ const UnaryDistribution = ({ init }: { init: AnalyzerForm }) => {
       key: `density-${i}`,
       render: (items: Set<string>[]) => (
         <Popover
-          content={<div className="max-w-100">{[...items[i]!].join("、")}</div>}
+          content={
+            <div className="max-w-100">{全角无色空格连接([...items[i]!])}</div>
+          }
         >
           <span>{items[i]?.size ?? 0}</span>
         </Popover>
@@ -406,14 +410,14 @@ const MarginalFirstOrderDuplication = () => {
       </Flex>
       <Typography.Paragraph>
         将增加重码：
-        {[...szAfter].filter((x) => !szBefore.has(x)).join("、")}
+        {全角无色空格连接([...szAfter].filter((x) => !szBefore.has(x)))}
       </Typography.Paragraph>
     </>
   );
 };
 
 export default function Statistics() {
-  useChaifenTitle("统计");
+  useChaifenTitle("统计一");
   const maxLength = useAtomValue(最大码长原子);
   return (
     <Flex vertical gap="middle">

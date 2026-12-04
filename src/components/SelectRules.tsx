@@ -26,11 +26,13 @@ export default function SelectRules() {
         <ProFormSelect
           name="max_length"
           label="最大码长"
+          allowClear={false}
           options={多字词长度列表}
         />
         <ProFormSelect
           name="auto_select_length"
           label="顶屏码长"
+          allowClear={false}
           options={多字词长度列表}
         />
         <ProFormText name="auto_select_pattern" label="顶屏模式" />

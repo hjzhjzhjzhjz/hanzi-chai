@@ -32,6 +32,7 @@ import {
   键盘原子,
 } from "~/atoms";
 import BorderItem from "./BorderItem";
+import { 刚拖完, 池拖拽入口 } from "./dragBridge";
 import { StrokesView } from "./GlyphView";
 import Item from "./Item";
 
@@ -161,6 +162,10 @@ export const ElementDisplay = ({
   return <span {...rest}>{element.获取名称()}</span>;
 };
 
+/**
+ * 私用区字根的图形由 StrokesView 负责画，那里已经带了 memo：
+ * 字没变时父组件重渲染不会重建笔画对象、也不会重画 SVG。
+ */
 export const CharacterDisplay = ({
   character,
   ...rest
@@ -227,7 +232,14 @@ export const BoxedElementWithTooltip = ({ element }: { element: 元素 }) => {
   return core;
 };
 
-export const CharacterWithTooltip = ({ element }: { element: 元素 }) => {
+export const CharacterWithTooltip = ({
+  element,
+  可拖拽,
+}: {
+  element: 元素;
+  /** 元素页左侧的字根框：按住可以直接拖到右边的映射区，框里这一个不会消失。 */
+  可拖拽?: boolean;
+}) => {
   const keyboard = useAtomValue(键盘原子);
   const { mapping } = keyboard;
   const [currentElement, setElement] = useAtom(当前元素原子);
@@ -248,9 +260,20 @@ export const CharacterWithTooltip = ({ element }: { element: 元素 }) => {
     );
   const core = (
     <Item
-      onClick={() =>
-        setElement(element === currentElement ? undefined : element)
+      onClick={() => {
+        // 拖完这一下浏览器还会补一个 click，别顺手把选中项改了
+        if (可拖拽 && 刚拖完()) return;
+        setElement(element === currentElement ? undefined : element);
+      }}
+      onPointerDown={
+        可拖拽
+          ? (event) => {
+              if (event.button !== 0) return;
+              池拖拽入口.开始?.(element.获取名称(), event.nativeEvent);
+            }
+          : undefined
       }
+      style={可拖拽 ? { cursor: "grab", touchAction: "none" } : undefined}
       type={type}
     >
       {text}

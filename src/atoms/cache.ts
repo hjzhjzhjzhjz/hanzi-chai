@@ -67,7 +67,14 @@ import {
   键盘原子,
   默认目标原子,
 } from ".";
-import { 位置原子, 配置原子 } from "./config";
+import { 位置原子, 方案序列号原子, 配置原子 } from "./config";
+import {
+  查母数据,
+  记母数据,
+  母数据落盘,
+  读盘上母数据,
+  结果签名,
+} from "~/母数据";
 
 // 服务器资源
 
@@ -105,6 +112,11 @@ export const 用户键位分布目标原子 =
 const 用户当量映射数据库 = new MiniDb<当量映射>({ name: "当量映射" });
 
 export const 用户当量映射原子 = 用户当量映射数据库.item("user_equivalence");
+
+/** 引擎实际使用的当量映射：用户自定义优先，否则用默认。 */
+export const 当量映射原子 = atom(
+  (get) => get(用户当量映射原子) ?? get(默认当量原子),
+);
 
 export const 自定义分析数据库 = new MiniDb<自定义分析>({ name: "自定义分析" });
 
@@ -259,9 +271,10 @@ export const 全部合法元素原子 = atom((get) => {
   const 如字符列表 = get(如按笔顺排序字符原子);
   if (!如字符列表.ok) return 如字符列表;
   const 字符列表 = 如字符列表.value;
-  return ok(
+  const 结果 = ok(
     计算全部合法元素与元素映射(字符列表, 分类器, 拼音元素映射, 自定义元素映射),
   );
+  return 结果;
 });
 
 export const 当前元素原子 = atom<元素 | undefined>(undefined);
@@ -287,6 +300,19 @@ export const 强类型决策原子 = atom(
     set(决策原子, 序列化强类型决策(action));
   },
 );
+
+/**
+ * 母数据的签名：方案 + 每个字根的落位 + 影响数值的配置。
+ * 任何一处变（搬字根、改词规则、改码表）签名就变，绝不误用旧数据。
+ */
+export const 母数据签名原子 = atom((get) => {
+  const 决策 = get(强类型决策原子);
+  return 结果签名(
+    get(方案序列号原子),
+    get(配置原子),
+    决策.ok ? 决策.value : null,
+  );
+});
 
 export const 强类型决策空间原子 = atom(
   (get) => {
@@ -377,7 +403,8 @@ export const 如字形分析结果原子 = atom((get) => {
   const 字形分析配置 = get(字形分析配置原子);
   if (!字形分析配置.ok) return 字形分析配置;
   const 汉字集合 = get(汉字集合原子);
-  return 如字库.value.分析(字形分析配置.value, 汉字集合);
+  const 结果 = 如字库.value.分析(字形分析配置.value, 汉字集合);
+  return 结果;
 });
 
 export const 如动态字形分析结果原子 = atom((get) => {
@@ -421,6 +448,9 @@ export const 组装配置原子 = atom((get) => {
 });
 
 export const 如组装结果原子 = atom((get) => {
+  // 母数据命中：联合条目逐条就含组装条目的全部字段，直接当组装结果用
+  const 母 = 查母数据(get(母数据签名原子));
+  if (母?.联合) return ok(母.联合);
   const 拼音分析结果 = get(拼音分析结果原子);
   const 如字形分析结果 = get(如字形分析结果原子);
   if (!如字形分析结果.ok) return 如字形分析结果;
@@ -432,12 +462,19 @@ export const 如组装结果原子 = atom((get) => {
 });
 
 export const 如带归并组装结果原子 = atom((get) => {
-  const 如组装结果 = get(如组装结果原子);
-  if (!如组装结果.ok) return 如组装结果;
+  const 母 = 查母数据(get(母数据签名原子));
+  let 来源: 组装条目[];
+  if (母?.联合) {
+    来源 = 母.联合;
+  } else {
+    const 如组装结果 = get(如组装结果原子);
+    if (!如组装结果.ok) return 如组装结果;
+    来源 = 如组装结果.value;
+  }
   const 决策与决策空间 = get(强类型决策与决策空间原子);
   if (!决策与决策空间.ok) return 决策与决策空间;
   const 带归并组装结果: 组装条目[] = [];
-  for (const 条目 of 如组装结果.value) {
+  for (const 条目 of 来源) {
     const 新元素序列: 强类型元素位或编码[] = [];
     for (const 码位 of 条目.元素序列.元素序列) {
       if (typeof 码位 === "string") {
@@ -525,6 +562,19 @@ type 序列化组装结果 = {
 
 export const 如导出组装结果原子 = atom((get) => {
   const 序列化词列表: 序列化组装结果[] = [];
+  // 母数据命中：联合条目里已含词、元素序列、频率，不必再组装一遍
+  const 母 = 查母数据(get(母数据签名原子));
+  if (母?.联合) {
+    for (const x of 母.联合)
+      序列化词列表.push({
+        词: x.词.map((v) => v.获取名称()).join(""),
+        全部元素序列: [
+          { 元素序列: x.元素序列.元素序列.map(下转换), 条件列表: [] },
+        ],
+        频率: x.频率,
+      });
+    return ok(序列化词列表);
+  }
   const 词列表 = get(如组装结果与优先简码原子);
   if (!词列表.ok) return 词列表;
   词列表.value.forEach((x) => {
@@ -566,15 +616,29 @@ export const 如前端输入原子 = atom((get) => {
     : get(如导出组装结果原子);
   if (!序列化词列表.ok) return 序列化词列表;
 
-  return ok({
+  const 结果 = ok({
     配置,
     词列表: 序列化词列表.value,
     原始键位分布信息: get(用户键位分布目标原子) ?? get(默认键位分布目标原子),
     原始当量信息: get(用户当量映射原子) ?? get(默认当量原子),
   });
+  return 结果;
 });
 
 export const 如编码结果原子 = atom(async (get) => {
+  const 签名 = get(母数据签名原子);
+  const 母 = 查母数据(签名);
+  // 母数据里联合和评估都有：编码结果可由联合逐条重建，不必再跑引擎
+  if (母?.联合 && 母.评估) {
+    const 编码结果: 编码结果 = 母.联合.map((条) => ({
+      词: 条.词.map((x) => x.获取名称()).join(""),
+      全码: 条.全码,
+      全码排名: 条.全码排名,
+      简码: 条.简码,
+      简码排名: 条.简码排名,
+    }));
+    return ok([编码结果, 母.评估] as [编码结果, Metric]);
+  }
   const 默认目标 = get(默认目标原子);
   const 如前端输入 = get(如前端输入原子);
   if (!如前端输入.ok) return 如前端输入;
@@ -582,17 +646,34 @@ export const 如编码结果原子 = atom(async (get) => {
     如前端输入.value,
     默认目标,
   ]);
+  // 评估指标只有几 KB，先记下：统计页只要它，不必等联合结果
+  记母数据(签名, { 评估: result[1] });
   return ok(result);
 });
 
 export interface 联合条目 extends 组装条目, Omit<编码条目, "词"> {}
 
 export const 联合结果原子 = atom(async (get) => {
+  const 签名 = get(母数据签名原子);
+  const 有 = 查母数据(签名);
+  if (有?.联合) return ok(有.联合);
+
+  // 内存里没有就翻「用户数据」目录：上次开机算过的也许还在盘上
+  const 方案 = get(方案序列号原子);
+  const 配置 = get(配置原子);
+  const 方案名 =
+    ((配置 as { info?: { name?: string } }).info?.name ?? "").trim() || 方案;
+  const 如元素 = get(全部合法元素原子);
+  if (如元素.ok) {
+    const 盘上 = await 读盘上母数据(方案, 方案名, 签名, 如元素.value.名称映射);
+    if (盘上?.联合) return ok(盘上.联合);
+  }
+
   const 如组装结果 = get(如组装结果原子);
   if (!如组装结果.ok) return 如组装结果;
   const 如编码结果 = await get(如编码结果原子);
   if (!如编码结果.ok) return 如编码结果;
-  const [编码结果] = 如编码结果.value;
+  const [编码结果, 评估] = 如编码结果.value;
   const combined: 联合条目[] = 如组装结果.value.map((x, i) => {
     const { 词, ...rest } = 编码结果[i] ?? {
       全码: "",
@@ -605,5 +686,8 @@ export const 联合结果原子 = atom(async (get) => {
       ...rest,
     };
   });
+  // 一份母数据：联合 + 评估，四个页面和预测弹窗共用；顺手落盘
+  const 母 = 记母数据(签名, { 联合: combined, 评估 });
+  void 母数据落盘(方案, 方案名, 母);
   return ok(combined);
 });

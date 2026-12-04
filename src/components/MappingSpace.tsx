@@ -206,6 +206,7 @@ const MappingVariablesForm = () => {
             name="keys"
             label="按键范围"
             width="md"
+            allowClear={false}
             options={[...alphabet].map((x) => ({
               label: x,
               value: x,

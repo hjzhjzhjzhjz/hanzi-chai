@@ -37,6 +37,13 @@
   margin-bottom: 0;
 }
 
+/* 元素→字根洞察弹窗（选重 / 手感 / 预测）：滚动弹窗内容时固定三张表的列头 */
+.insight-dialog .ant-modal-body .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
 /* ResultSummary ProFormList 内部间距覆盖 */
 .result-summary-list .ant-pro-form-list-action {
   margin: 0;

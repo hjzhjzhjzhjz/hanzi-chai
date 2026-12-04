@@ -7,6 +7,7 @@ import OrderedListOutlined from "@ant-design/icons/OrderedListOutlined";
 import ProfileOutlined from "@ant-design/icons/ProfileOutlined";
 import RiseOutlined from "@ant-design/icons/RiseOutlined";
 import SettingOutlined from "@ant-design/icons/SettingOutlined";
+import TableOutlined from "@ant-design/icons/TableOutlined";
 import type { MenuProps } from "antd";
 import {
   Avatar,
@@ -22,7 +23,7 @@ import { Suspense, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { useAtomValue, 基本信息原子 } from "~/atoms";
 import ConfigManager from "~/components/ConfigManager";
-import { isDataReady, 预加载 } from "~/preload";
+import { isDataReady, 启动预加载 } from "~/preload";
 import { examples } from "~/templates";
 import { getCurrentId } from "~/utils";
 
@@ -33,6 +34,7 @@ const items: MenuProps["items"] = [
   { label: "拆分", key: "analysis", icon: <AppstoreOutlined /> },
   { label: "编码", key: "assembly", icon: <OrderedListOutlined /> },
   { label: "校对", key: "debug", icon: <BoldOutlined /> },
+  { label: "统计", key: "metrics", icon: <TableOutlined /> },
   { label: "统计一", key: "statistics", icon: <NumberOutlined /> },
   { label: "统计二", key: "statistics2", icon: <NumberOutlined /> },
   { label: "优化", key: "optimization", icon: <RiseOutlined /> },
@@ -53,13 +55,9 @@ const Header = ({ isCollapsed: _ }: { isCollapsed: boolean }) => {
   );
 };
 
-let _preloadPromise: Promise<void> | null = null;
-
 export function PreloadGuard({ children }: { children: React.ReactNode }) {
-  if (!isDataReady()) {
-    _preloadPromise ??= 预加载();
-    throw _preloadPromise;
-  }
+  // 直接复用路由层已经启动的预加载，不再另起一份解析
+  if (!isDataReady()) throw 启动预加载();
   return <>{children}</>;
 }
 
@@ -90,11 +88,12 @@ export default function EditorLayout() {
             placement={isCollapsed ? "right" : "bottom"}
             color="rgb(196,144,84)"
           >
-            <Link
-              to="/"
-              className={`flex flex-col items-center w-full py-4!`}
-            >
-              <Avatar shape="square" src="/icon.webp" className={`${isCollapsed ? "h-8! w-8!" : "h-12! w-12!"} shrink-0`} />
+            <Link to="/" className={`flex flex-col items-center w-full py-4!`}>
+              <Avatar
+                shape="square"
+                src="/icon.webp"
+                className={`${isCollapsed ? "h-8! w-8!" : "h-12! w-12!"} shrink-0`}
+              />
               {isCollapsed ? null : (
                 <div className="mt-4 tracking-[1px] text-[#999]!">
                   汉字自动拆分系统

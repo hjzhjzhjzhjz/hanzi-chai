@@ -63,6 +63,20 @@ export async function 预加载() {
   };
 }
 
+let _预加载承诺: Promise<void> | null = null;
+
+/**
+ * 幂等的预加载入口：允许在路由层提前启动，PreloadGuard 复用同一个承诺，
+ * 避免字库数据和页面 chunk 串行等待，也避免重复解析。
+ */
+export function 启动预加载(): Promise<void> {
+  _预加载承诺 ??= 预加载().catch((error) => {
+    _预加载承诺 = null;
+    throw error;
+  });
+  return _预加载承诺;
+}
+
 export function isDataReady() {
   return _数据 !== null;
 }

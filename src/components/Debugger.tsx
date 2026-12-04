@@ -33,6 +33,8 @@ import {
 } from "~/atoms";
 import { ElementDetail } from "~/components/Mapping";
 import { CodePositionDisplay, Uploader } from "~/components/Utils";
+import { 全角无色空格连接 } from "~/components/组间分隔";
+
 
 type 码表格式 =
   | "char_tab_code"
@@ -238,7 +240,7 @@ export default function Debugger() {
       title: "参考编码列表",
       dataIndex: "参考编码列表",
       key: "参考编码列表",
-      render: (参考编码列表) => 参考编码列表.join(", "),
+      render: (参考编码列表) => <>{全角无色空格连接(参考编码列表)}</>,
     },
   ];
 

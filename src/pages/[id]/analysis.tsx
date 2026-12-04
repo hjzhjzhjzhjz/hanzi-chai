@@ -51,6 +51,8 @@ import {
 import CharacterQuery from "~/components/CharacterQuery";
 import Degenerator from "~/components/Degenerator";
 import ResultDetail from "~/components/ResultDetail";
+import { 全角无色空格连接 } from "~/components/组间分隔";
+
 import ResultSummary from "~/components/ResultSummary";
 import Selector from "~/components/Selector";
 import {
@@ -280,9 +282,17 @@ const AnalysisResults = ({ filter }: { filter: 字符过滤器参数 }) => {
               if (last.some((x) => !是必要字根(x))) {
                 notification.warning({
                   message: "存在不合法的自定义拆分",
-                  description: `部件 ${display(部件.字符)} 的自定义拆分中包含非必要字根 ${last
-                    .filter((x) => !是必要字根(x))
-                    .join("、")}，请修改后重试`,
+                  description: (
+                    <>
+                      部件 {display(部件.字符)} 的自定义拆分中包含非必要字根
+                      {全角无色空格连接(
+                        last
+                          .filter((x) => !是必要字根(x))
+                          .map((x) => x.获取名称()),
+                      )}
+                      ，请修改后重试
+                    </>
+                  ),
                 });
                 return;
               }

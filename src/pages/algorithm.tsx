@@ -5,6 +5,8 @@ import { useState } from "react";
 import { useAtomValueUnwrapped, 如字库原子 } from "~/atoms";
 import BorderItem from "~/components/BorderItem";
 import { CharacterDisplay } from "~/components/Utils";
+import { 全角无色空格连接 } from "~/components/组间分隔";
+
 
 // interface TreeNodeData {
 //   name: string;
@@ -164,9 +166,11 @@ const DegeneratorTable = () => {
                   <BorderItem>
                     <CharacterDisplay character={name.字符} />
                   </BorderItem>
-                  {slices
-                    .map((x) => `(${record.二进制转索引(x).join(", ")})`)
-                    .join(", ")}
+                  {全角无色空格连接(
+                    slices.map((x) => (
+                      <>({全角无色空格连接(record.二进制转索引(x))})</>
+                    )),
+                  )}
                 </Space>
               );
             })}

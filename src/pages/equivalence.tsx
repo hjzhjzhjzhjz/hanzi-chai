@@ -16,6 +16,8 @@ import { useEffect, useState } from "react";
 import { get, post } from "~/api";
 import User, { getUser } from "~/components/User";
 import { DeleteButton } from "~/components/Utils";
+import { 全角无色空格连接 } from "~/components/组间分隔";
+
 import { exportJSON } from "~/utils";
 
 interface Pair {
@@ -170,7 +172,7 @@ const Key = ({ value, initial, final, timestamps, handleClick }: KeyProps) => {
   }
   return (
     <KeyWrapper $type={$type} onTouchStart={() => handleClick(value)}>
-      {labels.join(", ")}
+      {全角无色空格连接(labels)}
     </KeyWrapper>
   );
 };

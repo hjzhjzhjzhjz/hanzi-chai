@@ -93,7 +93,7 @@ export default function ElementPool({
       )}
       <Flex wrap="wrap" className="p-2 border border-black w-full">
         {range.map((x) => (
-          <CharacterWithTooltip key={JSON.stringify(x)} element={x} />
+          <CharacterWithTooltip key={JSON.stringify(x)} element={x} 可拖拽 />
         ))}
       </Flex>
       {filtered.length > pageSize && (

@@ -18,6 +18,7 @@ import { Link } from "react-router";
 import Changelog from "~/components/changelog/ChangelogDrawer";
 import Starter from "~/components/Starter";
 import User from "~/components/User";
+import 存储管理 from "~/components/存储管理";
 import { DeleteButton, Uploader } from "~/components/Utils";
 import { type Example, examples } from "~/templates";
 import { useChaifenTitle, validateConfig } from "~/utils";
@@ -220,6 +221,7 @@ export default function HomeLayout() {
           >
             GitHub
           </Button>
+          <存储管理 />
         </Flex>
         <Typography.Text>
           © 汉字自动拆分开发团队 2019 - {new Date().getFullYear()}

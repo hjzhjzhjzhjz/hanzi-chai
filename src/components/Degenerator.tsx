@@ -33,9 +33,11 @@ export default function Degenerator() {
       layout="horizontal"
       onFinish={async (values) => {
         const acc = {} as Record<笔画名称, 笔画名称>;
-        values.feature.forEach(({ from, to }) => {
+        // 只收两端都填了的行；被清空的那一行不该把 undefined 写进配置
+        for (const { from, to } of values.feature) {
+          if (!from || !to) continue;
           acc[from] = to;
-        });
+        }
         setDegenerator({ no_cross: values.no_cross, feature: acc });
         return true;
       }}

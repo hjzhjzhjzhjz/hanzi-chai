@@ -8,7 +8,7 @@ import type {
 } from "hanzi-chai";
 import { 减, 加, 笔画图形 } from "hanzi-chai";
 import type React from "react";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { memo, Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const Box = ({ children }: { children?: React.ReactNode }) => (
   <div className="border border-black aspect-square w-100 h-100 text-[398px]">
@@ -217,10 +217,14 @@ const Rectangles = ({
   );
 };
 
-const StrokesView = ({ glyph, setGlyph, displayMode }: StrokesViewProps) => {
+const StrokesView = memo(({ glyph, setGlyph, displayMode }: StrokesViewProps) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const [index, setIndex] = useState<PointIndex | null>(null);
-  const renderedGlyph = glyph.获取笔画列表().map((x) => new 笔画图形(x));
+  // 字形对象没变就别重建笔画图形：元素页一次重渲染要画几百个私用区字根
+  const renderedGlyph = useMemo(
+    () => glyph.获取笔画列表().map((x) => new 笔画图形(x)),
+    [glyph],
+  );
 
   const onMouseMove = useCallback(
     (e: MouseEvent) => {
@@ -311,7 +315,7 @@ const StrokesView = ({ glyph, setGlyph, displayMode }: StrokesViewProps) => {
       })}
     </svg>
   );
-};
+});
 
 interface FontViewProps {
   reference: string;

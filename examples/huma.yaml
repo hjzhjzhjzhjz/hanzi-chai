@@ -3,7 +3,7 @@ source: huma
 info:
   name: 虎码
   author: ID;Peace B
-  version: 2024.06.17
+  version: 2026.08.14
   description: 26 键、大字集、低重码、拥有舒适手感的高性能中文输入方案
 analysis:
   classifier:
@@ -21,6 +21,7 @@ analysis:
     - 全符笔顺
     - 取大优先
   customize:
+    字形-27304: ["\ue439", "\ue424", 子] # 觃按见的两个分部及子取根
     丈:
       - '1'
       - 乂
@@ -101,6 +102,72 @@ analysis:
     甩:
       - 用
       - '5'
+    # 按当前字形 ID 恢复虎码的共用分部取根，避免旧字段被忽略。
+    字形-0050c: ["\ue096"] # 其字头
+    字形-0053e: ["\ue44d"] # 典字头
+    字形-0343a: ["\ue42d", 八] # 兴
+    字形-04521: ["\ue400", 八] # 兵
+    字形-02622: ["\ue099", 八] # 具
+    字形-00602: [字形-f0033, 八] # 寒字腰
+    字形-0048f: [字形-f0034, "1"] # 段字旁
+    字形-03321: [丷, 三] # 兰
+    字形-7550c: [音, 十] # 章
+    字形-013a2: [纟, 纟] # 丝
+    字形-56922: [千, 黑] # 熏
+    字形-00474: [冂, 土] # 冉
+    字形-00517: ["1", 冂, 土] # 再
+    字形-48101: ["1", 白] # 百
+    字形-00284: [亼] # 合字头
+    字形-00526: [戊, "5"] # 成
+    字形-4a41a: [亼, 月, 刂] # 俞
+    字形-0832b: [立, 冖] # 帝字头
+    字形-6d100: ["1", 自] # 夏字头
+    字形-0c808: [页, 刀] # 寡字底
+    字形-0054f: [牛, 巾] # 制字旁
+    字形-12522: [牛, 巾, 刂] # 制：全局融合后保留虎码取根
+    字形-00a00: [廿, 口, 龶] # 堇
+    字形-00904: [禾, 丬, 匕] # 乘
+    字形-0064b: ["3", 糸] # 系
+    字形-0053a: [日, "5", "3"] # 曳
+    字形-0039a: ["3", 土] # 廷字心
+    字形-002d1: [了, "1"] # 孑
+    字形-04771: [儿, 幺, 月] # 胤
+    字形-01f82: [侖, 口, 口, 口] # 龠
+    字形-00705: [土, 丷, "\ue422"] # 丧
+    字形-0044f: [水] # 犀字心头
+    字形-1870e: [十, "\ue099", 八] # 真
+    字形-0481d: [禾, "1", "5", 戈] # 羲字底
+    字形-0465c: [刂, 米] # 渊字边
+    字形-0da10: [臼, 冂, "1", 口] # 璺字头无冖
+    字形-15203: [丬, 匕] # 邶字旁
+    字形-4d102: [止, 匕] # 雌字旁
+    字形-b3502: [齐, 非, "1"] # 齑
+    字形-01aaf: ["\ue421", 车] # 舆字头
+    字形-f0036: ["\ue057", 白, "\ue009", 儿] # 兜·兼容取根
+    字形-f0037: [女, 田, 力, 田, 力] # 嬲·兼容取根
+    字形-f0038: ["1", 白, 弓, 弓] # 弼·兼容取根
+    字形-f0039: [彑, 矢, 匕, 匕] # 彘·兼容取根
+    字形-f003a: [予, "3", 木, 木, 心] # 懋·兼容取根
+    字形-f003b: [八, 刀, 龵, 手] # 掰·兼容取根
+    字形-f003c: [亼, 口, 龵, 手] # 搿·兼容取根
+    字形-f003d: [乂, 乂, 木, 木, 大, 手] # 攀·兼容取根
+    字形-f003e: [文, 王, 王] # 斑·兼容取根
+    字形-f003f: [乂, 乂, 木, 木, 大] # 樊·兼容取根
+    字形-f0040: [廿, 丬, 口, 匕, 灬] # 燕·兼容取根
+    字形-f0041: [瓜, 辛, 辛] # 瓣·兼容取根
+    字形-f0042: [疒, 文, 王, 王] # 癍·兼容取根
+    字形-f0043: [竹, "\ue057", 白, "\ue009", 儿] # 篼·兼容取根
+    字形-f0044: [米, 弓, 弓] # 粥·兼容取根
+    字形-f0045: [艹, "\ue057", 白, "\ue009", 儿] # 蔸·兼容取根
+    字形-f0046: [衤, 乂, 乂, 木, 木, 大, 手] # 襻·兼容取根
+    字形-f0047: [车, 纟, 纟, 口] # 辔·兼容取根
+    字形-f0048: [刀, 辛, 辛] # 辨·兼容取根
+    字形-f0049: [讠, 辛, 辛] # 辩·兼容取根
+    字形-f004a: [纟, 辛, 辛] # 辫·兼容取根
+    字形-f004b: [讠, 隹, 隹] # 雠·兼容取根
+    字形-f004c: [米, 弓, 弓, 鬲] # 鬻·兼容取根
+    字形-f004d: [女, 廿, 丬, 口, 匕, 灬] # 嬿·兼容取根
+    字形-f004e: [予, '3', 木, 木] # 楙·兼容取根
 form:
   alphabet: qwertyuiopasdfghjklzxcvbnm
   mapping:
@@ -385,7 +452,7 @@ form:
       element: 聿
     "\ue00a":
       element: 云
-    "\uf000":
+    字形-f0032:
       element: 聿
     "\ue0c1":
       element: 虫
@@ -575,7 +642,7 @@ form:
       element: 足
     "\ue0d5":
       element: 臣
-    "\uf001":
+    字形-f0033:
       element: 井
     耂:
       element: 老
@@ -641,7 +708,7 @@ form:
       element: 手
     龵:
       element: 手
-    "\uf002":
+    字形-f0034:
       element: 手
     "\ue002":
       element: 手
@@ -733,7 +800,7 @@ form:
       element: 大
     "\ue98e":
       element: 页
-    "\uf004":
+    字形-f0035:
       element: 水
     "\ue9f0":
       element: 鱼
@@ -745,6 +812,10 @@ form:
       element: 王
     "\ue439":
       element: 冂
+    # 通规字中采用的形近根；与完整字形和切片使用同一匹配规则。
+    字形-0037a: {element: 冂} # 雋字底
+    字形-0070d: {element: 页} # 憂字头
+    字形-0011d: {element: 匕} # 横起笔匕形
   mapping_type: 2
 encoder:
   max_length: 4
@@ -811,132 +882,71 @@ encoder:
     - length_in_range: [4, 10]
       formula: AaBaCaZa
 data:
-  character_set: gb2312
-  repertoire:
-    "\uf000":
-      unicode: 61440
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 事, strokes: [{feature: reference, index: 4}, {feature: reference, index: 5}, {feature: reference, index: 6}, {feature: reference, index: 7}]}]
-      ambiguous: false
-      name: 事字底
-    "\uf001":
-      unicode: 61441
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: "\ue415", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}]
-      ambiguous: false
-      name: 寒字腰无横
-    "\uf002":
-      unicode: 61442
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: "\ue075", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}]
-      ambiguous: false
-      name: 段字旁无横
-    "\uf004":
-      unicode: 61444
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 乑, strokes: [{feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: reference, index: 4}, {feature: reference, index: 5}]}]
-      ambiguous: false
-      name: 乑无撇
-  glyph_customization:
-    丝:
-      type: compound
-      operator: ⿰
-      operandList: [纟, 纟]
-    具:
-      type: compound
-      tags: [兴字底]
-      operator: ⿱
-      operandList: ["\ue099", "\ue450"]
-    兰:
-      type: compound
-      operator: ⿱
-      operandList: [丷, 三]
-      tags: []
-    兴:
-      type: compound
-      tags: [兴字底]
-      operator: ⿱
-      operandList: ["\ue42d", "\ue450"]
-    兵:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue400", "\ue450"]
-    其:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue096", "\ue450"]
-    典:
-      type: compound
-      tags: [兴字底]
-      operator: ⿱
-      operandList: ["\ue44d", "\ue450"]
-    卿:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: [卯, "\ue01c"]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    "\ue022":
-      type: compound
-      operator: ⿱
-      operandList: ["\uf001", "\ue450"]
-    章:
-      type: compound
-      operator: ⿱
-      operandList: [音, 十]
-    熏:
-      type: compound
-      tags: [中竖截断]
-      operator: ⿱
-      operandList: [千, 黑]
-    "\ue0a5":
-      type: compound
-      tags: [戈部截断]
-      operator: ⿰
-      operandList: ["\ue81f", 戈]
-    "\ue9d0":
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: ["\ue0e3", 米]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    隺:
-      type: compound
-      operator: ⿻
-      operandList: [冖, 隹]
-      tags: [笔画搭挂]
-    真:
-      type: compound
-      operator: ⿳
-      operandList: [十, "\ue099", "\ue450"]
-    胤:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: [儿, "\ue99d"]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    舆:
-      type: compound
-      tags: [兴字底]
-      operator: ⿱
-      operandList: ["\ue867", "\ue450"]
-    龠:
-      type: compound
-      operator: ⿴
-      operandList: [侖, "\ue0e4"]
-    孑:
-      type: compound
-      operator: ⿻
-      operandList: [了, 一]
+  character_set: general
+  glyph_sources: [G]
+  # 从原字形提取实笔画，迁移旧 data.repertoire 中的四个局部字根。
+  glyphs:
+    - {id: 0xf0032, type: component, name: 事字底, strokes: [{feature: 横折, start: [14, 49], curveList: [{command: h, parameterList: [67]}, {command: v, parameterList: [28]}]}, {feature: 横, start: [5, 64], curveList: [{command: h, parameterList: [90]}]}, {feature: 横, start: [14, 77], curveList: [{command: h, parameterList: [67]}]}, {feature: 竖钩, start: [50, 4], curveList: [{command: v, parameterList: [90]}]}]}
+    - {id: 0xf0033, type: component, name: 寒字腰无横, strokes: [{feature: 横, start: [15, 24], curveList: [{command: h, parameterList: [70]}]}, {feature: 横, start: [20, 56], curveList: [{command: h, parameterList: [60]}]}, {feature: 竖, start: [39, 7], curveList: [{command: v, parameterList: [81]}]}, {feature: 竖, start: [61, 7], curveList: [{command: v, parameterList: [81]}]}]}
+    - {id: 0xf0034, type: component, name: 段字旁无横, strokes: [{feature: 平撇, start: [65, 10], curveList: [{command: z, parameterList: [-7, 3, -13, 4, -30, 5]}]}, {feature: 竖, start: [35, 15], curveList: [{command: v, parameterList: [79]}]}, {feature: 横, start: [35, 33], curveList: [{command: h, parameterList: [30]}]}, {feature: 横, start: [35, 52], curveList: [{command: h, parameterList: [30]}]}]}
+    - {id: 0xf0035, type: component, name: 乑无撇, strokes: [{feature: 竖, start: [50, 15], curveList: [{command: v, parameterList: [80]}]}, {feature: 平撇, start: [38, 35], curveList: [{command: z, parameterList: [-8, 7, -18, 12, -28, 15]}]}, {feature: 平撇, start: [38, 65], curveList: [{command: z, parameterList: [-8, 7, -18, 12, -28, 13]}]}, {feature: 平撇, start: [81, 38], curveList: [{command: z, parameterList: [-4, 3, -8, 7, -21, 12]}]}, {feature: 捺, start: [58, 43], curveList: [{command: c, parameterList: [8, 19, 18, 30, 30, 37]}]}]}
+    # 兼容取根只在方案形生效；保留实际分部与原笔顺。
+    - {id: 0xf0036, type: compound, operator: ⿱, references: [{id: 0x6a32a}, {id: 0x0014f}], name: 兜·虎码兼容取根}
+    - {id: 0xf0037, type: compound, operator: ⿰, references: [{id: 0x6610c}, {id: 0x26664}], name: 嬲·虎码兼容取根}
+    - {id: 0xf0038, type: compound, operator: ⿲, references: [{id: 0x002ca}, {id: 0x48101}, {id: 0x002ca}], name: 弼·虎码兼容取根}
+    - {id: 0xf0039, type: compound, operator: ⿱, references: [{id: 0x002ef}, {id: 0x6f301}], name: 彘·虎码兼容取根}
+    - {id: 0xf003a, type: compound, operator: ⿱, references: [{id: 0xd7911}, {id: 0x003e9}], name: 懋·虎码兼容取根}
+    - {id: 0xf003b, type: compound, operator: ⿲, references: [{id: 0x0038a}, {id: 0x0c112}, {id: 0x00385}], name: 掰·虎码兼容取根}
+    - {id: 0xf003c, type: compound, operator: ⿲, references: [{id: 0x0038a}, {id: 0x1e26b}, {id: 0x00385}], name: 搿·虎码兼容取根}
+    - {id: 0xf003d, type: compound, operator: ⿱, references: [{id: 0x25b03}, {id: 0x00385}], name: 攀·虎码兼容取根}
+    - {id: 0xf003e, type: compound, operator: ⿲, references: [{id: 0x00307}, {id: 0x003d1}, {id: 0x00307}], name: 斑·虎码兼容取根}
+    - {id: 0xf003f, type: compound, operator: ⿱, references: [{id: 0x4b7cb}, {id: 0x00227}], name: 樊·虎码兼容取根}
+    - {id: 0xf0040, type: compound, operator: ⿳, references: [{id: 0x00326}, {id: 0x1e44c}, {id: 0x003e0}], name: 燕·虎码兼容取根}
+    - {id: 0xf0041, type: compound, operator: ⿲, references: [{id: 0x08422}, {id: 0x00499}, {id: 0x08421}], name: 瓣·虎码兼容取根}
+    - {id: 0xf0042, type: compound, operator: ⿸, references: [{id: 0x004ae}, {id: 0x60773}], name: 癍·虎码兼容取根}
+    - {id: 0xf0043, type: compound, operator: ⿱, references: [{id: 0x0442b}, {id: 0x0a805}], name: 篼·虎码兼容取根}
+    - {id: 0xf0044, type: compound, operator: ⿲, references: [{id: 0x002ca}, {id: 0x00572}, {id: 0x002ca}], name: 粥·虎码兼容取根}
+    - {id: 0xf0045, type: compound, operator: ⿱, references: [{id: 0x00215}, {id: 0x0a805}], name: 蔸·虎码兼容取根}
+    - {id: 0xf0046, type: compound, operator: ⿰, references: [{id: 0x004b9}, {id: 0x40e6e}], name: 襻·虎码兼容取根}
+    - {id: 0xf0047, type: compound, operator: ⿱, references: [{id: 0x78621}, {id: 0x00258}], name: 辔·虎码兼容取根}
+    - {id: 0xf0048, type: compound, operator: ⿲, references: [{id: 0x08422}, {id: 0x00171}, {id: 0x08421}], name: 辨·虎码兼容取根}
+    - {id: 0xf0049, type: compound, operator: ⿲, references: [{id: 0x08422}, {id: 0x00176}, {id: 0x08421}], name: 辩·虎码兼容取根}
+    - {id: 0xf004a, type: compound, operator: ⿲, references: [{id: 0x08422}, {id: 0x002f0}, {id: 0x08421}], name: 辫·虎码兼容取根}
+    - {id: 0xf004b, type: compound, operator: ⿰, references: [{id: 0x00721}, {id: 0x957f1}], name: 雠·虎码兼容取根}
+    - {id: 0xf004c, type: compound, operator: ⿱, references: [{id: 0x3981a}, {id: 0x01868}], name: 鬻·虎码兼容取根}
+    - {id: 0xf004d, type: compound, operator: ⿰, references: [{id: 0x002da}, {id: 0x56b10}], name: 嬿·虎码兼容取根}
+    - {id: 0xf004e, type: compound, operator: ⿲, references: [{id: 0x0032b}, {id: 0x004cd}, {id: 0x0032b}], name: 楙·虎码兼容取根}
+  # 官方表兼收另一种取根次序，插入无来源标签的方案形。
+  character_customization:
+    楙: [{type: insert, id: 0xf004e, sources: []}]
+    嬿: [{type: insert, id: 0xf004d, sources: []}]
+    兜: [{type: insert, id: 0xf0036, sources: []}]
+    嬲: [{type: insert, id: 0xf0037, sources: []}]
+    弼: [{type: insert, id: 0xf0038, sources: []}]
+    彘: [{type: insert, id: 0xf0039, sources: []}]
+    懋: [{type: insert, id: 0xf003a, sources: []}]
+    掰: [{type: insert, id: 0xf003b, sources: []}]
+    搿: [{type: insert, id: 0xf003c, sources: []}]
+    攀: [{type: insert, id: 0xf003d, sources: []}]
+    斑: [{type: insert, id: 0xf003e, sources: []}]
+    樊: [{type: insert, id: 0xf003f, sources: []}]
+    燕: [{type: insert, id: 0xf0040, sources: []}]
+    瓣: [{type: insert, id: 0xf0041, sources: []}]
+    癍: [{type: insert, id: 0xf0042, sources: []}]
+    篼: [{type: insert, id: 0xf0043, sources: []}]
+    粥: [{type: insert, id: 0xf0044, sources: []}]
+    蔸: [{type: insert, id: 0xf0045, sources: []}]
+    襻: [{type: insert, id: 0xf0046, sources: []}]
+    辔: [{type: insert, id: 0xf0047, sources: []}]
+    辨: [{type: insert, id: 0xf0048, sources: []}]
+    辩: [{type: insert, id: 0xf0049, sources: []}]
+    辫: [{type: insert, id: 0xf004a, sources: []}]
+    雠: [{type: insert, id: 0xf004b, sources: []}]
+    鬻: [{type: insert, id: 0xf004c, sources: []}]
+  # 将衣、行的外框重组为已有字根，内件保持独立。
+  glyph_algebra:
+    # 本方案将盥的两侧合为臼根取码。
+    - from: 0x86304
+      to: {operator: ⿴, references: [0x0451f, 0x0037c]}
+    - {from: {operator: ⿳, references: [0x0016e, {variable: 1}, 0x003bd]}, to: {operator: ⿴, references: [0x08324, {variable: 1}]}}
+    - {from: {operator: ⿲, references: [0x0027e, {variable: 1}, 0x00203]}, to: {operator: ⿴, references: [0x3c200, {variable: 1}]}}

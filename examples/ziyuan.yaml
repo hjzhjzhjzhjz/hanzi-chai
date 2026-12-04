@@ -20,6 +20,22 @@ analysis:
     - 连续笔顺
     - 取大优先
   customize:
+    # 按码表核定个别整字的取根。
+    字形-05d07: ["广", "", "", "5", "心", "夂"] # 慶
+    字形-56844: ["广", "", "", "1", "5", "灬"] # 廌
+    字形-9160b: ["亻", "彐", "1", "5", "衣"] # 裊
+    字形-01c71: ["臼", "5", "", "5", "", "5", "1"] # 𫜢
+    字形-86a12: ["臼", "5", "", "5", "", "5", "尹"] # 𲎝
+    字形-86a13: ["臼", "5", "", "5", "", "5", "5", ""] # 𮮬
+    字形-86b13: ["臼", "5", "", "5", "", "5", "", "4", "龴"] # 𪕌
+    字形-86b17: ["臼", "5", "", "5", "", "5", "", "工"] # 𬹭
+    字形-86c0b: ["臼", "5", "", "5", "", "5", "夕", "夕"] # 𳑙
+    字形-86d06: ["臼", "5", "", "5", "", "5", "尹", "口"] # 𲎞
+    字形-86e07: ["臼", "5", "", "5", "", "5", "日", "木"] # 𬹮
+    字形-86e08: ["臼", "5", "", "5", "", "5", "立", "口"] # 𮮮
+    字形-86f1d: ["臼", "5", "", "5", "", "5", "口", "口", ""] # 𮮯
+    字形-86f20: ["臼", "5", "", "5", "", "5", "予", "3", "木"] # 𲎟
+    字形-b7c01: ["臼", "5", "", "5", "", "5", "飞", "3", "", "5", "3", "4"] # 𳑤
     与:
       - 二
       - '5'
@@ -121,9 +137,6 @@ analysis:
     "\ue13d":
       - 三
       - 人
-    㦮:
-      - 二
-      - 戈
     曲:
       - 囗
       - 艹
@@ -194,15 +207,6 @@ analysis:
     "\ue066":
       - 艹
       - 日
-    "\ue0d7":
-      - 亻
-      - 彐
-      - '1'
-      - '5'
-    "\ue0dc":
-      - 广
-      - "\ue009"
-      - "\ue001"
     "\ue0dd":
       - 革
       - 二
@@ -228,11 +232,7 @@ analysis:
       - "\ue800"
       - '2'
       - 人
-    㑒:
-      - 亼
-      - 口
-      - 人
-    卑:
+    字形-1852d:
       - 白
       - 千
     垂:
@@ -290,9 +290,6 @@ analysis:
     果:
       - 日
       - 木
-    "\ue086":
-      - 二
-      - 夂
     亙:
       - '1'
       - "\ue083"
@@ -459,10 +456,7 @@ form:
     韵母-u: u
     韵母-e: e
     韵母-n: 'n'
-    韵母-ê1: e
-    韵母-ê2: e
-    韵母-ê3: e
-    韵母-ê4: e
+    韵母-ê: e
     韵母-m: m
     韵母-v: v
     韵母-o: o
@@ -700,8 +694,6 @@ form:
       element: 西
     "\ue406":
       element: 口
-    "\ue449":
-      element: 大
     "\ue043":
       element: 大
     "\ue452":
@@ -919,81 +911,82 @@ encoder:
       positive: s4
       negative: s15
 data:
+  glyph_algebra:
+    # 夹在臼裂两侧的中件独立取根，按既有方案顺序组合。
+    - from: 0x0da0a
+      to: {operator: ⿴, references: [0x0d30d, 0x0451f]}
+    - from: 0x18612
+      to: {operator: ⿻, references: [0x00105, 0x0451f]}
+    - from: 0x2066b
+      to: {operator: ⿻, references: [0x0020e, 0x0451f]}
+    - from: 0x4b68e
+      to: {operator: ⿻, references: [0x0032b, 0x0451f]}
+    - from: 0x86100
+      to: {operator: ⿻, references: [0x00125, 0x0451f]}
+    - from: 0x8611a
+      to: {operator: ⿻, references: [0x00144, 0x0451f]}
+    - from: 0x86200
+      to: {operator: ⿻, references: [0x0023e, 0x0451f]}
+    - from: 0x86327
+      to: {operator: ⿴, references: [0x0422c, 0x0451f]}
+    - from: 0x86503
+      to: {operator: ⿻, references: [0x00536, 0x0451f]}
+    - from: 0x86600
+      to: {operator: ⿻, references: [0x6d100, 0x0451f]}
+    - from: 0x86601
+      to: {operator: ⿴, references: [0x6d100, 0x0451f]}
+    - from: {operator: ⿲, references: [0x0039f, {variable: 0, id_set: [0x0023a, 0x00340, 0x0037c, 0x0060e, 0x0422c, 0x04448, 0x6d100]}, 0x002bd]}
+      to: {operator: ⿴, references: [0x0451f, {variable: 0}]}
+    - from: {operator: ⿲, references: [0x0039f, {variable: 0, id_set: [0x00002, 0x00004, 0x0001e, 0x00029, 0x00105, 0x00120, 0x00125, 0x00144, 0x00145, 0x00198, 0x00227, 0x0023e, 0x00292, 0x002ca, 0x002f3, 0x0032b, 0x003b5, 0x003d1, 0x0042e, 0x00451, 0x00464, 0x00474, 0x00493, 0x004cd, 0x00572, 0x0061c, 0x02009, 0x02102, 0x02220, 0x0432c, 0x0820a, 0x08421, 0x1221b, 0x1243f, 0x18207, 0x18208, 0x1d108, 0x21204, 0x4a000, 0x4b315, 0x75000]}, 0x002bd]}
+      to: {operator: ⿻, references: [0x0451f, {variable: 0}]}
+    - from: 0x86509
+      to: {operator: ⿻, references: [0x0451f, 0x0d30d]}
+    # 本方案在这些包围结构中按外框的分部取根。
+    - from: {operator: ⿵, references: [0x02627, {variable: 1}]}
+      to: {operator: ⿵, references: [{operator: ⿰, references: [0x00369, 0x0036c]}, {variable: 1}]}
+    - from: {operator: ⿺, references: [0x2032d, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿱, references: [0x0020e, 0x00359]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x5160b, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0064e, 0x15104]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x51609, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0064e, 0x15102]}, {variable: 1}]}
+    - from: {operator: ⿺, references: [0x1c60c, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿺, references: [0x00641, 0x00197]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x1b405, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0010a, 0x07212]}, {variable: 1}]}
   character_set: extended
-  glyph_customization:
-    面:
-      type: compound
-      operator: ⿵
-      operandList: [而, 三]
-    丢:
-      type: compound
-      tags: []
-      operator: ⿱
-      operandList: [壬, 厶]
-    令:
-      type: compound
-      operator: ⿱
-      operandList: [今, 丶]
-    畺:
-      type: compound
-      tags: [纵向包夹]
-      operator: ⿻
-      operandList: [三, 畕]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 5}, {index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    堇:
-      type: compound
-      operator: ⿻
-      operandList: [革, 二]
-    是:
-      type: compound
-      operator: ⿱
-      operandList: [旦, 龰]
-    舍:
-      type: compound
-      tags: []
-      operator: ⿱
-      operandList: [亼, 古]
-    囱:
-      type: compound
-      operator: ⿴
-      operandList: ["\ue02d", 夕]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    㐫:
-      type: compound
-      operator: ⿶
-      operandList: [凵, 文]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    威:
-      type: compound
-      operator: ⿵
-      operandList: [戌, 女]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    容:
-      type: compound
-      operator: ⿳
-      operandList: [穴, 人, 口]
-    㝵:
-      type: compound
-      operator: ⿱
-      operandList: [旦, 寸]
-    "\uea02":
-      type: compound
-      operator: ⿴
-      operandList: ["\ue42b", 幺]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    胤:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: [儿, "\ue99d"]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    "\ue9d0":
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: ["\ue0e3", 米]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-  repertoire: {}
+  character_customization:
+    面: [{type: insert, id: 983040, sources: []}]
+    丢: [{type: insert, id: 983041, sources: []}]
+    令: [{type: insert, id: 983042, sources: []}]
+    畺: [{type: insert, id: 983043, sources: []}]
+    堇: [{type: insert, id: 983044, sources: []}]
+    是: [{type: insert, id: 983045, sources: []}]
+    舍: [{type: insert, id: 983046, sources: []}]
+    囱: [{type: insert, id: 983047, sources: []}]
+    㐫: [{type: insert, id: 983048, sources: []}]
+    威: [{type: insert, id: 983049, sources: []}]
+    容: [{type: insert, id: 983050, sources: []}]
+    㝵: [{type: insert, id: 983051, sources: []}]
+    : [{type: insert, id: 983052, sources: []}]
+    胤: [{type: insert, id: 983053, sources: []}]
+    : [{type: insert, id: 983054, sources: []}]
+  glyphs:
+    - {id: 983040, name: 面（字源）, type: compound, operator: ⿵, references: [{id: 5222}, {id: 512}]}
+    - {id: 983041, name: 丢（字源）, type: compound, operator: ⿱, references: [{id: 920}, {id: 407}]}
+    - {id: 983042, name: 令（字源）, type: compound, operator: ⿱, references: [{id: 16945}, {id: 6}]}
+    - {id: 983043, name: 畺（字源）, type: compound, operator: ⿻, references: [{id: 512}, {id: 418830}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0, to: 4}, {index: 0, from: 1, to: 1}, {index: 1, from: 5}, {index: 0, from: 2}]}
+    - {id: 983044, name: 堇（字源）, type: compound, operator: ⿻, references: [{id: 2051}, {id: 256}]}
+    - {id: 983045, name: 是（字源）, type: compound, operator: ⿱, references: [{id: 294912}, {id: 857}]}
+    - {id: 983046, name: 舍（字源）, type: compound, operator: ⿱, references: [{id: 4418}, {id: 98823}]}
+    - {id: 983047, name: 囱（字源）, type: compound, operator: ⿴, references: [{id: 935}, {id: 656}], strokes: [{index: 0, from: 0, to: 2}, {index: 1, from: 0}, {index: 0, from: 3}]}
+    - {id: 983048, name: 㐫（字源）, type: compound, operator: ⿶, references: [{id: 382}, {id: 977}], strokes: [{index: 1, from: 0}, {index: 0, from: 0}]}
+    - {id: 983049, name: 威（字源）, type: compound, operator: ⿵, references: [{id: 1311}, {id: 730}], strokes: [{index: 0, from: 0, to: 2}, {index: 1, from: 0}, {index: 0, from: 3}]}
+    - {id: 983050, name: 容（字源）, type: compound, operator: ⿳, references: [{id: 164100}, {id: 325}, {id: 600}]}
+    - {id: 983051, name: 㝵（字源）, type: compound, operator: ⿱, references: [{id: 294912}, {id: 541}]}
+    - {id: 983052, name: （字源）, type: compound, operator: ⿴, references: [{id: 978}, {id: 755}], strokes: [{index: 1, from: 0}, {index: 0, from: 0}]}
+    - {id: 983053, name: 胤（字源）, type: compound, operator: ⿴, references: [{id: 335}, {id: 213767}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0}, {index: 0, from: 1}]}
+    - {id: 983054, name: （字源）, type: compound, operator: ⿴, references: [{id: 313}, {id: 1394}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0}, {index: 0, from: 1}]}
 algebra:
   二字母:
     - type: xform

@@ -43,6 +43,8 @@ analysis:
     - 非形近根
     - 取大优先
   customize:
+    # 按码表核定个别整字的取根。
+    字形-27304: ["", "儿", "子"] # 觃
     我:
       - 手
       - 戈
@@ -105,7 +107,7 @@ analysis:
       - "\ue405"
       - '3'
       - '1'
-    面:
+    字形-1f500:
       - 丆
       - 囗
       - "\ue09c"
@@ -113,18 +115,13 @@ analysis:
       - 千
       - 日
       - 二
-    赤:
+    字形-20348:
       - 土
       - "\ue0ba"
       - 八
     兆:
       - "\ue42b"
       - 儿
-    发:
-      - '8'
-      - '3'
-      - 又
-      - '4'
     垂:
       - 千
       - 艹
@@ -139,7 +136,7 @@ analysis:
       - 廿
       - 口
       - 龶
-    亦:
+    字形-0831c:
       - 亠
       - "\ue0ba"
       - 八
@@ -177,7 +174,7 @@ analysis:
     甪:
       - '3'
       - "\ue08c"
-    角:
+    字形-1243f:
       - "\ue020"
       - "\ue08c"
     "\ue072":
@@ -915,69 +912,49 @@ encoder:
       positive: s9
       negative: s10
 data:
-  glyph_customization:
-    周:
-      type: compound
-      operator: ⿵
-      operandList: [冂, "\ue832"]
-    佥:
-      type: spliced_component
-      operator: ⿱
-      operandList: [亼, "\ue046"]
-    亘:
-      type: compound
-      tags: [纵向包夹]
-      operator: ⿴
-      operandList: [二, 日]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    畺:
-      type: compound
-      tags: [纵向包夹]
-      operator: ⿻
-      operandList: [三, 畕]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 5}, {index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    南:
-      type: compound
-      operator: ⿱
-      operandList: [十, "\ue81b"]
-    "\uea02":
-      type: compound
-      operator: ⿴
-      operandList: ["\ue42b", 幺]
-    "\ue9d0":
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: ["\ue0e3", 米]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    戢:
-      type: compound
-      tags: [戈部截断]
-      operator: ⿰
-      operandList: [咠, 戈]
-    "\ue0a5":
-      type: compound
-      tags: [戈部截断]
-      operator: ⿰
-      operandList: ["\ue81f", 戈]
-    容:
-      type: compound
-      operator: ⿳
-      operandList: [穴, 人, 口]
-    胤:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: [儿, "\ue99d"]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-  transformers:
-    - from: {operator: ⿺, operandList: [辶, {id: 1}]}
-      to: {operator: ⿺, operandList: [辶, {id: 1}]}
-    - from: {operator: ⿺, operandList: [廴, {id: 1}]}
-      to: {operator: ⿺, operandList: [廴, {id: 1}]}
-    - from: {operator: ⿺, operandList: [㇗, {id: 1}]}
-      to: {operator: ⿺, operandList: [㇗, {id: 1}]}
-    - from: {operator: ⿲, operandList: [彳, {id: 1}, 亍]}
-      to: {operator: ⿴, operandList: [行, {id: 1}]}
-    - from: {operator: ⿶, operandList: [山, {id: 1}]}
-      to: {operator: ⿶, operandList: [{id: 1}, 山]}
+  character_customization:
+    周: [{type: insert, id: 983040, sources: []}]
+    佥: [{type: insert, id: 983041, sources: []}]
+    亘: [{type: insert, id: 983042, sources: []}]
+    畺: [{type: insert, id: 983043, sources: []}]
+    南: [{type: insert, id: 983044, sources: []}]
+    : [{type: insert, id: 983045, sources: []}]
+    : [{type: insert, id: 983046, sources: []}]
+    戢: [{type: insert, id: 983047, sources: []}]
+    : [{type: insert, id: 983048, sources: []}]
+    容: [{type: insert, id: 983049, sources: []}]
+    胤: [{type: insert, id: 983050, sources: []}]
+  glyphs:
+    - {id: 983040, name: 周（郑码）, type: compound, operator: ⿵, references: [{id: 304}, {id: 131606}]}
+    - {id: 983041, name: 佥（郑码）, type: component, strokes: [{feature: 撇, start: [50, 4], curveList: [{command: c, parameterList: [-9, 16, -19, 31, -42, 45]}]}, {feature: 捺, start: [50, 4], curveList: [{command: c, parameterList: [9, 16, 19, 31, 42, 45]}]}, {feature: 横, start: [11, 63], curveList: [{command: h, parameterList: [78]}]}, {feature: 点, start: [14, 71], curveList: [{command: c, parameterList: [7, 7, 10, 13, 14, 25]}]}, {feature: 点, start: [39, 71], curveList: [{command: c, parameterList: [7, 7, 10, 13, 14, 25]}]}, {feature: 撇, start: [83, 71], curveList: [{command: c, parameterList: [-3, 8, -10, 17, -18, 25]}]}, {feature: 横, start: [6, 96], curveList: [{command: h, parameterList: [88]}]}]}
+    - {id: 983042, name: 亘（郑码）, type: compound, operator: ⿴, references: [{id: 256}, {id: 874}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0}, {index: 0, from: 1}]}
+    - {id: 983043, name: 畺（郑码）, type: compound, operator: ⿻, references: [{id: 512}, {id: 418830}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0, to: 4}, {index: 0, from: 1, to: 1}, {index: 1, from: 5}, {index: 0, from: 2}]}
+    - {id: 983044, name: 南（郑码）, type: compound, operator: ⿱, references: [{id: 261}, {id: 54297}]}
+    - {id: 983045, name: （郑码）, type: compound, operator: ⿴, references: [{id: 978}, {id: 755}]}
+    - {id: 983046, name: （郑码）, type: compound, operator: ⿴, references: [{id: 313}, {id: 1394}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0}, {index: 0, from: 1}]}
+    - {id: 983047, name: 戢（郑码）, type: compound, operator: ⿰, references: [{id: 124217}, {id: 839}]}
+    - {id: 983048, name: （郑码）, type: compound, operator: ⿰, references: [{id: 471298}, {id: 839}]}
+    - {id: 983049, name: 容（郑码）, type: compound, operator: ⿳, references: [{id: 164100}, {id: 325}, {id: 600}]}
+    - {id: 983050, name: 胤（郑码）, type: compound, operator: ⿴, references: [{id: 335}, {id: 213767}], strokes: [{index: 0, from: 0, to: 0}, {index: 1, from: 0}, {index: 0, from: 1}]}
+  glyph_algebra:
+    # 本方案将盥的两侧合为臼根取码。
+    - from: 0x86304
+      to: {operator: ⿴, references: [0x0451f, 0x0037c]}
+    # 本方案在这些包围结构中按外框的分部取根。
+    - from: {operator: ⿺, references: [0x2032d, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿱, references: [0x0020e, 0x00359]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x5160b, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0064e, 0x15104]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x51609, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0064e, 0x15102]}, {variable: 1}]}
+    - from: {operator: ⿺, references: [0x1c60c, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿺, references: [0x00641, 0x00197]}, {variable: 1}]}
+    - from: {operator: ⿺, references: [0x1c706, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿺, references: [0x0a505, 0x00197]}, {variable: 1}]}
+    - from: {operator: ⿸, references: [0x1b405, {variable: 1}]}
+      to: {operator: ⿸, references: [{operator: ⿸, references: [0x0010a, 0x07212]}, {variable: 1}]}
+    - from: {operator: {variable: 0, opearator_set: [⿷, ⿸, ⿺]}, references: [0x8d105, {variable: 1}]}
+      to: {operator: {variable: 0}, references: [{operator: ⿸, references: [0x1930b, 0x00151]}, {variable: 1}]}
+    - from: {operator: ⿺, references: [0x8d107, {variable: 1}]}
+      to: {operator: ⿺, references: [{operator: ⿸, references: [0x1930b, 0x0014f]}, {variable: 1}]}
+    - {from: {operator: ⿲, references: [638, {variable: 0}, 515]}, to: {operator: ⿴, references: [246272, {variable: 0}]}}

@@ -1,3 +1,5 @@
+# 校对基准：data/xkjd/keytao.single.dict.yaml（2026.09.23，发布包 v1.3.29）。
+# 范围：通规字集、G 字形、单字全码集合；词组仅核对已收录码的前缀。
 version: '0.4'
 source: xkjd
 info:
@@ -8,157 +10,40 @@ info:
 analysis:
   classifier: {}
   degenerator:
+    feature: {提: 横, 捺: 点}
     no_cross: true
-    feature:
-      提: 横
-      捺: 点
   selector:
     - 全符笔顺
     - 取大优先
   customize:
-    千:
-      - '3'
-      - '1'
-      - '2'
-    干:
-      - '1'
-      - '1'
-      - '2'
-    不:
-      - '1'
-      - '3'
-      - '2'
-      - '4'
-    壬:
-      - '3'
-      - '1'
-      - '2'
-      - '1'
-    王:
-      - '1'
-      - '1'
-      - '2'
-      - '1'
-    "\ue029":
-      - '3'
-      - '1'
-      - '2'
-      - '1'
-    氶:
-      - '5'
-      - '2'
-      - '5'
-      - '3'
-      - '4'
-    玉:
-      - '1'
-      - '1'
-      - '2'
-      - '1'
-      - '4'
-    田:
-      - '2'
-      - '5'
-      - '1'
-      - '2'
-      - '1'
-    白:
-      - '3'
-      - '2'
-      - '5'
-      - '1'
-      - '1'
-    禾:
-      - '3'
-      - '1'
-      - '2'
-      - '3'
-      - '4'
-    "\ue44b":
-      - '3'
-      - '1'
-      - '2'
-      - '3'
-      - '4'
-    舌:
-      - '3'
-      - '1'
-      - '2'
-      - 口
-    "\ue0c2":
-      - '1'
-      - '1'
-      - '2'
-      - 口
-    "\ue0cf":
-      - '1'
-      - '1'
-      - '2'
-      - '4'
-      - '3'
-      - '1'
-    廿:
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-    龷:
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-    甘:
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-      - '1'
-    "\ue414":
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-      - '1'
-      - '1'
-    "\ue041":
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-      - '5'
-      - '3'
-      - '4'
-    "\ue00e":
-      - '5'
-      - '2'
-      - '4'
-      - '1'
-      - '3'
-      - '4'
-    卂:
-      - '5'
-      - '1'
-      - '2'
-    "\ue190":
-      - '1'
-      - '2'
-      - '2'
-      - '1'
-      - '1'
-      - '1'
-      - '5'
-    丞:
-      - '5'
-      - '2'
-      - '5'
-      - '3'
-      - '4'
-      - '1'
-    "\ue104":
-      - '1'
-      - '2'
-      - '2'
-      - '1'
+    千: ['3', '1', '2']
+    干: ['1', '1', '2']
+    不: ['1', '3', '2', '4']
+    壬: ['3', '1', '2', '1']
+    王: ['1', '1', '2', '1']
+    "\ue029": ['3', '1', '2', '1']
+    氶: ['5', '2', '5', '3', '4']
+    玉: ['1', '1', '2', '1', '4']
+    田: ['2', '5', '1', '2', '1']
+    白: ['3', '2', '5', '1', '1']
+    禾: ['3', '1', '2', '3', '4']
+    "\ue44b": ['3', '1', '2', '3', '4']
+    "\ue0cf": ['1', '1', '2', '4', '3', '1']
+    廿: ['1', '2', '2', '1']
+    龷: ['1', '2', '2', '1']
+    甘: ['1', '2', '2', '1', '1']
+    "\ue414": ['1', '2', '2', '1', '1', '1']
+    "\ue041": ['1', '2', '2', '1', '5', '3', '4']
+    "\ue00e": ['5', '2', '4', '1', '3', '4']
+    "\ue190": ['1', '2', '2', '1', '1', '1', '5']
+    "\ue104": ['1', '2', '2', '1']
+    丞: ['5', '2', '5', '3', '4', '1']
+    卂: ['5', '1', '2']
+    平: ['1', '4', '3', '1', '2']
+    缶: ['3', '1', '1', '2', '5', '2']
+    臿: ['3', '1', '2', '3', '2', '1', '5', '1', '1']
+    字形-00366: ['2', '3', '4', '4']
+  compound_analyzer: 星空键道
 form:
   alphabet: qwertyuiopasdfghjklzxcvbnm
   mapping:
@@ -343,200 +228,261 @@ algebra:
       from: ^.*?([aeêiouv].*|m|ng?)\d$
       to: $1
 data:
+  # 帚的共享字形统一三层；键道仍按原首部、巾两部分组装。
+  glyph_algebra:
+    - from: {operator: ⿳, references: [0x002bb, 0x00175, 0x00262]}
+      to: {operator: ⿱, references: [0x3a110, 0x00262]}
+  fusion:
+    - 0x014cc # 丞：按独体字笔顺取形
+    - 0x04202 # 少：按独体字笔顺取形
+    - 0x1940c # 卣：按独体字笔顺取形
+    - 0x1940a # 卤：按独体字笔顺取形
+    - 0x016f1 # 鱼：按独体字笔顺取形
+    - 0x3a51d # 彖：按独体字笔顺取形
+    - 0x08414 # 亨：按独体字笔顺取形
+    - 0x27405 # 享：按独体字笔顺取形
+    - 0x08a2e # 亶：按独体字笔顺取形
+    - 0x7171c # 禀：按独体字笔顺取形
+    - 0x487e7 # 曾：按独体字笔顺取形
+    - 0x0810e # 方：按独体字笔顺取形
+    - 0x01391 # 鸟：按独体字笔顺取形
+    - 0x05115 # 卂：按独体字笔顺取形
   character_set: general
-  glyph_customization:
-    革:
+  # 以下覆盖限定于本方案，保留真实分部并调整键道首部／余部的边界。
+  glyphs:
+    - id: 0x00803 # 革：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [廿, "\ue412"]
-    辛:
+      references: [{id: 0x00326}, {id: 0x00458}]
+    - id: 0x08421 # 辛：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [立, 十]
-    非:
+      references: [{id: 0x08217}, {id: 0x00105}]
+    - id: 0x00550 # 丢：键道首部／余部分组
       type: compound
-      operator: ⿰
-      operandList: ["\ue07d", "\ue080"]
-    首:
-      type: compound
-      tags: []
       operator: ⿱
-      operandList: [䒑, 自]
-    鬼:
-      type: compound
-      operator: ⿺
-      operandList: ["\ue0ed", 厶]
-    关:
-      type: basic_component
-      strokes: [{feature: 点, start: [27, 3], curveList: [{command: c, parameterList: [4, 6, 10, 12, 13, 25]}]}, {feature: 撇, start: [73, 3], curveList: [{command: c, parameterList: [-4, 8, -6, 15, -12, 25]}]}, {feature: 横, start: [14, 28], curveList: [{command: h, parameterList: [72]}]}, {feature: 横, start: [8, 53], curveList: [{command: h, parameterList: [84]}]}, {feature: 撇, start: [50, 28], curveList: [{command: c, parameterList: [0, 24, 0, 52, -42, 65]}]}, {feature: 捺, start: [48, 53], curveList: [{command: c, parameterList: [8, 22, 24, 32, 45, 40]}]}]
-    丢:
-      type: compound
-      tags: []
-      operator: ⿱
-      operandList: [壬, 厶]
-    咸:
+      references: [{id: 0x00398}, {id: 0x00197}]
+    - id: 0x01770 # 咸：键道首部／余部分组
       type: compound
       operator: ⿵
-      operandList: [戌, 口]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    威:
+      references: [{id: 0x0051f}, {id: 0x00258}]
+      strokes: [{index: 0, from: 0, to: 2}, {index: 1, from: 0}, {index: 0, from: 3}]
+    - id: 0x01772 # 威：键道首部／余部分组
       type: compound
       operator: ⿵
-      operandList: [戌, 女]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    戌:
+      references: [{id: 0x0051f}, {id: 0x002da}]
+      strokes: [{index: 0, from: 0, to: 2}, {index: 1, from: 0}, {index: 0, from: 3}]
+    - id: 0x0051f # 戌：键道首部／余部分组
       type: compound
       operator: ⿵
-      operandList: [戊, 一]
-      order: [{index: 0, strokes: 2}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    桌:
+      references: [{id: 0x00436}, {id: 0x00000}]
+      strokes: [{index: 0, from: 0, to: 1}, {index: 1, from: 0}, {index: 0, from: 2}]
+    - id: 0x19707 # 桌：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [占, 木]
-    卓:
+      references: [{id: 0x19201}, {id: 0x0032b}]
+    - id: 0x19507 # 卓：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [占, 十]
-    贰:
-      type: compound
-      operator: ⿹
-      operandList: [弋, "\uf000"]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    南:
-      type: compound
-      operator: ⿱
-      operandList: [十, "\ue81b"]
-    戍:
+      references: [{id: 0x19201}, {id: 0x00105}]
+    - id: 0x00524 # 戍：键道首部／余部分组
       type: compound
       operator: ⿵
-      operandList: [戊, 丶]
-      order: [{index: 0, strokes: 2}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    卂:
-      type: derived_component
-      source: 十
-      strokes: [{feature: 横斜钩, start: [0, 0], curveList: [{command: h, parameterList: [95]}, {command: c, parameterList: [0, 14, 0, 36, 5, 100]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}]
-    系:
+      references: [{id: 0x00436}, {id: 0x00006}]
+      strokes: [{index: 0, from: 0, to: 1}, {index: 1, from: 0}, {index: 0, from: 2}]
+    - id: 0x2a210 # 光：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [凤, 小]
-    皮:
+      references: [{id: 0x00365}, {id: 0x0014f}]
+    - id: 0xd7113 # 局：键道首部／余部分组
       type: compound
       operator: ⿸
-      operandList: ["\ue0ce", 又]
-    尜:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue442", 夵]
-    丞:
-      type: derived_component
-      source: 氶
-      strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: reference, index: 4}, {feature: 横, start: [10, 95], curveList: [{command: h, parameterList: [80]}]}]
-    光:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue191", 儿]
-    嫠:
-      type: compound
-      operator: ⿸
-      operandList: ["\ue917", 女]
-    局:
-      type: compound
-      operator: ⿸
-      operandList: [尸, "\ue192"]
-    甚:
+      references: [{id: 0x002c2}, {id: 0x1e00b}]
+    - id: 0x05706 # 甚：键道首部／余部分组
       type: compound
       operator: ⿷
-      operandList: ["\ue190", 八]
-    卑:
+      references: [{id: 0x00605}, {id: 0x00143}]
+    - id: 0x01672 # 卖：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: ["\ue069", 十]
-    卖:
+      references: [{id: 0x00105}, {id: 0x0548d}]
+    - id: 0x1df08 # 矍：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [十, 买]
-    矍:
+      references: [{id: 0x6d41f}, {id: 0xac10b}]
+    - id: 0x56b10 # 燕：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [䀠, 隻]
-    燕:
+      references: [{id: 0x1e805}, {id: 0x003e0}]
+    - id: 0x7550c # 章：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: ["\uebe4", 灬]
-    篡:
-      type: compound
-      operator: ⿱
-      operandList: ["\uea74", 厶]
-    纂:
-      type: compound
-      operator: ⿱
-      operandList: ["\uea74", 糸]
-    章:
-      type: compound
-      operator: ⿱
-      operandList: [音, 十]
-    詹:
+      references: [{id: 0x75311}, {id: 0x00105}]
+    - id: 0x12a26 # 詹：键道首部／余部分组
       type: compound
       operator: ⿸
-      operandList: ["\uebe3", 言]
-    主:
+      references: [{id: 0x0c324}, {id: 0x08405}]
+    - id: 0x004ac # 主：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [丶, 王]
-    芈:
+      references: [{id: 0x00006}, {id: 0x00307}]
+    - id: 0x0062a # 芈：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [卝, "\ue002"]
-    兆:
-      type: compound
-      operator: ⿰
-      operandList: ["\ue193", "\ue194"]
-    兖:
+      references: [{id: 0x19104}, {id: 0x00201}]
+    - id: 0x08525 # 兖：键道首部／余部分组
       type: compound
       operator: ⿳
-      operandList: [亠, 公, 儿]
-    亟:
+      references: [{id: 0x0016e}, {id: 0x0c115}, {id: 0x0014f}]
+    - id: 0xd7025 # 亟：键道首部／余部分组
       type: compound
       operator: ⿳
-      operandList: [了, 叹, 一]
-    舍:
-      type: basic_component
-      strokes: [{feature: 撇, start: [50, 5], curveList: [{command: c, parameterList: [-16, 16, -39, 30, -44, 31]}]}, {feature: 捺, start: [50, 5], curveList: [{command: c, parameterList: [16, 16, 39, 30, 44, 31]}]}, {feature: 横, start: [25, 31], curveList: [{command: h, parameterList: [50]}]}, {feature: 横, start: [10, 49], curveList: [{command: h, parameterList: [80]}]}, {feature: 竖, start: [50, 31], curveList: [{command: v, parameterList: [34]}]}, {feature: 竖, start: [23, 65], curveList: [{command: v, parameterList: [23]}]}, {feature: 横折, start: [23, 65], curveList: [{command: h, parameterList: [54]}, {command: v, parameterList: [23]}]}, {feature: 横, start: [23, 88], curveList: [{command: h, parameterList: [54]}]}]
-    虍:
+      references: [{id: 0x00180}, {id: 0x1e13d}, {id: 0x00000}]
+    - id: 0x6d882 # 夐：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x12328}, {id: 0x00291}]
+    - id: 0x0e911 # 斝：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x1e22a}, {id: 0x003dd}]
+    - id: 0x66803 # 疐：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x0032f}, {id: 0x004c8}]
+    - id: 0xf007b
+      type: component
+      name: 键道堇字底
+      strokes: [{feature: 竖, start: [20, 39], curveList: [{command: v, parameterList: [16]}]}, {feature: 横折, start: [20, 39], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [16]}]}, {feature: 横, start: [20, 55], curveList: [{command: h, parameterList: [60]}]}, {feature: 横, start: [13, 66], curveList: [{command: h, parameterList: [74]}]}, {feature: 横, start: [16, 78], curveList: [{command: h, parameterList: [68]}]}, {feature: 竖, start: [50, 27], curveList: [{command: v, parameterList: [62]}]}, {feature: 横, start: [7, 89], curveList: [{command: h, parameterList: [86]}]}]
+    - id: 0x00a00 # 堇：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00326}, {id: 0xf007b}]
+    - id: 0xf007c
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00170}, {id: 0x00258}]
+    - id: 0x1e3f9 # 兑：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0xf007c}, {id: 0x0014f}]
+    - id: 0x00635 # 兕：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x0047c}, {id: 0x0014f}]
+    - id: 0xf007d
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00197}, {id: 0x00227}]
+    - id: 0x1c50a # 叁：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0xf007d}, {id: 0x00200}]
+    - id: 0xf007e
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00227}, {id: 0x00385}]
+    - id: 0x40e6e # 攀：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x4b7cb}, {id: 0xf007e}]
+    - id: 0xf007f
+      type: compound
+      operator: ⿱
+      references: [{id: 0x003e9}, {id: 0x00459}]
+    - id: 0x28878 # 甯：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x002b5}, {id: 0xf007f}]
+    - id: 0xf0080
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00258}, {id: 0x4a590}]
+    - id: 0xd74f3 # 嬴：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x002a6}, {id: 0xf0080}]
+    - id: 0xf0081
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00258}, {id: 0x4a886}]
+    - id: 0xd75e6 # 羸：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x002a6}, {id: 0xf0081}]
+    - id: 0xf0082
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00258}, {id: 0x4a84a}]
+    - id: 0xd75da # 蠃：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x002a6}, {id: 0xf0082}]
+    - id: 0xf0083
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00258}, {id: 0x4a657}]
+    - id: 0x1edd2 # 赢：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x002a6}, {id: 0xf0083}]
+    - id: 0xf0084
+      type: compound
+      operator: ⿳
+      references: [{id: 0x00451}, {id: 0x00227}, {id: 0x00197}]
+    - id: 0x1cd01 # 篡：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x0442b}, {id: 0xf0084}]
+    - id: 0xf0085
+      type: compound
+      operator: ⿳
+      references: [{id: 0x00451}, {id: 0x00227}, {id: 0x34204}]
+    - id: 0x78d02 # 纂：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0x0442b}, {id: 0xf0085}]
+    - id: 0xf0086
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00215}, {id: 0x00175}]
+    - id: 0xd7f65 # 荤：键道首部／余部分组
+      type: compound
+      operator: ⿱
+      references: [{id: 0xf0086}, {id: 0x00340}]
+    - id: 0xf0087
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00134}, {id: 0xa28a8}]
+    - id: 0x46d0e # 旞：键道首部／余部分组
       type: compound
       operator: ⿸
-      operandList: ["\ue153", 七]
-    夐:
+      references: [{id: 0x0810e}, {id: 0xf0087}]
+    - id: 0xf0088
+      type: component
+      name: 键道丧字头
+      strokes: [{feature: 横, start: [14, 24], curveList: [{command: h, parameterList: [72]}]}, {feature: 竖, start: [50, 3], curveList: [{command: v, parameterList: [49]}]}, {feature: 点, start: [22, 36], curveList: [{command: c, parameterList: [5, 3, 12, 10, 14, 16]}]}, {feature: 撇, start: [78, 36], curveList: [{command: c, parameterList: [-2, 3, -6, 10, -14, 16]}]}, {feature: 横, start: [7, 52], curveList: [{command: h, parameterList: [86]}]}]
+    - id: 0xf0089
+      type: component
+      name: 键道丧字底
+      strokes: [{feature: 竖提, start: [20, 52], curveList: [{command: v, parameterList: [40]}, {command: l, parameterList: [20, -3]}]}, {feature: 平撇, start: [84, 69], curveList: [{command: z, parameterList: [-10, 7, -20, 10, -23, 10]}]}, {feature: 捺, start: [47, 52], curveList: [{command: c, parameterList: [3, 17, 11, 30, 45, 41]}]}]
+    - id: 0x00705 # 丧：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: ["\ue895", 夂]
-    斝:
+      references: [{id: 0xf0088}, {id: 0xf0089}]
+    - id: 0xf008a
+      type: component
+      name: 键道系字头
+      strokes: [{feature: 平撇, start: [88, 10], curveList: [{command: z, parameterList: [-25, 2, -47, 2, -76, 3]}]}, {feature: 撇折, start: [51, 11], curveList: [{command: c, parameterList: [-6, 7, -22, 22, -32, 26]}, {command: h, parameterList: [37]}]}, {feature: 撇折, start: [74, 22], curveList: [{command: c, parameterList: [-6, 6, -23, 20, -55, 37]}, {command: h, parameterList: [65]}]}, {feature: 点, start: [69, 40], curveList: [{command: c, parameterList: [5, 6, 10, 12, 15, 19]}]}]
+    - id: 0x0064b # 系：键道首部／余部分组
       type: compound
       operator: ⿱
-      operandList: [吅, 斗]
-    漦:
+      references: [{id: 0xf008a}, {id: 0x00250}]
+    - id: 0xf008b
+      type: component
+      name: 键道乘字余部
+      strokes: [{feature: 竖, start: [29, 39], curveList: [{command: v, parameterList: [26]}]}, {feature: 横, start: [11, 49], curveList: [{command: h, parameterList: [18]}]}, {feature: 提, start: [8, 66], curveList: [{command: l, parameterList: [21, -6]}]}, {feature: 撇, start: [89, 43], curveList: [{command: c, parameterList: [-5, 5, -12, 8, -21, 11]}]}, {feature: 竖弯钩, start: [68, 39], curveList: [{command: v, parameterList: [26]}, {command: h, parameterList: [24]}]}, {feature: 撇, start: [50, 59], curveList: [{command: c, parameterList: [-11, 16, -25, 28, -43, 34]}]}, {feature: 捺, start: [50, 59], curveList: [{command: c, parameterList: [13, 17, 28, 27, 44, 33]}]}]
+    - id: 0x00904 # 乘：键道首部／余部分组
       type: compound
-      operator: ⿸
-      operandList: ["\ue917", 水]
-    釐:
-      type: compound
-      operator: ⿸
-      operandList: ["\ue917", 里]
-    蓂:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue916", 昗]
-    疐:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue0a0", 疋]
-  repertoire:
-    "\uf000":
-      unicode: 61440
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: compound, operator: ⿱, operandList: [二, 贝]}]
-      ambiguous: false
-      name: 贰字心
+      operator: ⿻
+      references: [{id: 0x00270}, {id: 0xf008b}]

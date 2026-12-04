@@ -26,6 +26,7 @@ analysis:
       提: 横
       捺: 点
     no_cross: false
+    no_insert_between_heng: true
   selector:
     - 根少优先
     - 结构完整
@@ -35,140 +36,82 @@ analysis:
     - 少弱字根
     - 取大优先
   customize:
-    戋:
-      - '1'
-      - 戈
-    我:
-      - '3'
-      - 扌
-      - 戈
-    :
-      - 禾
-      - 戈
-    凸:
-      - '2'
-      - '1'
-      - '2'
-      - '5'
-      - '1'
+    # 按码表核定个别整字的取根。
+    字形-1c713: ["丷", "王", "儿", "厶"] # 羗
+    字形-27304: ["", "儿", "子"] # 觃
+    字形-56f4a: ["广", "木", "木", "非", "灬"] # 爢
+    字形-f0076: ["亠", "亻", "夊", "4"] # 夜
+    字形-f00f0: ["亠", "亻", "夊", "4", "鳥"] # 鵺
+    # 両的冂和山候选已存在，沿用星陈取根。
+    字形-0051b: ['1', 冂, 山]
+    # 台标華字底已有一、艹、奉下的切片。
+    字形-00700: ['1', 艹, ]
+    # 為的兼容形仍按官方拆分取首点和爲下。
+    字形-5648e: ['4', ]
+    # 台标璺的字形已由共享库提供，沿用星陈的字根次序。
+    字形-60d4e: [冂, '1', 丅, , 冖, 王, '4']
+    # 目标切片已存在，按星陈取根约定从候选中选取。
+    字形-00413: ['1', 字形-f0050]
+    字形-00502: [二, 字形-f0050]
+    字形-00445: ['2', '1', '2', '5', '1']
+    字形-00517: ['1', 冂, ]
+    字形-00338: ['1', ]
+    # 兼容码分别取两个十，通常字形仍取艹。
+    字形-f005c: [千, 十, 十, 二]
     :
       - 耳
       - 戈
-    隺:
-      - 冖
-      - 隹
     两:
       - '1'
       - 冂
       - 人
       - 人
-    尨:
-      - 尤
-      - 彡
-    垂:
-      - 千
-      - 龷
-      - '1'
-    柬:
-      - 
-      - 囗
-      - 丷
-    禹:
-      - '3'
-      - 口
-      - 冂
-      - 
-    :
-      - 
-      - 
-      - 八
     丙:
       - '1'
       - 冂
       - 人
-    卞:
-      - '4'
-      - 下
-    主:
-      - '4'
-      - 王
-    再:
-      - '1'
-      - 冂
-      - 
     乑:
       - 亻
       - 
       - 
-    堇:
-      - 革
-      - 二
-    亙:
-      - '1'
-      - 
-      - '1'
-    :
-      - 二
-      - '5'
-      - 口
-      - 丄
-    㦮:
-      - 二
-      - 戈
-    严:
-      - '1'
-      - 业
-      - '3'
     丼:
       - 廾
       - 亠
-    :
-      - 䒑
-      - 夫
     匁:
-      - 勹
+      - 
       - 乂
-    :
-      - '1'
-      - 
-    :
-      - 二
-      - 儿
-    :
-      - '1'
-      - 夫
-    :
-      - 巛
-      - '1'
-    及-1:
-      - '3'
-      - '5'
-      - 又
     重:
       - 千
       - 里
-    垂-1:
-      - 千
-      - 艹
-      - 二
-    㠯-1:
-      - '2'
-      - 
-      - 
-    -1:
-      - 土
-      - 
-    :
-      - 立
-      - 戈
-    畢-2:
-      - 日
-      - 艹
-      - 
-    畢-1:
-      - 日
-      - 艹
-      - 
+    # 按官方拆分校正复用的部件字形，避免形近根覆盖。
+    字形-00291: [夊]
+    字形-0029a: [几, '4']
+    字形-003cb: ['3', '5', 又]
+    字形-00474: [冂, 土]
+    字形-0064b: ['3', 糸]
+    字形-003c1: []
+    字形-0039b: [龶]
+    字形-0054a: [, '1', 止]
+    字形-00267: [几, '4']
+    字形-0042b: [匚, ]
+    # 保留尚需覆盖的取根次序和局部字形。
+    字形-0064c: ['3', 糸]
+    # 港、台标「虱／風」内的横画按参考字形保留。
+    字形-00613: ['3', 虫]
+    字形-00391: [气]
+    字形-0c419: ['2', 八, 八]
+    字形-1e79f: [口, 亠, 囗, 口]
+    字形-0c30a: [䒑, 大]
+    字形-1d301: [龶, 夊]
+    字形-12907: [艹, '1', 廾, 刂]
+    字形-0232c: [, ]
+    # 采用台标拆分表的字根次序。
+    字形-7f410: [丰, , '2', ]
+    字形-a2932: [口, 丄, '2', , 辶]
+    字形-f008e: [冂, '1', 丅, ]
+    # 共用部件仍需沿用星陈的取根。
+    字形-00904: [, , 匕]
+    字形-00553: [亻, 人, 人]
   weak:
     - 
     - 
@@ -176,6 +119,17 @@ analysis:
 form:
   alphabet: abcdefghijklmnopqrstuvwxyz
   mapping:
+    # 长竖耳、点长撇丷与长顶横口遵循普通字根匹配。
+    字形-f0107: {element: 耳}
+    字形-f010a: {element: 丷}
+    字形-f0121: {element: 口}
+    # 港、台标微字心的横与儿分离，同样归入兀。
+    字形-f00fb: {element: 兀}
+    # 韩标双点辶也按同一字根取码。
+    字形-003e2: {element: 辶}
+    字形-f0091: xv
+    字形-f0092: {element: 字形-f0091}
+    字形-f0090: {element: }
     '1': fi
     '2': us
     '3': gp
@@ -226,7 +180,7 @@ form:
     丰: df
     至: dz
     隹: eh
-    亻: er
+    亻: ee
     風: ef
     几: ej
     母: em
@@ -249,6 +203,8 @@ form:
     户: hh
     戸: hh
     匚: hf
+    # 匸与匚同根；完整字形和笔画切片使用同一规则。
+    匸: {element: 匚}
     丂: hk
     牙: ha
     犬: hq
@@ -420,7 +376,6 @@ form:
     屮: wc
     丩: wj
     凵: wk
-    勹: wb
     囗: ww
     月: wy
     七: xi
@@ -470,9 +425,7 @@ form:
     :
       element: 月
     :
-      element: 勹
-    :
-      element: 勹
+      element: 
     :
       element: 屮
     :
@@ -481,8 +434,6 @@ form:
       element: 彑
     :
       element: 亦
-    :
-      element: 亡
     :
       element: 豕
     爫:
@@ -529,8 +480,6 @@ form:
       element: 艹
     卝:
       element: 艹
-    卄:
-      element: 艹
     :
       element: 电
     :
@@ -561,8 +510,6 @@ form:
       element: 丂
     :
       element: 丄
-    :
-      element: 八
     :
       element: 寸
     :
@@ -577,10 +524,6 @@ form:
       element: 卯
     :
       element: 纟
-    :
-      element: 冖
-    :
-      element: 冖
     :
       element: 冖
     :
@@ -605,10 +548,6 @@ form:
       element: 尸
     :
       element: 尸
-    :
-      element: 彐
-    :
-      element: 水
     氺:
       element: 水
     :
@@ -631,8 +570,6 @@ form:
       element: 匕
     :
       element: 几
-    :
-      element: 儿
     :
       element: 卩
     :
@@ -659,8 +596,6 @@ form:
       element: 卅
     :
       element: 彐
-    :
-      element: 彐
     :
       element: 日
     :
@@ -681,8 +616,6 @@ form:
       element: 氵
     :
       element: 氵
-    :
-      element: 舌
     :
       element: 八
     :
@@ -731,8 +664,6 @@ form:
       element: 辛
     :
       element: 乂
-    :
-      element: 鹿
     :
       element: 丰
     丱:
@@ -795,12 +726,10 @@ form:
       element: 八
     :
       element: 
-    :
-      element: 勹
+    # 勹类保留原先胜出的字形-00159。
+    : wb
     :
       element: 水
-    孑:
-      element: 子
     :
       element: 彐
     :
@@ -811,8 +740,6 @@ form:
       element: 艮
     :
       element: 儿
-    釒:
-      element: 金
     :
       element: 
     :
@@ -841,6 +768,26 @@ form:
       element: 片
     :
       element: 爿
+    字形-04470: {element: }
+    字形-05520: {element: }
+    字形-05521: {element: }
+    字形-28108: {element: 穴}
+    𣎆: {element: 亡}
+    𘠐: {element: 八}
+    # 形近根参与普通笔画切片匹配，并归并到既有键位。
+    字形-f0050: {element: 戈}
+    字形-f0051: {element: 戈}
+    字形-f007a: {element: 合}
+    字形-f0052: {element: 水}
+    字形-f0053: {element: }
+    字形-f0054: {element: 豕}
+    字形-00710: {element: 雨}
+    字形-f0057: {element: 千}
+    字形-f0058: {element: 黑}
+    字形-f005a: {element: }
+    字形-0038c: {element: 丰}
+    字形-0a500: {element: 其}
+    字形-03526: {element: }
   mapping_type: 2
   mapping_space: {}
 encoder:
@@ -915,233 +862,940 @@ encoder:
     - length_in_range: [4, 10]
       formula: AaBaCaZa
 data:
-  glyph_customization:
-    熏:
+  glyphs:
+    # 與字头兼容取根沿用原布局和交错笔顺。
+    - {id: 0xf01f0, type: compound, operator: ⿴, references: [{id: 0x0451f}, {id: 0x0023a, xbegin: 25, xend: 75, ybegin: 0, yend: 100}], strokes: [{index: 0, to: 3}, {index: 1}, {index: 0, from: 4}]}
+    # 星陈统一采用撇起笔的「壬」，含该港、台标分部的字也沿用这一写法。
+    - id: 0x00309
+      type: component
+      strokes:
+        - {feature: 平撇, start: [85, 10], curveList: [{command: z, parameterList: [-13, 4, -39, 5, -70, 5]}]}
+        - {feature: 横, start: [7, 50], curveList: [{command: h, parameterList: [86]}]}
+        - {feature: 竖, start: [50, 14], curveList: [{command: v, parameterList: [76]}]}
+        - {feature: 横, start: [12, 90], curveList: [{command: h, parameterList: [76]}]}
+    # 「主」首点离开顶横，自动按丶、王取根。
+    - id: 0x004ac
+      type: component
+      strokes:
+        - {feature: 点, start: [46, 4], curveList: [{command: c, parameterList: [4, 6, 6, 11, 7, 15]}]}
+        - {feature: 横, start: [12, 25], curveList: [{command: h, parameterList: [76]}]}
+        - {feature: 横, start: [18, 57], curveList: [{command: h, parameterList: [64]}]}
+        - {feature: 竖, start: [50, 25], curveList: [{command: v, parameterList: [64]}]}
+        - {feature: 横, start: [8, 89], curveList: [{command: h, parameterList: [84]}]}
+    - {id: 0xf008c, name: 宂的儿底字形, type: compound, operator: ⿱, references: [{id: 0x002b5}, {id: 0x0014f}]}
+    # 等形副本只用于「曰」的 T 来源，避免与共用原形的「日」串根。
+    # 星陈台标表的兼容形，供没有 T 来源的简体字使用。
+    # 为错挂的前、觜补全剪、嘴的外部结构。
+    - {id: 0xf008d, type: compound, operator: ⿳, references: [{id: 0xf008f}, {id: 0x4b315}, {id: 0x25322}]}
+    - id: 0xf008e
+      type: component
+      strokes:
+        - {feature: 平撇, start: [40, 10], curveList: [{command: z, parameterList: [-7, 3, -13, 4, -30, 5]}]}
+        - {feature: 竖, start: [10, 15], curveList: [{command: v, parameterList: [75]}]}
+        - {feature: 横, start: [10, 40], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 横, start: [10, 65], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 横折, start: [60, 15], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [75]}]}
+        - {feature: 横, start: [60, 40], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 横, start: [60, 65], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖, start: [35, 32], curveList: [{command: v, parameterList: [36]}]}
+        - {feature: 横折, start: [35, 32], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [36]}]}
+        - {feature: 横, start: [35, 43], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 横, start: [35, 56], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖, start: [50, 56], curveList: [{command: v, parameterList: [12]}]}
+    - {id: 0xf008f, type: compound, operator: ⿱, references: [{id: 0xf008e}, {id: 0x00175}], strokes: []}
+    # 按实笔画建立分部。归并根仍用普通匹配规则。
+    - id: 0xf0050
+      name: 㦮下部戈形
+      type: component
+      strokes:
+        - {feature: 横, start: [10, 55], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 斜钩, start: [44, 5], curveList: [{command: c, parameterList: [2, 54, 8, 76, 40, 88]}]}
+        - {feature: 撇, start: [85, 61], curveList: [{command: z, parameterList: [-8, 11, -35, 25, -69, 30]}]}
+        - {feature: 点, start: [64, 8], curveList: [{command: c, parameterList: [7, 4, 12, 10, 15, 17]}]}
+    # 「卞」采用陆标、台标的点横留隙写法。
+    - id: 0x003d0
+      type: component
+      strokes:
+        - {feature: 点, start: [44, 5], curveList: [{command: c, parameterList: [4, 6, 7, 9, 10, 17]}]}
+        - {feature: 横, start: [10, 25], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 竖, start: [50, 25], curveList: [{command: v, parameterList: [70]}]}
+        - {feature: 平点, start: [50, 50], curveList: [{command: z, parameterList: [13, 7, 20, 11, 30, 18]}]}
+    # 湽上角采用巛在前、横在后的笔顺，保留原有笔画位置。
+    - id: 0x00351
+      type: component
+      name: 湽上角
+      strokes:
+        - {feature: 撇点, start: [36, 6], curveList: [{command: c, parameterList: [-6, 16, -14, 29, -23, 44]}, {command: c, parameterList: [12, 19, 13, 21, 23, 41]}]}
+        - {feature: 撇点, start: [62, 6], curveList: [{command: c, parameterList: [-6, 16, -14, 29, -23, 44]}, {command: c, parameterList: [12, 19, 13, 21, 23, 41]}]}
+        - {feature: 撇点, start: [88, 6], curveList: [{command: c, parameterList: [-6, 16, -14, 29, -23, 44]}, {command: c, parameterList: [12, 19, 13, 21, 23, 41]}]}
+        - {feature: 横, start: [5, 50], curveList: [{command: h, parameterList: [90]}]}
+    - id: 0xf0051
+      name: 戠字框戈无横
+      type: component
+      strokes:
+        - {feature: 斜钩, start: [64, 6], curveList: [{command: c, parameterList: [0, 25, 0, 80, 19, 87]}]}
+        - {feature: 撇, start: [86, 50], curveList: [{command: c, parameterList: [-2, 15, -18, 34, -30, 42]}]}
+        - {feature: 点, start: [76, 15], curveList: [{command: c, parameterList: [4, 6, 9, 16, 11, 23]}]}
+    - id: 0xf0052
+      name: 字形-004bb的水形
+      type: component
+      strokes:
+        - {feature: 横折钩, start: [21, 27], curveList: [{command: h, parameterList: [31]}, {command: v, parameterList: [67]}]}
+        - {feature: 横撇, start: [8, 46], curveList: [{command: h, parameterList: [30]}, {command: c, parameterList: [-4, 15, -13, 29, -30, 41]}]}
+        - {feature: 平撇, start: [85, 39], curveList: [{command: z, parameterList: [-6, 5, -13, 10, -22, 13]}]}
+        - {feature: 捺, start: [62, 46], curveList: [{command: c, parameterList: [5, 15, 14, 31, 30, 41]}]}
+    - id: 0xf0053
+      name: 字形-00505的勹形
+      type: component
+      strokes:
+        - {feature: 横折钩, start: [37, 69], curveList: [{command: h, parameterList: [44]}, {command: v, parameterList: [27]}]}
+        - {feature: 撇, start: [39, 53], curveList: [{command: c, parameterList: [0, 13, 2, 33, -31, 43]}]}
+    - id: 0xf0054
+      name: 蒙字底的豕形
+      type: component
+      strokes:
+        - {feature: 横, start: [10, 31], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 平撇, start: [52, 31], curveList: [{command: z, parameterList: [-12, 13, -26, 18, -41, 20]}]}
+        - {feature: 弯钩, start: [39, 40], curveList: [{command: c, parameterList: [12, 10, 22, 22, 19, 54]}]}
+        - {feature: 平撇, start: [50, 50], curveList: [{command: z, parameterList: [-9, 7, -21, 14, -40, 19]}]}
+        - {feature: 平撇, start: [57, 65], curveList: [{command: z, parameterList: [-15, 10, -29, 20, -50, 26]}]}
+        - {feature: 平撇, start: [86, 42], curveList: [{command: z, parameterList: [-6, 7, -18, 13, -33, 19]}]}
+        - {feature: 捺, start: [66, 54], curveList: [{command: c, parameterList: [4, 10, 9, 24, 28, 34]}]}
+    # 蒙字底用单个部件保留星陈的豕形及其来源区分。
+    - id: 0x00701
+      type: component
+      name: 蒙字底
+      strokes:
+        - {feature: 横, start: [20, 12], curveList: [{command: h, parameterList: [60]}]}
+        - {feature: 横, start: [10, 31], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 平撇, start: [52, 31], curveList: [{command: z, parameterList: [-12, 13, -26, 18, -41, 20]}]}
+        - {feature: 弯钩, start: [39, 40], curveList: [{command: c, parameterList: [12, 10, 22, 22, 19, 54]}]}
+        - {feature: 平撇, start: [50, 50], curveList: [{command: z, parameterList: [-9, 7, -21, 14, -40, 19]}]}
+        - {feature: 平撇, start: [57, 65], curveList: [{command: z, parameterList: [-15, 10, -29, 20, -50, 26]}]}
+        - {feature: 平撇, start: [86, 42], curveList: [{command: z, parameterList: [-6, 7, -18, 13, -33, 19]}]}
+        - {feature: 捺, start: [66, 54], curveList: [{command: c, parameterList: [4, 10, 9, 24, 28, 34]}]}
+    - id: 0xf0055
+      name: 象的形
+      type: component
+      strokes:
+        - {feature: 撇, start: [41, 2], curveList: [{command: c, parameterList: [-5, 8, -12, 16, -32, 25]}]}
+        - {feature: 横撇, start: [33, 11], curveList: [{command: h, parameterList: [41]}, {command: c, parameterList: [-7, 6, -12, 11, -21, 16]}]}
+    - id: 0xf0056
+      name: 象下兼容形
+      type: component
+      strokes:
+        - {feature: 竖, start: [20, 27], curveList: [{command: v, parameterList: [17]}]}
+        - {feature: 横折, start: [20, 27], curveList: [{command: h, parameterList: [67]}, {command: v, parameterList: [17]}]}
+        - {feature: 横, start: [20, 44], curveList: [{command: h, parameterList: [67]}]}
+        - {feature: 平撇, start: [53, 27], curveList: [{command: z, parameterList: [-4, 18, -19, 29, -41, 32]}]}
+        - {feature: 弯钩, start: [39, 48], curveList: [{command: c, parameterList: [12, 8, 22, 20, 19, 48]}]}
+        - {feature: 平撇, start: [50, 57], curveList: [{command: z, parameterList: [-9, 6, -21, 13, -40, 17]}]}
+        - {feature: 平撇, start: [57, 69], curveList: [{command: z, parameterList: [-15, 9, -29, 18, -50, 22]}]}
+        - {feature: 平撇, start: [86, 49], curveList: [{command: z, parameterList: [-6, 6, -18, 11, -33, 17]}]}
+        - {feature: 捺, start: [66, 59], curveList: [{command: c, parameterList: [4, 8, 9, 21, 28, 29]}]}
+    - id: 0x1282f
+      name: 象
       type: compound
-      tags: [中竖截断]
       operator: ⿱
-      operandList: [千, 黑]
-    卵:
-      type: compound
-      operator: ⿲
-      operandList: [卯, 丶, 丶]
-    克:
-      type: compound
-      tags: []
-      operator: ⿱
-      operandList: [古, 儿]
-    孑:
+      references:
+        - {id: 0xf0055, xbegin: 0, xend: 100, ybegin: 0, yend: 100}
+        - {id: 0xf0056, xbegin: 0, xend: 100, ybegin: 0, yend: 100}
+      strokes: [{index: 0}, {index: 1}]
+    - id: 0xf0057
+      name: 字形-56922的千形
+      type: component
+      strokes:
+        - {feature: 平撇, start: [80, 4], curveList: [{command: z, parameterList: [-12, 1, -40, 2, -60, 2]}]}
+        - {feature: 横, start: [8, 17], curveList: [{command: h, parameterList: [84]}]}
+        - {feature: 竖, start: [18, 27], curveList: [{command: v, parameterList: [27]}]}
+    - id: 0xf0058
+      name: 字形-56922的黑形
+      type: component
+      strokes:
+        - {feature: 横折, start: [18, 27], curveList: [{command: h, parameterList: [64]}, {command: v, parameterList: [27]}]}
+        - {feature: 点, start: [29, 37], curveList: [{command: c, parameterList: [4, 4, 6, 5, 10, 17]}]}
+        - {feature: 撇, start: [70, 37], curveList: [{command: c, parameterList: [-2, 4, -6, 8, -10, 17]}]}
+        - {feature: 横, start: [18, 54], curveList: [{command: h, parameterList: [64]}]}
+        - {feature: 竖, start: [50, 4], curveList: [{command: v, parameterList: [71]}]}
+        - {feature: 横, start: [13, 64], curveList: [{command: h, parameterList: [74]}]}
+        - {feature: 横, start: [7, 75], curveList: [{command: h, parameterList: [86]}]}
+        - {feature: 点, start: [21, 83], curveList: [{command: c, parameterList: [-2, 3, -7, 8, -13, 13]}]}
+        - {feature: 点, start: [36, 83], curveList: [{command: c, parameterList: [3, 3, 5, 6, 6, 13]}]}
+        - {feature: 点, start: [57, 83], curveList: [{command: c, parameterList: [3, 3, 5, 6, 8, 13]}]}
+        - {feature: 点, start: [77, 83], curveList: [{command: c, parameterList: [6, 3, 11, 8, 15, 13]}]}
+    - id: 0x56922
       type: compound
       operator: ⿻
-      operandList: [了, 一]
-    㐫:
+      references: [{id: 0xf0057}, {id: 0xf0058}]
+      strokes: [{index: 0}, {index: 1}]
+    - id: 0xf0059
+      name: 字形-0884d的立形
+      type: component
+      strokes:
+        - {feature: 点, start: [44, 7], curveList: [{command: c, parameterList: [4, 3, 7, 4, 10, 7]}]}
+        - {feature: 横, start: [10, 14], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 点, start: [18, 20], curveList: [{command: c, parameterList: [10, 6, 16, 11, 21, 16]}]}
+        - {feature: 撇, start: [82, 20], curveList: [{command: c, parameterList: [-5, 5, -12, 11, -21, 16]}]}
+        - {feature: 横, start: [6, 36], curveList: [{command: h, parameterList: [88]}]}
+    - id: 0xf005a
+      name: 字形-0884d的形
+      type: component
+      strokes:
+        - {feature: 平撇, start: [52, 36], curveList: [{command: z, parameterList: [-12, 12, -26, 16, -41, 19]}]}
+        - {feature: 弯钩, start: [39, 45], curveList: [{command: c, parameterList: [12, 9, 22, 21, 19, 50]}]}
+        - {feature: 平撇, start: [50, 54], curveList: [{command: z, parameterList: [-9, 7, -21, 13, -40, 18]}]}
+        - {feature: 平撇, start: [57, 67], curveList: [{command: z, parameterList: [-15, 10, -29, 19, -50, 24]}]}
+        - {feature: 平撇, start: [86, 46], curveList: [{command: z, parameterList: [-6, 7, -18, 12, -33, 18]}]}
+        - {feature: 捺, start: [66, 57], curveList: [{command: c, parameterList: [4, 9, 9, 22, 28, 31]}]}
+    - id: 0x0884d
       type: compound
-      operator: ⿶
-      operandList: [凵, 文]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    衰:
+      operator: ⿱
+      references:
+        - {id: 0xf0059, xbegin: 0, xend: 100, ybegin: 0, yend: 100}
+        - {id: 0xf005a, xbegin: 0, xend: 100, ybegin: 0, yend: 100}
+      strokes: [{index: 0}, {index: 1}]
+    # 台标「樊」保持上下结构，上部先写中间两个乂。
+    # 台标「彘」先写中间的矢，再写两边。
+    - {id: 0x6f300, type: compound, operator: ⿲, references: [{id: 0x00115}, {id: 0x25116}, {id: 0x0011d}], strokes: [{index: 1}, {index: 0}, {index: 2}]}
+    - {id: 0xf005b, name: 黃字底, type: compound, operator: ⿱, references: [{id: 0x00464}, {id: 0x00142}]}
+    # 以下为星陈的兼容字形。
+    - id: 0xf005c
+      name: 垂兼容形
+      type: component
+      strokes:
+        - {feature: 平撇, start: [82, 8], curveList: [{command: z, parameterList: [-12, 2, -40, 4, -64, 5]}]}
+        - {feature: 横, start: [8, 24], curveList: [{command: h, parameterList: [84]}]}
+        - {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [80]}]}
+        - {feature: 横, start: [10, 50], curveList: [{command: h, parameterList: [35]}]}
+        - {feature: 竖, start: [27, 38], curveList: [{command: v, parameterList: [30]}]}
+        - {feature: 横, start: [54, 50], curveList: [{command: h, parameterList: [36]}]}
+        - {feature: 竖, start: [72, 38], curveList: [{command: v, parameterList: [30]}]}
+        - {feature: 横, start: [12, 77], curveList: [{command: h, parameterList: [76]}]}
+        - {feature: 横, start: [8, 91], curveList: [{command: h, parameterList: [84]}]}
+    - {id: 0xf005d, type: compound, operator: ⿰, references: [{id: 0x00258}, {id: 0xf005c}]}
+    - {id: 0xf005e, type: compound, operator: ⿰, references: [{id: 0x0020d}, {id: 0xf005c}]}
+    - {id: 0xf005f, type: compound, operator: ⿰, references: [{id: 0x0032b}, {id: 0xf005c}]}
+    - {id: 0xf0060, type: compound, operator: ⿰, references: [{id: 0x00451}, {id: 0xf005c}]}
+    - {id: 0xf0061, type: compound, operator: ⿰, references: [{id: 0x002f0}, {id: 0xf005c}]}
+    - {id: 0xf0062, type: compound, operator: ⿰, references: [{id: 0x00486}, {id: 0xf005c}]}
+    - {id: 0xf0063, type: compound, operator: ⿰, references: [{id: 0x0017d}, {id: 0xf005c}]}
+    # 「𢦏」是六笔部件。包围字把内件插在框的前三笔和后三笔之间。
+    - id: 0xf0064
+      name: 𢦏兼容形
+      type: component
+      strokes:
+        - {feature: 横, start: [14, 15], curveList: [{command: h, parameterList: [40]}]}
+        - {feature: 竖, start: [34, 5], curveList: [{command: v, parameterList: [25]}]}
+        - {feature: 横, start: [9, 30], curveList: [{command: h, parameterList: [82]}]}
+        - {feature: 斜钩, start: [64, 6], curveList: [{command: c, parameterList: [0, 25, 0, 80, 19, 87]}]}
+        - {feature: 撇, start: [86, 50], curveList: [{command: c, parameterList: [-2, 15, -18, 34, -30, 42]}]}
+        - {feature: 点, start: [76, 15], curveList: [{command: c, parameterList: [4, 6, 9, 16, 11, 23]}]}
+    - {id: 0xf0065, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00258}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0066, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00721}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0067, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x6650e}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0068, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0032b}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0069, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x08324}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf006a, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00342}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf006b, type: compound, operator: ⿰, references: [{id: 0x002f0}, {id: 0x002f0}]}
+    - {id: 0xf006c, type: compound, operator: ⿰, references: [{id: 0x00258}, {id: 0xf006b}]}
+    - {id: 0xf006d, type: compound, operator: ⿱, references: [{id: 0xf006b}, {id: 0x01391}]}
+    - {id: 0xf006e, type: compound, operator: ⿵, references: [{id: 0x002a8}, {id: 0x46308}]}
+    - {id: 0xf006f, type: compound, operator: ⿰, references: [{id: 0x0028d}, {id: 0x3941a}]}
+    # 「羲」的一长横拆成相接的两笔，分别落在禾、戈。
+    - id: 0xf0070
+      name: 羲字底断笔兼容形
+      type: component
+      strokes:
+        - {feature: 平撇, start: [46, 8], curveList: [{command: z, parameterList: [-10, 2, -20, 3, -33, 3]}]}
+        - {feature: 横, start: [9, 24], curveList: [{command: h, parameterList: [40]}]}
+        - {feature: 竖, start: [32, 10], curveList: [{command: v, parameterList: [31]}]}
+        - {feature: 撇, start: [32, 24], curveList: [{command: c, parameterList: [-4, 6, -12, 10, -21, 14]}]}
+        - {feature: 点, start: [32, 24], curveList: [{command: c, parameterList: [6, 5, 13, 10, 18, 14]}]}
+        - {feature: 横, start: [14, 47], curveList: [{command: h, parameterList: [42]}]}
+        - {feature: 竖折折钩, start: [25, 47], curveList: [{command: v, parameterList: [17]}, {command: h, parameterList: [24]}, {command: v, parameterList: [22]}]}
+        - {feature: 横, start: [49, 24], curveList: [{command: h, parameterList: [42]}]}
+        - {feature: 斜钩, start: [64, 6], curveList: [{command: c, parameterList: [0, 25, 0, 80, 19, 87]}]}
+        - {feature: 撇, start: [84, 38], curveList: [{command: c, parameterList: [-2, 15, -18, 48, -30, 54]}]}
+        - {feature: 点, start: [76, 8], curveList: [{command: c, parameterList: [4, 6, 8, 10, 10, 16]}]}
+    - {id: 0xf0071, type: compound, operator: ⿱, references: [{id: 0x60118}, {id: 0xf0070}]}
+    - {id: 0xf0072, type: compound, operator: ⿰, references: [{id: 0x0036a}, {id: 0xf0071}]}
+    # 「命」保持上部覆盖「卩」，「夜」只重排右下角的点。
+    - id: 0xf007a
+      name: 命兼容形的合
+      type: component
+      strokes:
+        - {feature: 撇, start: [50, 3], curveList: [{command: c, parameterList: [-9, 11, -19, 21, -42, 31]}]}
+        - {feature: 捺, start: [50, 3], curveList: [{command: c, parameterList: [9, 11, 19, 21, 42, 31]}]}
+        - {feature: 横, start: [11, 43], curveList: [{command: h, parameterList: [78]}]}
+        - {feature: 竖, start: [4, 54], curveList: [{command: v, parameterList: [37]}]}
+        - {feature: 横折, start: [4, 54], curveList: [{command: h, parameterList: [55]}, {command: v, parameterList: [37]}]}
+        - {feature: 横, start: [4, 91], curveList: [{command: h, parameterList: [55]}]}
+    - {id: 0xf0073, type: compound, operator: ⿻, references: [{id: 0xf007a}, {id: 0x0017f, xbegin: 39, xend: 121, ybegin: 42, yend: 100}]}
+    - id: 0xf0074
+      type: component
+      name: 夜下角兼容笔顺
+      strokes:
+        - {feature: 撇, start: [41, 4], curveList: [{command: c, parameterList: [-4, 14, -17, 35, -31, 46]}]}
+        - {feature: 横撇, start: [31, 24], curveList: [{command: h, parameterList: [47]}, {command: c, parameterList: [-10, 20, -19, 49, -71, 67]}]}
+        - {feature: 捺, start: [31, 25], curveList: [{command: c, parameterList: [4, 28, 27, 52, 59, 64]}]}
+        - {feature: 平点, start: [44, 38], curveList: [{command: z, parameterList: [6, 3, 11, 7, 17, 17]}]}
+    - {id: 0xf0075, type: compound, operator: ⿰, references: [{id: 0x00137}, {id: 0xf0074}]}
+    - {id: 0xf0076, type: compound, operator: ⿱, references: [{id: 0x0016e}, {id: 0xf0075}]}
+    # 「燮」按左火、中言、右火落笔。
+    - {id: 0xf0077, type: compound, operator: ⿲, references: [{id: 0x003d9}, {id: 0x08405}, {id: 0x003d9}], strokes: [{index: 0}, {index: 1}, {index: 2}]}
+    - {id: 0xf0078, type: compound, operator: ⿱, references: [{id: 0xf0077}, {id: 0x00198}]}
+    - {id: 0xf0079, type: compound, operator: ⿰, references: [{id: 0x1e353}, {id: 0xf0078}]}
+    # 基本集收录的兼容拆分，复用实际分部和笔画。
+    - {id: 0xf0093, type: compound, operator: ⿰, references: [{id: 0x00137}, {id: 0xf005c}]}
+    - {id: 0xf0094, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00342}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0095, type: compound, operator: ⿰, references: [{id: 0x00137}, {id: 0xf0094}]}
+    - {id: 0xf0096, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0060e}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf0097, type: compound, operator: ⿰, references: [{id: 0x00137}, {id: 0xf0096}]}
+    - {id: 0xf0098, type: compound, operator: ⿲, references: [{id: 0x34209}, {id: 0x08405}, {id: 0x34209}], strokes: [{index: 0}, {index: 1}, {index: 2}], name: 龻按糸、言、糸取根}
+    - {id: 0xf0099, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x00105}]}
+    - {id: 0xf009a, type: compound, operator: ⿸, references: [{id: 0x0010a}, {id: 0xf005c}]}
+    - {id: 0xf009b, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x0032b}]}
+    - {id: 0xf009c, type: compound, operator: ⿴, references: [{id: 0x00259}, {id: 0xf009b}], strokes: [{index: 0, to: 1}, {index: 1}, {index: 0, from: 2}]}
+    - {id: 0xf009d, type: compound, operator: ⿰, references: [{id: 0x0020e}, {id: 0xf005c}]}
+    - {id: 0xf009e, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x002ca}]}
+    - {id: 0xf009f, type: compound, operator: ⿰, references: [{id: 0x0020e}, {id: 0xf009e}]}
+    - {id: 0xf00a0, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x00227}]}
+    - {id: 0xf00a1, type: compound, operator: ⿰, references: [{id: 0x002da}, {id: 0xf005c}]}
+    - {id: 0xf00a2, type: compound, operator: ⿹, references: [{id: 0x00723}, {id: 0x0036a}], strokes: [{index: 0, to: 4}, {index: 1}, {index: 0, from: 5}], name: 戠按共享交错笔顺取根}
+    - {id: 0xf00a3, type: compound, operator: ⿰, references: [{id: 0x002da}, {id: 0xf00a2}]}
+    - {id: 0xf00a4, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x002da}]}
+    - {id: 0xf00a5, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x002ce}]}
+    - {id: 0xf00a6, type: compound, operator: ⿰, references: [{id: 0x00261}, {id: 0xf005c}]}
+    - {id: 0xf00a7, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00721}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00a8, type: compound, operator: ⿱, references: [{id: 0x00261}, {id: 0xf00a7}]}
+    - {id: 0xf00a9, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x00261}]}
+    - {id: 0xf00aa, type: compound, operator: ⿰, references: [{id: 0x00262}, {id: 0xf00a2}]}
+    - {id: 0xf00ab, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0xaf000}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00ac, type: compound, operator: ⿰, references: [{id: 0x002af}, {id: 0xf00ab}]}
+    - {id: 0xf00ad, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x003e9}]}
+    - {id: 0xf00ae, type: compound, operator: ⿰, references: [{id: 0x0020d}, {id: 0xf00a7}]}
+    - {id: 0xf00af, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x00385}]}
+    - {id: 0xf00b0, type: compound, operator: ⿰, references: [{id: 0x0810e}, {id: 0xf00a2}]}
+    - {id: 0xf00b1, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x0036a}]}
+    - {id: 0xf00b2, type: compound, operator: ⿰, references: [{id: 0x0032b}, {id: 0xf00a2}]}
+    - {id: 0xf00b3, type: compound, operator: ⿰, references: [{id: 0x0033d}, {id: 0xf00ab}]}
+    - {id: 0xf00b4, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00258}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00b5, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf00b4}]}
+    - {id: 0xf00b6, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0032b}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00b7, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf00b6}]}
+    - {id: 0xf00b8, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf00ab}]}
+    - {id: 0xf00b9, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x6650e}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00ba, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf00b9}]}
+    - {id: 0xf00bb, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x0037c}]}
+    - {id: 0xf00bc, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf009e}]}
+    - {id: 0xf00bd, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf009b}]}
+    - {id: 0xf00be, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x003d9}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00bf, type: compound, operator: ⿰, references: [{id: 0x003d9}, {id: 0xf00a2}]}
+    - {id: 0xf00c0, type: compound, operator: ⿸, references: [{id: 0x004ae}, {id: 0xf00af}]}
+    - {id: 0xf00c1, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x0930e}]}
+    - {id: 0xf00c2, type: compound, operator: ⿸, references: [{id: 0x004ae}, {id: 0xf00c1}]}
+    - {id: 0xf00c3, type: compound, operator: ⿰, references: [{id: 0x00451}, {id: 0xf00b4}]}
+    - {id: 0xf00c4, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x00451}]}
+    - {id: 0xf00c5, type: compound, operator: ⿰, references: [{id: 0x1e103}, {id: 0xf005c}]}
+    - {id: 0xf00c6, type: compound, operator: ⿱, references: [{id: 0x0442b}, {id: 0xf005c}]}
+    - {id: 0xf00c7, type: compound, operator: ⿱, references: [{id: 0x0442b}, {id: 0xf00ab}]}
+    - {id: 0xf00c8, type: compound, operator: ⿰, references: [{id: 0x34209}, {id: 0xf005c}]}
+    - {id: 0xf00c9, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x00448}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}], name: 繊字边}
+    - {id: 0xf00ca, type: compound, operator: ⿰, references: [{id: 0x34209}, {id: 0xf00c9}]}
+    - {id: 0xf00cb, type: compound, operator: ⿰, references: [{id: 0x34209}, {id: 0xf00a2}]}
+    - {id: 0xf00cc, type: compound, operator: ⿰, references: [{id: 0x34209}, {id: 0xf00ab}]}
+    - {id: 0xf00cd, type: compound, operator: ⿰, references: [{id: 0x34209}, {id: 0xf00ad}]}
+    - {id: 0xf00ce, type: compound, operator: ⿰, references: [{id: 0x0050b}, {id: 0xf00a2}]}
+    - {id: 0xf00cf, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0930e}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00d0, type: compound, operator: ⿰, references: [{id: 0x003c2}, {id: 0xf005c}]}
+    - {id: 0xf00d1, type: compound, operator: ⿰, references: [{id: 0x003b2}, {id: 0xf00a2}]}
+    - {id: 0xf00d2, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x20243}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00d3, type: compound, operator: ⿱, references: [{id: 0x18103}, {id: 0xf005c}]}
+    - {id: 0xf00d4, type: compound, operator: ⿱, references: [{id: 0x00215}, {id: 0xf00ce}]}
+    - {id: 0xf00d5, type: compound, operator: ⿱, references: [{id: 0x00215}, {id: 0xf009b}]}
+    - {id: 0xf00d6, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0053c}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00d7, type: compound, operator: ⿰, references: [{id: 0x0053c}, {id: 0xf00a2}]}
+    - {id: 0xf00d8, type: compound, operator: ⿰, references: [{id: 0x0053c}, {id: 0xf00a7}]}
+    - {id: 0xf00d9, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x0053c}]}
+    - {id: 0xf00da, type: compound, operator: ⿰, references: [{id: 0x004b9}, {id: 0xf00b9}]}
+    - {id: 0xf00db, type: compound, operator: ⿰, references: [{id: 0x08405}, {id: 0xf005c}]}
+    - {id: 0xf00dc, type: compound, operator: ⿰, references: [{id: 0x08405}, {id: 0xf00a2}]}
+    - {id: 0xf00dd, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x04208}]}
+    - {id: 0xf00de, type: compound, operator: ⿰, references: [{id: 0x6d109}, {id: 0xf00b4}]}
+    - {id: 0xf00df, type: compound, operator: ⿰, references: [{id: 0x0063c}, {id: 0xf00a2}]}
+    - {id: 0xf00e0, type: compound, operator: ⿰, references: [{id: 0xf005c}, {id: 0x0017d}]}
+    - {id: 0xf00e1, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x0061c}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}]}
+    - {id: 0xf00e2, type: compound, operator: ⿰, references: [{id: 0x04656}, {id: 0xf005c}]}
+    - {id: 0xf00e3, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x1e244}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}], name: 鐡字边}
+    - {id: 0xf00e4, type: compound, operator: ⿰, references: [{id: 0x04656}, {id: 0xf00e3}]}
+    - {id: 0xf00e5, type: compound, operator: ⿹, references: [{id: 0xf0064}, {id: 0x1e317}], strokes: [{index: 0, to: 2}, {index: 1}, {index: 0, from: 3}], name: 䟈字心}
+    - {id: 0xf00e6, type: compound, operator: ⿰, references: [{id: 0x04656}, {id: 0xf00e5}]}
+    - {id: 0xf00e7, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x04656}]}
+    - {id: 0xf00e8, type: compound, operator: ⿰, references: [{id: 0x56502}, {id: 0xf00e5}]}
+    - {id: 0xf00e9, type: compound, operator: ⿱, references: [{id: 0xf0098}, {id: 0x56623}]}
+    - {id: 0xf0090, name: 港台标黽中, type: component, strokes: [{feature: 竖, start: [15, 11], curveList: [{command: v, parameterList: [16]}]}, {feature: 横折, start: [15, 11], curveList: [{command: h, parameterList: [70]}, {command: v, parameterList: [16]}]}, {feature: 横, start: [15, 27], curveList: [{command: h, parameterList: [25]}]}, {feature: 横, start: [60, 27], curveList: [{command: h, parameterList: [25]}]}, {feature: 竖, start: [60, 11], curveList: [{command: v, parameterList: [64]}]}, {feature: 竖弯钩, start: [40, 11], curveList: [{command: v, parameterList: [82]}, {command: h, parameterList: [53]}]}]}
+    # 奐字头由负字头和包围八或人的字腰构成。
+    - {id: 0xf0091, name: 奐字头, type: compound, operator: ⿱, references: [{id: 0x0014e}, {id: 0x0c104}]}
+    - {id: 0xf0092, name: 奐字头·港台标, type: compound, operator: ⿱, references: [{id: 0x0014e}, {id: 0x09101}]}
+    # 复用已核实的命、垂、羲、夜兼容形及港标於，补充基本集宿主。
+    - {id: 0xf00ea, type: compound, operator: ⿰, references: [{id: 0x0020d}, {id: 0xf0073}]}
+    - {id: 0xf00eb, type: compound, operator: ⿰, references: [{id: 0x0032b}, {id: 0xf0073}]}
+    - {id: 0xf00ec, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf005c}]}
+    - {id: 0xf00ed, type: compound, operator: ⿰, references: [{id: 0xf005c}, {id: 0x0034f}]}
+    - {id: 0xf00ee, type: compound, operator: ⿰, references: [{id: 0x003d9}, {id: 0xf0071}]}
+    - {id: 0xf00ef, type: compound, operator: ⿰, references: [{id: 0x00399}, {id: 0xf0071}]}
+    - {id: 0xf00f0, type: compound, operator: ⿰, references: [{id: 0xf0076}, {id: 0x56623}]}
+    - {id: 0xf00f1, type: compound, operator: ⿰, references: [{id: 0x5662a}, {id: 0x46308}]}
+    # 與字头接点修复后，兼容形沿原分部取根，保留已收录的调整码。
+    - {id: 0xf00f2, type: compound, name: 與字头·保留分部兼容, operator: ⿱, references: [{id: 0x86202}, {id: 0x00000, attach_to_previous: true}]}
+    - {id: 0xf00f3, type: compound, operator: ⿱, references: [{id: 0xf00f2}, {id: 0x00142}]}
+    - {id: 0xf00f4, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x00385}]}
+    - {id: 0xf00f5, type: compound, operator: ⿰, references: [{id: 0xf00f3}, {id: 0x09139}]}
+    - {id: 0xf00f6, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x1e103}]}
+    - {id: 0xf00f7, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x00201}]}
+    - {id: 0xf00f8, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x08405}]}
+    - {id: 0xf00f9, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x0060e}]}
+    - {id: 0xf00fa, type: compound, operator: ⿱, references: [{id: 0xf00f3}, {id: 0x56623}]}
+    # 从共享微字心的实际三笔提取，按普通字根规则匹配。
+    - {id: 0xf00fb, type: component, name: 兀·横儿分离形, strokes: [{feature: 横, start: [6, 45], curveList: [{command: h, parameterList: [88]}]}, {feature: 撇, start: [34, 50], curveList: [{command: c, parameterList: [0, 28, 0, 39, -26, 48]}]}, {feature: 竖弯钩, start: [66, 50], curveList: [{command: v, parameterList: [48]}, {command: h, parameterList: [26]}]}]}
+    # 亙按一、亙心、一分部，贴合上下两横并保留共享原形的笔画几何。
+    - id: 0x0051e
       type: compound
       operator: ⿳
-      operandList: [, 一, ]
-    兕:
-      type: compound
-      operator: ⿱
-      operandList: [, 兀]
-    哀:
-      type: compound
-      operator: ⿱
-      operandList: [, ]
-    容:
-      type: compound
-      operator: ⿳
-      operandList: [穴, , 口]
-    襄:
-      type: compound
-      operator: ⿱
-      operandList: [, ]
-    :
-      type: compound
-      tags: [横向包夹]
-      operator: ⿻
-      operandList: [, 米]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    胤:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿻
-      operandList: [儿, ]
-      order: [{index: 0, strokes: 1}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    龠:
-      - {type: compound, operator: ⿱, operandList: [, ]}
-    衷:
-      type: compound
-      operator: ⿳
-      operandList: [, 丨, ]
-    為:
-      type: compound
-      operator: ⿻
-      operandList: [丶, ]
-    :
-      type: compound
-      operator: ⿲
-      operandList: [, , 丄]
-    :
-      type: compound
-      tags: [中竖截断]
-      operator: ⿱
-      operandList: [, 氺]
-    黃:
-      type: compound
-      operator: ⿳
-      operandList: [艹, 二, ]
-    龜:
-      type: compound
-      operator: ⿱
-      operandList: [丿, ]
-    :
-      type: compound
-      operator: ⿱
-      operandList: [二, 业]
-    :
-      type: compound
-      operator: ⿵
-      operandList: [, 一]
-      order: [{index: 0, strokes: 6}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    :
-      type: compound
-      operator: ⿹
-      operandList: [, 一]
-      order: [{index: 0, strokes: 5}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    痲:
-      type: compound
-      operator: ⿰
-      operandList: [冫, 麻]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    痳:
-      type: compound
-      operator: ⿰
-      operandList: [冫, 麻]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    :
-      type: compound
-      operator: ⿳
-      operandList: [龷, 冂, 山]
-    :
-      type: compound
-      operator: ⿱
-      operandList: [, 一]
-    喪:
-      type: compound
-      operator: ⿱
-      operandList: [, ]
-    :
-      - {type: compound, operator: ⿱, operandList: [, ]}
-    䘮:
-      type: compound
-      operator: ⿱
-      operandList: [, ]
-    㝐:
-      type: compound
-      operator: ⿱
-      operandList: [穴, 厶]
-    㸃:
-      type: compound
-      operator: ⿺
-      operandList: [黑, 占]
-    :
-      type: derived_component
-      source: 乍
-      strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: 横, start: [21, 94], curveList: [{command: h, parameterList: [71]}]}]
-    㧉:
-      type: compound
-      operator: ⿰
-      operandList: [扌, 气]
-    奐:
-      type: compound
-      operator: ⿱
-      operandList: [, 大]
-    烉:
-      type: compound
-      operator: ⿱
-      operandList: [, 火]
-    㐯:
-      type: compound
-      operator: ⿳
-      operandList: [, 口, 香]
-    :
-      type: compound
-      operator: ⿲
-      operandList: [止, 百, 巳]
-      order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}, {index: 2, strokes: 0}]
-    裛:
-      type: compound
-      operator: ⿳
-      operandList: [, 巴, ]
-    󲜬:
-      type: spliced_component
-      operator: ⿻
-      operandList: [, 丷]
-    卿:
-      type: compound
-      tags: [横向包夹]
-      operator: ⿴
-      operandList: [卯, ]
-      order: [{index: 0, strokes: 3}, {index: 1, strokes: 0}, {index: 0, strokes: 0}]
-    命:
-      - {type: compound, operator: ⿱, operandList: [亼, 叩], tags: [G, H, J, 'N', K, T, V]}
-      - {type: compound, tags: [G, H, T, J, K, 'N', V], operator: ⿸, operandList: [合, 卩]}
-    垂:
-      - {type: basic_component, tags: [G, J, 'N', K, V], strokes: [{feature: 平撇, start: [84, 7], curveList: [{command: z, parameterList: [-18, 4, -40, 5, -71, 6]}]}, {feature: 横, start: [12, 28], curveList: [{command: h, parameterList: [76]}]}, {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [79]}]}, {feature: 横, start: [6, 48], curveList: [{command: h, parameterList: [88]}]}, {feature: 竖, start: [26, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 竖, start: [74, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 横, start: [11, 70], curveList: [{command: h, parameterList: [78]}]}, {feature: 横, start: [13, 90], curveList: [{command: h, parameterList: [74]}]}]}
-      - {type: basic_component, tags: [G, J, 'N', K, V], strokes: [{feature: 平撇, start: [84, 7], curveList: [{command: z, parameterList: [-18, 4, -40, 5, -71, 6]}]}, {feature: 横, start: [12, 28], curveList: [{command: h, parameterList: [76]}]}, {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [79]}]}, {feature: 横, start: [6, 48], curveList: [{command: h, parameterList: [88]}]}, {feature: 竖, start: [26, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 竖, start: [74, 28], curveList: [{command: v, parameterList: [42]}]}, {feature: 横, start: [11, 70], curveList: [{command: h, parameterList: [78]}]}, {feature: 横, start: [13, 90], curveList: [{command: h, parameterList: [74]}]}]}
-    㠯:
-      - {type: derived_component, source: , strokes: [{feature: 竖, start: [20, 20], curveList: [{command: v, parameterList: [60]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 横折, start: [20, 55], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [25]}]}, {feature: 横, start: [20, 80], curveList: [{command: h, parameterList: [60]}]}], tags: [G, J, 'N', K, T]}
-      - {type: derived_component, source: , strokes: [{feature: 竖, start: [20, 20], curveList: [{command: v, parameterList: [60]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 横折, start: [20, 55], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [25]}]}, {feature: 横, start: [20, 80], curveList: [{command: h, parameterList: [60]}]}], tags: [G, J, 'N', K, T]}
-    :
-      - {type: derived_component, source: 夂, strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: 平点, start: [43, 45], curveList: [{command: z, parameterList: [6, 3, 11, 7, 15, 12]}]}, {feature: reference, index: 2}]}
-      - {type: derived_component, source: 夂, strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: 平点, start: [43, 45], curveList: [{command: z, parameterList: [6, 3, 11, 7, 15, 12]}]}]}
-    :
-      - {type: derived_component, source: 戈, strokes: [{feature: 横, start: [15, 15], curveList: [{command: h, parameterList: [30]}]}, {feature: 竖, start: [30, 5], curveList: [{command: v, parameterList: [25]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-      - {type: derived_component, source: 戈, strokes: [{feature: 横, start: [15, 15], curveList: [{command: h, parameterList: [30]}]}, {feature: 竖, start: [30, 5], curveList: [{command: v, parameterList: [25]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-    :
-      - {type: derived_component, source: 戈, strokes: [{feature: 平撇, start: [40, 13], curveList: [{command: z, parameterList: [-5, 1, -10, 3, -16, 3]}]}, {feature: reference, index: 0}, {feature: 竖, start: [33, 14], curveList: [{command: v, parameterList: [37]}]}, {feature: 撇, start: [33, 30], curveList: [{command: c, parameterList: [-3, 5, -7, 8, -15, 14]}]}, {feature: 点, start: [33, 30], curveList: [{command: c, parameterList: [3, 7, 8, 10, 13, 14]}]}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-      - {type: derived_component, source: 戈, strokes: [{feature: 平撇, start: [40, 13], curveList: [{command: z, parameterList: [-5, 1, -10, 3, -16, 3]}]}, {feature: reference, index: 0}, {feature: 竖, start: [33, 14], curveList: [{command: v, parameterList: [37]}]}, {feature: 撇, start: [33, 30], curveList: [{command: c, parameterList: [-3, 5, -7, 8, -15, 14]}]}, {feature: 点, start: [33, 30], curveList: [{command: c, parameterList: [3, 7, 8, 10, 13, 14]}]}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-    :
-      - {type: derived_component, source: 戈, strokes: [{feature: 点, start: [34, 11], curveList: [{command: c, parameterList: [1, 2, 1, 3, 1, 5]}]}, {feature: 横, start: [23, 16], curveList: [{command: h, parameterList: [20]}]}, {feature: 点, start: [27, 24], curveList: [{command: c, parameterList: [1, 3, 1, 5, 1, 6]}]}, {feature: 撇, start: [41, 24], curveList: [{command: c, parameterList: [0, 2, -1, 4, -2, 6]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-      - {type: derived_component, source: 戈, strokes: [{feature: 点, start: [34, 11], curveList: [{command: c, parameterList: [1, 2, 1, 3, 1, 5]}]}, {feature: 横, start: [23, 16], curveList: [{command: h, parameterList: [20]}]}, {feature: 点, start: [27, 24], curveList: [{command: c, parameterList: [1, 3, 1, 5, 1, 6]}]}, {feature: 撇, start: [41, 24], curveList: [{command: c, parameterList: [0, 2, -1, 4, -2, 6]}]}, {feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}]}
-  repertoire:
-    :
-      unicode: 61444
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: []
-      ambiguous: false
-      name: 亙无二
-      character: {码位: 61444}
-    :
-      unicode: 61441
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      gf3001_id: null
-      ambiguous: false
-      name: 戈无一
-      glyphs: []
-      character: {码位: 61441}
+      references:
+        - {id: 0x00000, xbegin: 5, xend: 95, ybegin: 0, yend: 24}
+        - {id: 0x00382, ybegin: 0, yend: 100, attach_to_previous: true}
+        - {id: 0x00000, xbegin: 1, xend: 99, attach_to_previous: true}
+    # 畢的兼容形只将两条侧竖各收短三单位，使艹与举字底 #209 留隙。
+    - id: 0xf00fc
+      type: component
+      name: 畢·兼容拆分
+      strokes:
+        - {feature: 竖, start: [20, 10], curveList: [{command: v, parameterList: [26]}]}
+        - {feature: 横折, start: [20, 10], curveList: [{command: h, parameterList: [60]}, {command: v, parameterList: [26]}]}
+        - {feature: 横, start: [20, 23], curveList: [{command: h, parameterList: [60]}]}
+        - {feature: 横, start: [20, 36], curveList: [{command: h, parameterList: [60]}]}
+        - {feature: 横, start: [6, 53], curveList: [{command: h, parameterList: [88]}]}
+        - {feature: 竖, start: [26, 39], curveList: [{command: v, parameterList: [26]}]}
+        - {feature: 竖, start: [74, 39], curveList: [{command: v, parameterList: [26]}]}
+        - {feature: 横, start: [11, 68], curveList: [{command: h, parameterList: [78]}]}
+        - {feature: 横, start: [13, 82], curveList: [{command: h, parameterList: [74]}]}
+        - {feature: 竖, start: [50, 10], curveList: [{command: v, parameterList: [83]}]}
+    - {id: 0xf00fd, type: compound, operator: ⿰, references: [{id: 0x002ae}, {id: 0xf00fc}], name: 滭·畢兼容拆分}
+    - {id: 0xf00fe, type: compound, operator: ⿰, references: [{id: 0x003d9}, {id: 0xf00fc}], name: 熚·畢兼容拆分}
+    - {id: 0xf00ff, type: compound, operator: ⿰, references: [{id: 0x004b9}, {id: 0xf00fc}], name: 襅·畢兼容拆分}
+    - {id: 0xf0100, type: compound, operator: ⿰, references: [{id: 0x04662}, {id: 0xf00fc}], name: 饆·畢兼容拆分}
+    - {id: 0xf0101, type: compound, operator: ⿺, references: [{id: 0x1c60c}, {id: 0xf00fc}], name: 魓·畢兼容拆分}
+    # 跨分部的穴、京上：重组原复合体，复用已有完整分部。
+    - {id: 0xd7853, type: compound, operator: ⿳, references: [{id: 0x28104}, {id: 0x00197}, {id: 0x0032b}]}
+    - {id: 0x08a2a, type: compound, operator: ⿳, references: [{id: 0x0820a}, {id: 0xd7003}, {id: 0x003bd}]}
+    # 痲、痳展开实笔画供跨分部取麻；左侧点用平点，末端左收一单位以匹配冫。
+    - id: 0x68713
+      type: component
+      name: 痲·跨分部取麻
+      strokes:
+        - {feature: 点, start: [53, 6], curveList: [{command: c, parameterList: [3, 4, 5, 8, 6, 12]}]}
+        - {feature: 横, start: [25, 18], curveList: [{command: h, parameterList: [66]}]}
+        - {feature: 撇, start: [25, 18], curveList: [{command: c, parameterList: [0, 35, 0, 50, -12, 75]}]}
+        - {feature: 平点, start: [8, 24], curveList: [{command: z, parameterList: [5, 4, 9, 10, 11, 15]}]}
+        - {feature: 提, start: [7, 63], curveList: [{command: l, parameterList: [12, -2]}]}
+        - {feature: 横, start: [29, 43], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖, start: [45, 28], curveList: [{command: v, parameterList: [64]}]}
+        - {feature: 撇, start: [37, 53], curveList: [{command: c, parameterList: [0, 14, 0, 25, -7, 35]}]}
+        - {feature: 竖弯, start: [52, 53], curveList: [{command: v, parameterList: [35]}, {command: h, parameterList: [7]}]}
+        - {feature: 横, start: [63, 43], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖, start: [78, 28], curveList: [{command: v, parameterList: [64]}]}
+        - {feature: 撇, start: [70, 53], curveList: [{command: c, parameterList: [0, 14, 0, 25, -6, 35]}]}
+        - {feature: 竖弯, start: [86, 53], curveList: [{command: v, parameterList: [35]}, {command: h, parameterList: [7]}]}
+    - id: 0x68710
+      type: component
+      name: 痳·跨分部取麻
+      strokes:
+        - {feature: 点, start: [53, 6], curveList: [{command: c, parameterList: [3, 4, 5, 8, 6, 12]}]}
+        - {feature: 横, start: [25, 18], curveList: [{command: h, parameterList: [66]}]}
+        - {feature: 撇, start: [25, 18], curveList: [{command: c, parameterList: [0, 35, 0, 50, -12, 75]}]}
+        - {feature: 平点, start: [8, 24], curveList: [{command: z, parameterList: [5, 4, 9, 10, 11, 15]}]}
+        - {feature: 提, start: [7, 63], curveList: [{command: l, parameterList: [12, -2]}]}
+        - {feature: 横, start: [29, 44], curveList: [{command: h, parameterList: [31]}]}
+        - {feature: 竖, start: [45, 28], curveList: [{command: v, parameterList: [64]}]}
+        - {feature: 撇, start: [45, 44], curveList: [{command: c, parameterList: [-4, 17, -9, 29, -15, 36]}]}
+        - {feature: 捺, start: [45, 44], curveList: [{command: c, parameterList: [3, 17, 8, 29, 14, 36]}]}
+        - {feature: 横, start: [63, 44], curveList: [{command: h, parameterList: [31]}]}
+        - {feature: 竖, start: [78, 28], curveList: [{command: v, parameterList: [64]}]}
+        - {feature: 撇, start: [78, 44], curveList: [{command: c, parameterList: [-3, 17, -8, 29, -14, 36]}]}
+        - {feature: 捺, start: [78, 44], curveList: [{command: c, parameterList: [4, 17, 9, 29, 15, 36]}]}
+    # 満字旁保留九笔，艹贴下横成龷；山中竖从冂框横处起笔。
+    - id: 0x8c573
+      type: component
+      name: 満字旁·跨分部取龷
+      strokes:
+        - {feature: 横, start: [4, 17], curveList: [{command: h, parameterList: [88]}]}
+        - {feature: 竖, start: [33, 3], curveList: [{command: v, parameterList: [29]}]}
+        - {feature: 竖, start: [67, 3], curveList: [{command: v, parameterList: [29]}]}
+        - {feature: 横, start: [8, 32], curveList: [{command: h, parameterList: [84]}]}
+        - {feature: 竖, start: [14, 45], curveList: [{command: v, parameterList: [44]}]}
+        - {feature: 横折钩, start: [14, 45], curveList: [{command: h, parameterList: [72]}, {command: v, parameterList: [44]}]}
+        - {feature: 竖, start: [50, 45], curveList: [{command: v, parameterList: [31]}]}
+        - {feature: 竖折, start: [29, 57], curveList: [{command: v, parameterList: [19]}, {command: h, parameterList: [42]}]}
+        - {feature: 竖, start: [71, 57], curveList: [{command: v, parameterList: [19]}]}
+    # 互的首横上移三单位，与彑形留隙，避免新增匸根跨两根认取。
+    - {id: 0x0034e, type: component, name: 互·首横分离, strokes: [{feature: 横, start: [10, 9], curveList: [{command: h, parameterList: [80]}]}, {feature: 竖折, start: [26, 12], curveList: [{command: v, parameterList: [54]}, {command: h, parameterList: [46]}]}, {feature: 横折, start: [26, 36], curveList: [{command: h, parameterList: [46]}, {command: v, parameterList: [54]}]}, {feature: 横, start: [7, 90], curveList: [{command: h, parameterList: [86]}]}]}
+    # 爕、羉及髙保留发布表已收录的兼容笔顺或认根路径。
+    - {id: 0xf0102, type: compound, operator: ⿱, references: [{id: 0x56a9b}, {id: 0x003d9}]}
+    - {id: 0xf0103, type: compound, operator: ⿲, references: [{id: 0x34209}, {id: 0x08405}, {id: 0x34204}], strokes: [{index: 0}, {index: 1}, {index: 2}]}
+    - {id: 0xf0104, type: compound, operator: ⿱, references: [{id: 0x00478}, {id: 0xf0103}]}
+    # 霊字底的七笔整体分析，恢复跨分部的二、业。
+    - id: 0x0150f
+      type: component
+      name: 霊字底·跨分部取二
+      strokes:
+        - {feature: 横, start: [6, 6], curveList: [{command: h, parameterList: [88]}]}
+        - {feature: 横, start: [10, 19], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 竖, start: [40, 19], curveList: [{command: v, parameterList: [75]}]}
+        - {feature: 竖, start: [60, 19], curveList: [{command: v, parameterList: [75]}]}
+        - {feature: 点, start: [12, 36], curveList: [{command: c, parameterList: [4, 10, 9, 23, 14, 40]}]}
+        - {feature: 撇, start: [88, 36], curveList: [{command: c, parameterList: [-3, 14, -7, 25, -14, 40]}]}
+        - {feature: 横, start: [10, 94], curveList: [{command: h, parameterList: [80]}]}
+    - id: 0xf0105
+      type: component
+      name: 𠅘字头字头
+      strokes:
+        - {feature: 点, start: [44, 5], curveList: [{command: c, parameterList: [4, 5, 6, 8, 8, 14]}]}
+        - {feature: 横, start: [10, 23], curveList: [{command: h, parameterList: [80]}]}
+        - {feature: 竖, start: [36, 23], curveList: [{command: v, parameterList: [65]}]}
+        - {feature: 竖, start: [64, 23], curveList: [{command: v, parameterList: [65]}]}
+        - {feature: 横, start: [36, 45], curveList: [{command: h, parameterList: [28]}]}
+        - {feature: 横, start: [36, 68], curveList: [{command: h, parameterList: [28]}]}
+    - {id: 0xf0106, type: compound, operator: ⿱, references: [{id: 0xf0105}, {id: 0x0d209, attach_to_previous: true}]}
+    # 长竖耳和赱的点长撇形均作为普通字根，不区分整形与切片。
+    - type: component
+      name: 聽字旁长竖耳形
+      id: 0xf0107
+      strokes:
+        - {feature: 横, start: [14, 10], curveList: [{command: h, parameterList: [74]}]}
+        - {feature: 竖, start: [27, 10], curveList: [{command: v, parameterList: [43]}]}
+        - {feature: 竖, start: [73, 10], curveList: [{command: v, parameterList: [84]}]}
+        - {feature: 横, start: [27, 25], curveList: [{command: h, parameterList: [46]}]}
+        - {feature: 横, start: [27, 39], curveList: [{command: h, parameterList: [46]}]}
+        - {feature: 提, start: [11, 54], curveList: [{command: l, parameterList: [62, -4]}]}
+    # 斲及鬭的共用字旁交换前两笔，几何不变。
+    - id: 0x0090b
+      type: component
+      name: 斲字旁
+      strokes:
+        - {feature: 竖折折, start: [20, 10], curveList: [{command: v, parameterList: [20]}, {command: h, parameterList: [20]}, {command: v, parameterList: [20]}]}
+        - {feature: 横折, start: [20, 10], curveList: [{command: h, parameterList: [20]}, {command: v, parameterList: [20]}]}
+        - {feature: 横, start: [20, 50], curveList: [{command: h, parameterList: [20]}]}
+        - {feature: 竖折折, start: [20, 50], curveList: [{command: v, parameterList: [20]}, {command: h, parameterList: [20]}, {command: v, parameterList: [20]}]}
+        - {feature: 横折, start: [60, 10], curveList: [{command: h, parameterList: [20]}, {command: v, parameterList: [20]}]}
+        - {feature: 横, start: [60, 30], curveList: [{command: h, parameterList: [20]}]}
+        - {feature: 竖折折, start: [60, 10], curveList: [{command: v, parameterList: [40]}, {command: h, parameterList: [20]}, {command: v, parameterList: [20]}]}
+        - {feature: 横, start: [60, 70], curveList: [{command: h, parameterList: [20]}]}
+        - {feature: 竖, start: [60, 70], curveList: [{command: v, parameterList: [20]}]}
+        - {feature: 横, start: [20, 90], curveList: [{command: h, parameterList: [60]}]}
+    # 羋保留中竖先写的兼容顺序。
+    - id: 0xf0108
+      type: component
+      name: 羋字头·中竖先写兼容
+      strokes:
+        - {feature: 竖, start: [50, 10], curveList: [{command: v, parameterList: [80]}]}
+        - {feature: 竖, start: [30, 10], curveList: [{command: v, parameterList: [80]}]}
+        - {feature: 横, start: [10, 50], curveList: [{command: h, parameterList: [20]}]}
+        - {feature: 竖, start: [70, 10], curveList: [{command: v, parameterList: [80]}]}
+        - {feature: 横, start: [70, 50], curveList: [{command: h, parameterList: [20]}]}
+    - {type: compound, operator: ⿱, references: [{id: 0xf0108}, {id: 0x00201}], id: 0xf0109}
+    - type: component
+      name: 赱字底的点长撇形
+      id: 0xf010a
+      strokes:
+        - {feature: 点, start: [19, 16], curveList: [{command: c, parameterList: [7, 4, 13, 9, 19, 19]}]}
+        - {feature: 撇, start: [81, 16], curveList: [{command: c, parameterList: [-9, 29, -43, 60, -70, 70]}]}
+    # 喪将底横贴合畏字底，再从十二笔中自动取十、口、口、畏下。
+    - id: 0xd7631
+      type: component
+      strokes:
+        - {feature: 横, start: [14, 28], curveList: [{command: h, parameterList: [72]}]}
+        - {feature: 竖, start: [50, 3], curveList: [{command: v, parameterList: [60]}]}
+        - {feature: 竖, start: [3, 33], curveList: [{command: v, parameterList: [17]}]}
+        - {feature: 横折, start: [3, 33], curveList: [{command: h, parameterList: [44]}, {command: v, parameterList: [17]}]}
+        - {feature: 横, start: [3, 50], curveList: [{command: h, parameterList: [44]}]}
+        - {feature: 竖, start: [53, 33], curveList: [{command: v, parameterList: [17]}]}
+        - {feature: 横折, start: [53, 33], curveList: [{command: h, parameterList: [44]}, {command: v, parameterList: [17]}]}
+        - {feature: 横, start: [53, 50], curveList: [{command: h, parameterList: [44]}]}
+        - {feature: 横, start: [7, 63], curveList: [{command: h, parameterList: [86]}]}
+        - {feature: 竖提, start: [20, 63], curveList: [{command: v, parameterList: [28]}, {command: l, parameterList: [20, -1]}]}
+        - {feature: 平撇, start: [84, 75], curveList: [{command: z, parameterList: [-10, 5, -20, 7, -23, 7]}]}
+        - {feature: 捺, start: [47, 63], curveList: [{command: c, parameterList: [3, 12, 11, 22, 45, 29]}]}
+    # 養系的兼容形让人形上端分开，自动取八、一、艮；规范地区形保持。
+    - {id: 0xf010b, type: compound, operator: ⿱, references: [{id: 0x00143, xbegin: 3, xend: 97, ybegin: -60, yend: 123}, {id: 0x00000, xbegin: 6, xend: 94, ybegin: 59, yend: 109}], name: 養字中·八形兼容}
+    - {id: 0xf010c, type: compound, operator: ⿱, references: [{id: 0xf010b}, {id: 0x0057c}], name: 養字底·八一艮兼容}
+    - {id: 0xf010d, type: compound, operator: ⿱, references: [{id: 0x60118}, {id: 0xf010c}], name: 養·八一艮兼容}
+    - {type: compound, operator: ⿸, references: [{id: 0x004ae}, {id: 0xf010d}], id: 0xf010e}
+    - {type: compound, operator: ⿰, references: [{id: 0x1e103}, {id: 0xf010d}], id: 0xf010f}
+    # 亹、斖的取根兼容形：中横两端留隙，排除完整月形。
+    - id: 0xf0110
+      type: component
+      name: 亹字心·横两端留隙兼容
+      strokes:
+        - {feature: 竖, start: [35, 15], curveList: [{command: v, parameterList: [57]}]}
+        - {feature: 横折, start: [35, 15], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [57]}]}
+        - {feature: 横, start: [38, 35], curveList: [{command: h, parameterList: [24]}]}
+        - {feature: 横, start: [35, 52], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖折, start: [50, 52], curveList: [{command: v, parameterList: [20]}, {command: h, parameterList: [15]}]}
+    - {id: 0xf0111, type: compound, name: 亹字中·T中件先写, operator: ⿴, references: [{id: 0x0080f}, {id: 0xf0110, xbegin: 0, xend: 100, ybegin: 0, yend: 100}], strokes: [{index: 1}, {index: 0}]}
+    - {id: 0xf0112, type: compound, name: 亹·T, operator: ⿳, references: [{id: 0x0016e}, {id: 0xf0111}, {id: 0x00452}]}
+    - id: 0xf0113
+      type: component
+      name: 斖字心·横两端留隙兼容
+      strokes:
+        - {feature: 竖, start: [35, 15], curveList: [{command: v, parameterList: [57]}]}
+        - {feature: 横折, start: [35, 15], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [57]}]}
+        - {feature: 横, start: [38, 35], curveList: [{command: h, parameterList: [24]}]}
+        - {feature: 横, start: [35, 52], curveList: [{command: h, parameterList: [30]}]}
+        - {feature: 竖, start: [50, 52], curveList: [{command: v, parameterList: [20]}]}
+    - {id: 0xf0114, type: compound, name: 釁字头·T中件先写, operator: ⿴, references: [{id: 0x0080f}, {id: 0xf0113, xbegin: 0, xend: 100, ybegin: 0, yend: 100}], strokes: [{index: 1}, {index: 0}]}
+    - {id: 0xf0115, type: compound, name: 斖字底·T, operator: ⿱, references: [{id: 0xf0114}, {id: 0x00452}]}
+    - {id: 0xf0116, type: compound, name: 斖·T, operator: ⿱, references: [{id: 0x003d1}, {id: 0xf0115}]}
+    # 釁、虋保留月、臼、竖的参考兼容次序，规范 T 顺序另由共享库提供。
+    - {id: 0xf0117, type: compound, name: 釁字头·月臼竖兼容顺序, operator: ⿴, references: [{id: 0x0080f}, {id: 0x0045e, xbegin: 0, xend: 100, ybegin: 0, yend: 100}], strokes: [{index: 1, to: 3}, {index: 0, to: 6}, {index: 1, from: 4}, {index: 0, from: 7}]}
+    - {id: 0xf0118, type: compound, name: 釁·月臼竖兼容, operator: ⿳, references: [{id: 0xf0117}, {id: 0x0061c}, {id: 0x0c112}]}
+    - {id: 0xf0119, type: compound, name: 虋·月臼竖兼容, operator: ⿱, references: [{id: 0x18103}, {id: 0xf0118}], strokes: [{index: 0, from: 1, to: 1}, {index: 0, from: 0, to: 0}, {index: 0, from: 2}, {index: 1}]}
+    # 断幺字边分为真实的七笔、八笔两部分，保持所有笔画几何和先后。
+    - type: component
+      name: 断幺字边上部七笔
+      id: 0xf011a
+      strokes:
+        - {feature: 撇折, start: [27, 4], curveList: [{command: c, parameterList: [-3, 6, -13, 17, -18, 21]}, {command: h, parameterList: [21]}]}
+        - {feature: 撇折, start: [41, 13], curveList: [{command: c, parameterList: [-4, 5, -14, 16, -32, 29]}, {command: h, parameterList: [37]}]}
+        - {feature: 点, start: [38, 29], curveList: [{command: c, parameterList: [3, 4, 5, 9, 9, 16]}]}
+        - {feature: 撇折, start: [72, 4], curveList: [{command: c, parameterList: [-4, 6, -14, 17, -19, 21]}, {command: h, parameterList: [21]}]}
+        - {feature: 撇折, start: [85, 13], curveList: [{command: c, parameterList: [-3, 5, -13, 16, -32, 29]}, {command: h, parameterList: [37]}]}
+        - {feature: 点, start: [82, 29], curveList: [{command: c, parameterList: [3, 4, 6, 9, 9, 16]}]}
+        - {feature: 横, start: [5, 47], curveList: [{command: h, parameterList: [90]}]}
+    - type: component
+      name: 断幺字边下部八笔
+      id: 0xf011b
+      strokes:
+        - {feature: 竖, start: [95, 0], curveList: [{command: v, parameterList: [94]}]}
+        - {feature: 撇折, start: [27, 50], curveList: [{command: c, parameterList: [-3, 6, -13, 17, -18, 21]}, {command: h, parameterList: [21]}]}
+        - {feature: 撇折, start: [41, 59], curveList: [{command: c, parameterList: [-4, 5, -14, 16, -32, 29]}, {command: h, parameterList: [37]}]}
+        - {feature: 点, start: [38, 75], curveList: [{command: c, parameterList: [3, 4, 5, 9, 9, 16]}]}
+        - {feature: 撇折, start: [72, 50], curveList: [{command: c, parameterList: [-4, 6, -14, 17, -19, 21]}, {command: h, parameterList: [21]}]}
+        - {feature: 撇折, start: [85, 59], curveList: [{command: c, parameterList: [-3, 5, -13, 16, -32, 29]}, {command: h, parameterList: [37]}]}
+        - {feature: 点, start: [82, 75], curveList: [{command: c, parameterList: [3, 4, 6, 9, 9, 16]}]}
+        - {feature: 横, start: [5, 94], curveList: [{command: h, parameterList: [90]}]}
+    - {id: 0x34b03, type: compound, name: 断幺字边·保留横的取根次序, operator: ⿻, references: [{id: 0xf011a, xbegin: 0, xend: 100, ybegin: 0, yend: 100}, {id: 0xf011b, xbegin: 0, xend: 100, ybegin: 0, yend: 100}]}
+    # 蘷使用首横与白形分离的局部兼容形，不影响百及其他宿主。
+    - type: component
+      name: 蘷字腰·一白分离形
+      id: 0xf011c
+      strokes:
+        - {feature: 横, start: [8, 13], curveList: [{command: h, parameterList: [84]}]}
+        - {feature: 撇, start: [51, 16], curveList: [{command: c, parameterList: [-1, 6, -4, 12, -8, 18]}]}
+        - {feature: 竖, start: [24, 34], curveList: [{command: v, parameterList: [55]}]}
+        - {feature: 横折, start: [24, 34], curveList: [{command: h, parameterList: [56]}, {command: v, parameterList: [55]}]}
+        - {feature: 横, start: [24, 63], curveList: [{command: h, parameterList: [56]}]}
+        - {feature: 横, start: [24, 89], curveList: [{command: h, parameterList: [56]}]}
+    - {id: 0xf011d, type: compound, name: 蘷字腰, operator: ⿲, references: [{id: 0x00355}, {id: 0xf011c}, {id: 0x002c7}], strokes: [{index: 1}, {index: 0}, {index: 2}]}
+    - {id: 0xf011e, type: compound, operator: ⿳, references: [{id: 0x18103}, {id: 0xf011d}, {id: 0x00291}]}
+    # 帯的短竖状点按静态竖形认根，作为无来源兼容形插入。
+    - id: 0xf011f
+      type: component
+      name: 帯的短竖冖兼容形
+      strokes:
+        - {feature: 竖, start: [12, 35], curveList: [{command: v, parameterList: [30]}]}
+        - {feature: 横钩, start: [12, 35], curveList: [{command: h, parameterList: [76]}]}
+    - {id: 0xf0120, type: compound, operator: ⿳, references: [{id: 0x00421}, {id: 0xf011f}, {id: 0x00262}]}
+    # 舋内口的顶横向左伸出；共用右边在兼容形中重描，规范五笔形保留。
+    - type: component
+      name: 口·顶横左伸形
+      id: 0xf0121
+      strokes:
+        - {feature: 竖, start: [50, 52], curveList: [{command: v, parameterList: [20]}]}
+        - {feature: 横折, start: [35, 52], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [20]}]}
+        - {feature: 横, start: [50, 72], curveList: [{command: h, parameterList: [15]}]}
+    - type: component
+      name: 舋字心·共用框边重描兼容
+      id: 0xf0122
+      strokes:
+        - {feature: 竖, start: [35, 15], curveList: [{command: v, parameterList: [57]}]}
+        - {feature: 横折, start: [35, 15], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [57]}]}
+        - {feature: 横, start: [41, 35], curveList: [{command: h, parameterList: [18]}]}
+        - {feature: 竖, start: [50, 52], curveList: [{command: v, parameterList: [20]}]}
+        - {feature: 横折, start: [35, 52], curveList: [{command: h, parameterList: [30]}, {command: v, parameterList: [20]}]}
+        - {feature: 横, start: [50, 72], curveList: [{command: h, parameterList: [15]}]}
+    - {id: 0xf0123, type: compound, name: 舋字头·T中件先写, operator: ⿴, references: [{id: 0x0080f}, {id: 0xf0122, xbegin: 0, xend: 100, ybegin: 0, yend: 100}], strokes: [{index: 1}, {index: 0}]}
+    - {id: 0xf0124, type: compound, name: 舋·T, operator: ⿱, references: [{id: 0xf0123}, {id: 0x00452}]}
+  character_customization:
+    # 方案兼容拆分不冒充 Unicode 地区来源。
+    爕: [{type: insert, id: 0xf0102, sources: []}]
+    羉: [{type: insert, id: 0xf0104, sources: []}]
+    髙: [{type: insert, id: 0xf0106, sources: []}]
+    羋: [{type: insert, id: 0xf0109, sources: []}]
+    養: [{type: insert, id: 0xf010d, sources: []}]
+    癢: [{type: insert, id: 0xf010e, sources: []}]
+    礢: [{type: insert, id: 0xf010f, sources: []}]
+    亹: [{type: insert, id: 0xf0112, sources: []}]
+    斖: [{type: insert, id: 0xf0116, sources: []}]
+    釁: [{type: insert, id: 0xf0118, sources: []}]
+    虋: [{type: insert, id: 0xf0119, sources: []}]
+    蘷: [{type: insert, id: 0xf011e, sources: []}]
+    帯: [{type: insert, id: 0xf0120, sources: []}]
+    舋: [{type: insert, id: 0xf0124, sources: []}]
+    # 港、台标「垂」保留两个「十」，并给相关字补兼容形。
+    垂: [{type: insert, id: 0xf005c, sources: []}]
+    唾: [{type: insert, id: 0xf005d, sources: []}]
+    捶: [{type: insert, id: 0xf005e, sources: []}]
+    棰: [{type: insert, id: 0xf005f, sources: []}]
+    睡: [{type: insert, id: 0xf0060, sources: []}]
+    缍: [{type: insert, id: 0xf0061, sources: []}]
+    锤: [{type: insert, id: 0xf0062, sources: []}]
+    陲: [{type: insert, id: 0xf0063, sources: []}]
+    # 「𢦏」系按「土、内件、戈无横」取根。
+    𢦏: [{type: insert, id: 0xf0064, sources: []}]
+    哉: [{type: insert, id: 0xf0065, sources: []}]
+    截: [{type: insert, id: 0xf0066, sources: []}]
+    戴: [{type: insert, id: 0xf0067, sources: []}]
+    栽: [{type: insert, id: 0xf0068, sources: []}]
+    裁: [{type: insert, id: 0xf0069, sources: []}]
+    载: [{type: insert, id: 0xf006a, sources: []}]
+    # 「丝」保留并列两个完整「纟」的兼容拆法。
+    丝: [{type: insert, id: 0xf006b, sources: []}]
+    咝: [{type: insert, id: 0xf006c, sources: []}]
+    鸶: [{type: insert, id: 0xf006d, sources: []}]
+    # 「阏、猕」借用带「𠂉」的字边。
+    阏: [{type: insert, id: 0xf006e, sources: []}]
+    猕: [{type: insert, id: 0xf006f, sources: []}]
+    # 「羲、曦」的长横按兼容拆法分给「禾」和「戈」。
+    羲: [{type: insert, id: 0xf0071, sources: []}]
+    曦: [{type: insert, id: 0xf0072, sources: []}]
+    # 「命」兼容「合、卩」，「夜」的兼容笔顺先写「夊」再写点。
+    命: [{type: insert, id: 0xf0073, sources: []}]
+    夜: [{type: insert, id: 0xf0076, sources: []}]
+    # 「燮、躞」兼容「火、言、火」的取根次序。
+    燮: [{type: insert, id: 0xf0078, sources: []}]
+    躞: [{type: insert, id: 0xf0079, sources: []}]
+    # 港、台标「宂」沿用儿底的写法，并独立于作为字根的共用穴头。
+    宂: [{type: update, id: 0xf008c, sources: [H, T]}]
+    # 「壬、曰」统一使用能和「王、日」区分的字形。
+    壬: [{type: update, id: 0x00398, sources: [H, T]}]
+    曰: [{type: update, id: 0x0036b, sources: [T]}]
+    岙: [{type: update, id: 0x2e38c, sources: [T]}]
+    爨: [{type: update, id: 0xf008d, sources: [T]}]
+    # 基本集兼容码。
+    倕: [{type: insert, id: 0xf0093, sources: []}]
+    傤: [{type: insert, id: 0xf0095, sources: []}]
+    儎: [{type: insert, id: 0xf0097, sources: []}]
+    卛: [{type: insert, id: 0xf0099, sources: []}]
+    厜: [{type: insert, id: 0xf009a, sources: []}]
+    圞: [{type: insert, id: 0xf009c, sources: []}]
+    埵: [{type: insert, id: 0xf009d, sources: []}]
+    壪: [{type: insert, id: 0xf009f, sources: []}]
+    奱: [{type: insert, id: 0xf00a0, sources: []}]
+    娷: [{type: insert, id: 0xf00a1, sources: []}]
+    嬂: [{type: insert, id: 0xf00a3, sources: []}]
+    孌: [{type: insert, id: 0xf00a4, sources: []}]
+    孿: [{type: insert, id: 0xf00a5, sources: []}]
+    崜: [{type: insert, id: 0xf00a6, sources: []}]
+    嶻: [{type: insert, id: 0xf00a8, sources: []}]
+    巒: [{type: insert, id: 0xf00a9, sources: []}]
+    幟: [{type: insert, id: 0xf00aa, sources: []}]
+    彎: [{type: insert, id: 0xf009e, sources: []}]
+    懴: [{type: insert, id: 0xf00ac, sources: []}]
+    戀: [{type: insert, id: 0xf00ad, sources: []}]
+    戠: [{type: insert, id: 0xf00a2, sources: []}]
+    擮: [{type: insert, id: 0xf00ae, sources: []}]
+    攣: [{type: insert, id: 0xf00af, sources: []}]
+    旘: [{type: insert, id: 0xf00b0, sources: []}]
+    曫: [{type: insert, id: 0xf00b1, sources: []}]
+    樴: [{type: insert, id: 0xf00b2, sources: []}]
+    欒: [{type: insert, id: 0xf009b, sources: []}]
+    殱: [{type: insert, id: 0xf00b3, sources: []}]
+    渽: [{type: insert, id: 0xf00b5, sources: []}]
+    溨: [{type: insert, id: 0xf00b7, sources: []}]
+    瀐: [{type: insert, id: 0xf00b8, sources: []}]
+    瀻: [{type: insert, id: 0xf00ba, sources: []}]
+    灓: [{type: insert, id: 0xf00bb, sources: []}]
+    灣: [{type: insert, id: 0xf00bc, sources: []}]
+    灤: [{type: insert, id: 0xf00bd, sources: []}]
+    烖: [{type: insert, id: 0xf00be, sources: []}]
+    熾: [{type: insert, id: 0xf00bf, sources: []}]
+    癴: [{type: insert, id: 0xf00c0, sources: []}]
+    癵: [{type: insert, id: 0xf00c2, sources: []}]
+    睵: [{type: insert, id: 0xf00c3, sources: []}]
+    矕: [{type: insert, id: 0xf00c4, sources: []}]
+    硾: [{type: insert, id: 0xf00c5, sources: []}]
+    箠: [{type: insert, id: 0xf00c6, sources: []}]
+    籖: [{type: insert, id: 0xf00c7, sources: []}]
+    綞: [{type: insert, id: 0xf00c8, sources: []}]
+    繊: [{type: insert, id: 0xf00ca, sources: []}]
+    織: [{type: insert, id: 0xf00cb, sources: []}]
+    纎: [{type: insert, id: 0xf00cc, sources: []}]
+    纞: [{type: insert, id: 0xf00cd, sources: []}]
+    職: [{type: insert, id: 0xf00ce, sources: []}]
+    胾: [{type: insert, id: 0xf00cf, sources: []}]
+    腄: [{type: insert, id: 0xf00d0, sources: []}]
+    膱: [{type: insert, id: 0xf00d1, sources: []}]
+    臠: [{type: insert, id: 0xf00c1, sources: []}]
+    臷: [{type: insert, id: 0xf00d2, sources: []}]
+    菙: [{type: insert, id: 0xf00d3, sources: []}]
+    蘵: [{type: insert, id: 0xf00d4, sources: []}]
+    虊: [{type: insert, id: 0xf00d5, sources: []}]
+    蛓: [{type: insert, id: 0xf00d6, sources: []}]
+    蟙: [{type: insert, id: 0xf00d7, sources: []}]
+    蠘: [{type: insert, id: 0xf00d8, sources: []}]
+    蠻: [{type: insert, id: 0xf00d9, sources: []}]
+    襶: [{type: insert, id: 0xf00da, sources: []}]
+    諈: [{type: insert, id: 0xf00db, sources: []}]
+    識: [{type: insert, id: 0xf00dc, sources: []}]
+    變: [{type: insert, id: 0xf00dd, sources: []}]
+    賳: [{type: insert, id: 0xf00de, sources: []}]
+    軄: [{type: insert, id: 0xf00df, sources: []}]
+    載: [{type: insert, id: 0xf0096, sources: []}]
+    郵: [{type: insert, id: 0xf00e0, sources: []}]
+    酨: [{type: insert, id: 0xf00e1, sources: []}]
+    錘: [{type: insert, id: 0xf00e2, sources: []}]
+    鐡: [{type: insert, id: 0xf00e4, sources: []}]
+    鐵: [{type: insert, id: 0xf00e6, sources: []}]
+    鑾: [{type: insert, id: 0xf00e7, sources: []}]
+    韯: [{type: insert, id: 0xf00ab, sources: []}]
+    驖: [{type: insert, id: 0xf00e8, sources: []}]
+    鸞: [{type: insert, id: 0xf00e9, sources: []}]
+    龻: [{type: insert, id: 0xf0098, sources: []}]
+    # 发布包中已收录的宿主兼容码。
+    掵: [{type: insert, id: 0xf00ea, sources: []}]
+    椧: [{type: insert, id: 0xf00eb, sources: []}]
+    涶: [{type: insert, id: 0xf00ec, sources: []}]
+    甀: [{type: insert, id: 0xf00ed, sources: []}]
+    爔: [{type: insert, id: 0xf00ee, sources: []}]
+    犧: [{type: insert, id: 0xf00ef, sources: []}]
+    鵺: [{type: insert, id: 0xf00f0, sources: []}]
+    鯲: [{type: insert, id: 0xf00f1, sources: []}]
+    # 與系原有兼容码。
+    擧: [{type: insert, id: 0xf00f4, sources: []}]
+    歟: [{type: insert, id: 0xf00f5, sources: []}]
+    礜: [{type: insert, id: 0xf00f6, sources: []}]
+    與: [{type: insert, id: 0xf00f3, sources: []}]
+    舉: [{type: insert, id: 0xf00f7, sources: []}]
+    譽: [{type: insert, id: 0xf00f8, sources: []}]
+    轝: [{type: insert, id: 0xf00f9, sources: []}]
+    鸒: [{type: insert, id: 0xf00fa, sources: []}]
+    # 畢系的兼容码沿用无来源插入形，保留既有地区字形。
+    畢: [{type: insert, id: 0xf00fc, sources: []}]
+    滭: [{type: insert, id: 0xf00fd, sources: []}]
+    熚: [{type: insert, id: 0xf00fe, sources: []}]
+    襅: [{type: insert, id: 0xf00ff, sources: []}]
+    饆: [{type: insert, id: 0xf0100, sources: []}]
+    魓: [{type: insert, id: 0xf0101, sources: []}]
   character_set: basic
   glyph_sources:
     - G
     - H
     - T
-  transformers:
-    - from: {operator: ⿱, operandList: [吂, {operator: ⿲, operandList: [月, {id: 1}, 凡]}]}
-      to: {operator: ⿵, operandList: [, {id: 1}]}
-    - from: {operator: ⿰, operandList: [{operator: ⿱, operandList: [, {id: 1}]}, 殳]}
-      to: {operator: ⿹, operandList: [, {id: 1}]}
-    - from: {operator: ⿰, operandList: [{operator: ⿱, operandList: [, {id: 1}]}, 殳]}
-      to: {operator: ⿹, operandList: [, {id: 1}]}
-    - from: {operator: ⿲, operandList: [彳, {operator: ⿳, operandList: [山, 一, {id: 1}]}, 攵]}
-      to: {operator: ⿵, operandList: [, {id: 1}]}
-    - from: {operator: ⿲, operandList: [彳, {operator: ⿱, operandList: [山, {id: 1}]}, 攵]}
-      to: {operator: ⿵, operandList: [, {id: 1}]}
+  glyph_algebra:
+    - from: 0x86202
+      to: 0xf01f0
+    # 夹在臼裂两侧的中件独立取根，按既有方案顺序组合。
+    - from: 0x0da0a
+      to: {operator: ⿴, references: [0x0d30d, 0x0451f]}
+    - from: 0x18612
+      to: {operator: ⿻, references: [0x00105, 0x0451f]}
+    - from: 0x2066b
+      to: {operator: ⿻, references: [0x0020e, 0x0451f]}
+    - from: 0x4b68e
+      to: {operator: ⿻, references: [0x0032b, 0x0451f]}
+    - from: 0x86100
+      to: {operator: ⿻, references: [0x00125, 0x0451f]}
+    - from: 0x8611a
+      to: {operator: ⿻, references: [0x00144, 0x0451f]}
+    - from: 0x86200
+      to: {operator: ⿻, references: [0x0023e, 0x0451f]}
+    - from: 0x86327
+      to: {operator: ⿴, references: [0x0422c, 0x0451f]}
+    - from: 0x86503
+      to: {operator: ⿻, references: [0x00536, 0x0451f]}
+    - from: 0x86600
+      to: {operator: ⿻, references: [0x6d100, 0x0451f]}
+    - from: 0x86601
+      to: {operator: ⿴, references: [0x6d100, 0x0451f]}
+    - from: {operator: ⿲, references: [0x0039f, {variable: 0, id_set: [0x0023a, 0x00340, 0x0037c, 0x0060e, 0x0422c, 0x04448, 0x6d100]}, 0x002bd]}
+      to: {operator: ⿴, references: [0x0451f, {variable: 0}]}
+    - from: {operator: ⿲, references: [0x0039f, {variable: 0, id_set: [0x00002, 0x00004, 0x0001e, 0x00029, 0x00105, 0x00120, 0x00125, 0x00144, 0x00145, 0x00198, 0x00227, 0x0023e, 0x00292, 0x002ca, 0x002f3, 0x0032b, 0x003b5, 0x003d1, 0x0042e, 0x00451, 0x00464, 0x00474, 0x00493, 0x004cd, 0x00572, 0x0061c, 0x02009, 0x02102, 0x02220, 0x0432c, 0x0820a, 0x08421, 0x1221b, 0x1243f, 0x18207, 0x18208, 0x1d108, 0x21204, 0x4a000, 0x4b315, 0x75000]}, 0x002bd]}
+      to: {operator: ⿻, references: [0x0451f, {variable: 0}]}
+    - from: 0x86509
+      to: {operator: ⿻, references: [0x0451f, 0x0d30d]}
+    # 星陈把奐的前两部分合取一个字根。
+    - from: {operator: ⿳, references: [0x0014e, 0x0c104, {variable: 1, id_set: [0x00227, 0x003d9]}]}
+      to: {operator: ⿱, references: [0xf0091, {variable: 1}]}
+    - from: 0x12646
+      to: {operator: ⿱, references: [0xf0092, 0x00227]}
+    # 羲字底先取原部件 #1060 的禾、戈无横，再取丂。
+    - from: 0x0481d
+      to: {operator: ⿹, references: [0x0071b, 0x00118]}
+    # 戠系先取字框内的立和戈无横，再取日。
+    - from: 0x487e5
+      to: {operator: ⿹, references: [0x00723, 0x0036a]}
+    # 复用「宂」的儿底字形，保留抭、鴧、邉对应来源的取根。
+    - from: {operator: ⿰, references: [0x0020d, 0x28108]}
+      to: {operator: ⿰, references: [0x0020d, 0xf008c]}
+    - from: {operator: ⿰, references: [0x28108, 0x56623]}
+      to: {operator: ⿰, references: [0xf008c, 0x56623]}
+    - from: {operator: ⿳, references: [0x00554, 0x28108, 0x00258]}
+      to: {operator: ⿳, references: [0x00554, 0xf008c, 0x00258]}
+    # 贏框跨吂和下方两侧的分部，保留中间部件。
+    - from:
+        operator: ⿱
+        references:
+          - 0x1e26e
+          - operator: ⿲
+            references:
+              - {variable: 1, id_set: [0x003b2, 0x003c2]}
+              - {variable: 2}
+              - {variable: 3, id_set: [0x002a0, 0x00267, 0x0029a]}
+      to: {operator: ⿵, references: [0xd7404, {variable: 2}]}
+    # 微框先取彳、山、攵组成的框，有横的字形另取一横。
+    - from: {operator: ⿲, references: [0x0027e, {operator: ⿱, references: [0x00261, {variable: 1}]}, 0x04208]}
+      to: {operator: ⿵, references: [0x3c626, {variable: 1}]}
+    - from: {operator: ⿲, references: [0x0027e, {operator: ⿳, references: [0x00261, 0x00000, {variable: 1}]}, 0x04208]}
+      to: {operator: ⿵, references: [0x3c737, {variable: 1}]}
+    # 穀框的左角和殳先成框，有横的字形另取一横。
+    - from: {operator: ⿰, references: [{operator: ⿱, references: [0x21104, {variable: 1}]}, 0x1011b]}
+      to: {operator: ⿹, references: [0x4f402, {variable: 1}]}
+    - from: {operator: ⿰, references: [{operator: ⿱, references: [0x01425, {variable: 1}]}, 0x1011b]}
+      to: {operator: ⿹, references: [0x4f504, {variable: 1}]}
+    # 香、沓、曹、曾、昌、替的下部按日取根。
+    - from: {operator: ⿱, references: [{variable: 1, id_set: [0x0036a, 0x0037c, 0x0048d, 0x00615, 0x00725, 0x0161f]}, 0x0036b]}
+      to: {operator: ⿱, references: [{variable: 1}, 0x0036a]}
+    # 㐫的上横和交叉笔画组成文，哀、衷的亠与口组成享字头。
+    - from: {operator: ⿱, references: [0x0016e, 0x11104]}
+      to: {operator: ⿻, references: [0x003d1, 0x0017e]}
+    - from: {operator: ⿳, references: [0x0016e, 0x00258, 0x003bd]}
+      to: {operator: ⿱, references: [0x0820a, 0x003bd]}
+    - from: {operator: ⿳, references: [0x0016e, 0x00373, 0x003bd]}
+      to: {operator: ⿳, references: [0x0820a, 0x00002, 0x003bd]}
+    # 渊、胤的内件两侧先合为一个框。
+    - from: {operator: ⿲, references: [0x00004, 0x00572, 0x00002]}
+      to: {operator: ⿴, references: [0x00139, 0x00572]}
+    - from: {operator: ⿲, references: [0x00004, {variable: 1, id_set: [0x34307, 0x34309]}, 0x0001e]}
+      to: {operator: ⿵, references: [0x0014f, 0x34307]}
+    # 新库将臼分置两侧，星陈按臼和中件取根。
+    - from: {operator: ⿲, references: [0x0039f, 0x0d30d, 0x002bd]}
+      to: {operator: ⿴, references: [0x0451f, 0x0d30d]}
+    # 羌的中竖形复用美字头及儿。
+    - from: {operator: ⿱, references: [0x00170, 0x00503]}
+      to: {operator: ⿱, references: [0x60118, 0x0014f]}
+    # 保留黃系两种字底，重组跨廿和次横的二。
+    - from: 0x01a20
+      to: {operator: ⿳, references: [0x00216, 0x00100, 0x0252d]}
+    - from: 0x01a21
+      to: {operator: ⿳, references: [0x00216, 0x00100, 0xf005b]}
+    # 复用龠字头、襄字头及儿形穴头。
+    - from: 0x01f82
+      to: {operator: ⿱, references: [0x01acc, 0x00467]}
+    - from: 0x08e11
+      to: {operator: ⿳, references: [0x08515, 0x00407, 0x003bd]}
+    - from: 0x28646
+      to: {operator: ⿳, references: [0x28104, 0x00146, 0x00258]}
+    # 这个邋字心按囗、乂和鼠字底取根。
+    - from: 0x2fb04
+      to: {operator: ⿳, references: [0x002f4, 0x1f104, 0x05576]}

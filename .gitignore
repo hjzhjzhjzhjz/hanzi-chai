@@ -25,4 +25,9 @@ dist-ssr
 *.sw?
 
 coverage
-public/data/
+web/public/data/
+.wrangler/
+data/
+.env
+.dev.vars
+output/

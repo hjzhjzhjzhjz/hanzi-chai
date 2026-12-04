@@ -122,10 +122,98 @@ analysis:
       - '5'
       - '3'
       - '4'
-    秉:
-      - "\uf002"
-      - "\ue431"
-      - "\ue445"
+    字形-48715:
+      - 大
+      - 丷
+      - 日
+      - 小
+    字形-0445f:
+      - 儿
+      - 
+    字形-00809:
+      - 日
+      - 冂
+      - 
+    字形-00526:
+      - 戊
+      - '5'
+    字形-0053a:
+      - 日
+      - '5'
+      - '3'
+    字形-00550:
+      - '3'
+      - 去
+    字形-00a00:
+      - 廿
+      - 口
+      - 龶
+    字形-0064a:
+      - 
+      - 日
+      - '5'
+    字形-0064b:
+      - '3'
+      - 幺
+      - 小
+    字形-00904:
+      - 禾
+      - 北
+    字形-00561:
+      - 
+      - 彐
+      - '5'
+    字形-1253c:
+      - 
+      - 儿
+      - '4'
+    字形-1282f:
+      - 
+      - 
+    字形-12439:
+      - 
+      - 儿
+    字形-03321:
+      - 丷
+      - 三
+    字形-00905:
+      - 
+      - 黑
+    字形-00814:
+      - 丷
+      - 豕
+    字形-00232:
+      - '1'
+      - 儿
+    字形-00635:
+      - '2'
+      - '5'
+      - '2'
+      - '5'
+      - '1'
+      - 儿
+    字形-46307:
+      - 方
+      - 攵
+    字形-0072b:
+      - 了
+      - 三
+      - 
+    字形-0071c:
+      - 
+      - 
+      - 
+    字形-1a402:
+      - 
+      - 
+      - 卩
+      - '4'
+    字形-00f00:
+      - 王
+      - 吅
+      - 吅
+    字形-00292:
+      - 夂
 form:
   alphabet: qwertyuiopasdfghjklxcvbnm
   mapping:
@@ -658,6 +746,18 @@ form:
       element: 鹿
     "\ue04c":
       element: 木
+    字形-00284:
+      element: 亼
+    字形-35305:
+      element: 
+    字形-00251:
+      element: 小
+    字形-0044f:
+      element: 氺
+    字形-0011d:
+      element: 
+    字形-0912b:
+      element: 从
 encoder:
   max_length: 4
   select_keys:
@@ -734,193 +834,299 @@ encoder:
       formula: AaBaCaZa
 data:
   character_set: gb2312
-  repertoire:
-    "\uf000":
-      unicode: 61440
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 一, strokes: [{feature: reference, index: 0}]}]
-      ambiguous: false
+  glyph_sources:
+    - G
+  characters:
+    - {unicode: 61440, glyphs: [{id: 983056, sources: []}]}
+    - {unicode: 61441, glyphs: [{id: 983057, sources: []}]}
+    - {unicode: 61442, glyphs: [{id: 983058, sources: []}]}
+    - {unicode: 61443, glyphs: [{id: 983059, sources: []}]}
+    - {unicode: 61444, glyphs: [{id: 983060, sources: []}]}
+    - {unicode: 61445, glyphs: [{id: 983061, sources: []}]}
+    - {unicode: 61446, glyphs: [{id: 983062, sources: []}]}
+    - {unicode: 61447, glyphs: [{id: 983063, sources: []}]}
+    - {unicode: 61448, glyphs: [{id: 983064, sources: []}]}
+    - {unicode: 61449, glyphs: [{id: 983065, sources: []}]}
+  glyphs:
+    - id: 0xf0010
+      type: component
       name: 熏字底
-    "\uf001":
-      unicode: 61441
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: "\ue0a6", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: reference, index: 4}]}]
-      ambiguous: false
+      strokes: [{feature: 竖, start: [18, 27], curveList: [{command: v, parameterList: [27]}]}, {feature: 横折, start: [18, 27], curveList: [{command: h, parameterList: [64]}, {command: v, parameterList: [27]}]}, {feature: 点, start: [29, 37], curveList: [{command: c, parameterList: [4, 4, 6, 5, 10, 17]}]}, {feature: 撇, start: [70, 37], curveList: [{command: c, parameterList: [-2, 4, -6, 8, -10, 17]}]}, {feature: 横, start: [18, 54], curveList: [{command: h, parameterList: [64]}]}, {feature: 竖, start: [50, 5], curveList: [{command: v, parameterList: [70]}]}, {feature: 横, start: [13, 64], curveList: [{command: h, parameterList: [74]}]}, {feature: 横, start: [7, 75], curveList: [{command: h, parameterList: [86]}]}, {feature: 点, start: [21, 83], curveList: [{command: c, parameterList: [-2, 3, -7, 8, -13, 13]}]}, {feature: 点, start: [36, 83], curveList: [{command: c, parameterList: [3, 3, 5, 6, 6, 13]}]}, {feature: 点, start: [57, 83], curveList: [{command: c, parameterList: [3, 3, 5, 6, 8, 13]}]}, {feature: 点, start: [77, 83], curveList: [{command: c, parameterList: [6, 3, 11, 8, 15, 13]}]}]
+    - id: 0xf0011
+      type: component
       name: 兼无䒑无八
-    "\uf002":
-      unicode: 61442
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 千, strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}]}]
-      ambiguous: false
+      strokes: [{feature: 横折, start: [17, 19], curveList: [{command: h, parameterList: [64]}, {command: v, parameterList: [40]}]}, {feature: 横, start: [7, 39], curveList: [{command: h, parameterList: [86]}]}, {feature: 横, start: [17, 59], curveList: [{command: h, parameterList: [64]}]}, {feature: 竖, start: [40, 10], curveList: [{command: v, parameterList: [85]}]}, {feature: 竖, start: [60, 10], curveList: [{command: v, parameterList: [85]}]}]
+    - id: 0xf0012
+      type: component
       name: 千二
-    "\uf003":
-      unicode: 61443
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: "\ue052", strokes: [{feature: reference, index: 0}, {feature: reference, index: 1}, {feature: reference, index: 2}, {feature: reference, index: 3}, {feature: reference, index: 4}, {feature: reference, index: 5}, {feature: reference, index: 6}]}]
-      ambiguous: false
+      strokes: [{feature: 平撇, start: [86, 10], curveList: [{command: z, parameterList: [-25, 5, -47, 7, -72, 7]}]}, {feature: 横, start: [6, 49], curveList: [{command: h, parameterList: [88]}]}]
+    - id: 0xf0013
+      type: component
       name: 惠字头无丶
-    "\uf004":
-      unicode: 61444
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: compound, operator: ⿰, operandList: ["\ue001", "\ue014"]}]
-      ambiguous: false
+      strokes: [{feature: 横, start: [10, 15], curveList: [{command: h, parameterList: [80]}]}, {feature: 竖, start: [18, 34], curveList: [{command: v, parameterList: [26]}]}, {feature: 横折, start: [18, 34], curveList: [{command: h, parameterList: [64]}, {command: v, parameterList: [26]}]}, {feature: 横, start: [18, 47], curveList: [{command: h, parameterList: [64]}]}, {feature: 横, start: [18, 60], curveList: [{command: h, parameterList: [64]}]}, {feature: 竖, start: [50, 7], curveList: [{command: v, parameterList: [83]}]}, {feature: 提, start: [10, 94], curveList: [{command: l, parameterList: [77, -8]}]}]
+    - id: 0xf0014
+      type: compound
       name: 临无右下
-    "\uf005":
-      unicode: 61445
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 事, strokes: [{feature: reference, index: 4}, {feature: reference, index: 5}, {feature: reference, index: 6}, {feature: reference, index: 7}]}]
-      ambiguous: false
+      operator: ⿰
+      references: [{id: 0x00125}, {id: 0x00276}]
+    - id: 0xf0015
+      type: component
       name: 事字底
-    "\uf006":
-      unicode: 61446
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: compound, operator: ⿲, operandList: [止, 首, 巳], order: [{index: 1, strokes: 0}, {index: 0, strokes: 0}, {index: 2, strokes: 0}]}]
-      ambiguous: false
+      strokes: [{feature: 横折, start: [14, 49], curveList: [{command: h, parameterList: [67]}, {command: v, parameterList: [28]}]}, {feature: 横, start: [5, 64], curveList: [{command: h, parameterList: [90]}]}, {feature: 横, start: [14, 77], curveList: [{command: h, parameterList: [67]}]}, {feature: 竖钩, start: [50, 4], curveList: [{command: v, parameterList: [90]}]}]
+    - id: 0xf0016
+      type: compound
       name: 夔字头
-    "\uf007":
-      unicode: 61447
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: derived_component, source: 一, strokes: [{feature: reference, index: 0}]}]
-      ambiguous: false
+      operator: ⿲
+      references: [{id: 0x00355}, {id: 0x8420a}, {id: 0x002c7}]
+      strokes: [{index: 1}, {index: 0}, {index: 2}]
+    - id: 0xf0017
+      type: component
       name: 重无前二
-    "\uf008":
-      unicode: 61448
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: compound, operator: ⿳, operandList: [吅, 田, "\ue800"]}]
-      ambiguous: false
+      strokes: [{feature: 竖, start: [18, 36], curveList: [{command: v, parameterList: [28]}]}, {feature: 横折, start: [18, 36], curveList: [{command: h, parameterList: [64]}, {command: v, parameterList: [28]}]}, {feature: 横, start: [18, 50], curveList: [{command: h, parameterList: [64]}]}, {feature: 横, start: [18, 64], curveList: [{command: h, parameterList: [64]}]}, {feature: 竖, start: [50, 11], curveList: [{command: v, parameterList: [80]}]}, {feature: 横, start: [12, 77], curveList: [{command: h, parameterList: [76]}]}, {feature: 横, start: [8, 91], curveList: [{command: h, parameterList: [84]}]}]
+    - id: 0xf0018
+      type: compound
       name: 鼍字头带口
-    "\uf009":
-      unicode: 61449
-      tygf: 0
-      gb2312: 0
-      gf0014_id: null
-      readings: []
-      glyphs: [{type: compound, operator: ⿴, operandList: [韭, "\ue0e3"]}]
-      ambiguous: false
+      operator: ⿳
+      references: [{id: 0x1e22a}, {id: 0x00464}, {id: 0x0121e}]
+    - id: 0xf0019
+      type: compound
       name: 齑字底
-  glyph_customization:
-    临:
+      operator: ⿴
+      references: [{id: 0xaf000}, {id: 0x00139}]
+    - id: 0xf001a
       type: compound
       operator: ⿸
-      operandList: ["\uf004", "\ue070"]
-    鬼:
+      references: [{id: 0xf0014}, {id: 0x00376}]
+      name: 临（蓝宝石）
+    - id: 0xf001b
       type: compound
       operator: ⿺
-      operandList: ["\ue0ed", 厶]
+      references: [{id: 0x00641}, {id: 0x00197}]
+      name: 鬼（蓝宝石）
+    - id: 0xf001c
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00170}, {id: 0x00200}]
+      name: 兰（蓝宝石）
+    - id: 0xf001d
+      type: compound
+      operator: ⿸
+      references: [{id: 0x0013f}, {id: 0x0121e}]
+      name: 后（蓝宝石）
+    - id: 0xf001e
+      type: compound
+      operator: ⿱
+      references: [{id: 0x0820a}, {id: 0x003bd}]
+      name: 哀（蓝宝石）
+    - id: 0xf001f
+      type: compound
+      operator: ⿳
+      references: [{id: 0x01425}, {id: 0x00258}, {id: 0x002a9}]
+      name: 壹（蓝宝石）
+    - id: 0xf0020
+      type: compound
+      operator: ⿱
+      references: [{id: 0xf0016}, {id: 0x0c218}]
+      name: 夔（蓝宝石）
+    - id: 0xf0021
+      type: compound
+      operator: ⿳
+      references: [{id: 0x28104}, {id: 0x00146}, {id: 0x00258}]
+      name: 容（蓝宝石）
+    - id: 0xf0022
+      type: compound
+      operator: ⿳
+      references: [{id: 0x002b5}, {id: 0x00620}, {id: 0x0c112}]
+      name: 寡（蓝宝石）
+    - id: 0xf0023
+      type: compound
+      operator: ⿸
+      references: [{id: 0x35305}, {id: 0x0062d}]
+      name: 廑（蓝宝石）
+    - id: 0xf0024
+      type: compound
+      operator: ⿴
+      references: [{id: 0x25116}, {id: 0x15104}]
+      name: （蓝宝石）
+    - id: 0xf0025
+      type: compound
+      operator: ⿱
+      references: [{id: 0x48000}, {id: 0x0021d}]
+      name: 㝵（蓝宝石）
+    - id: 0xf0026
+      type: compound
+      operator: ⿻
+      references: [{id: 0xf0012}, {id: 0xf0017}]
+      name: 重（蓝宝石）
+    - id: 0xf0027
+      type: compound
+      operator: ⿻
+      references: [{id: 0xf0012}, {id: 0xf0010}]
+      name: 熏（蓝宝石）
+    - id: 0xf0028
+      type: compound
+      operator: ⿳
+      references: [{id: 0x0820a}, {id: 0x00000}, {id: 0x003bd}]
+      name: 衰（蓝宝石）
+    - id: 0xf0029
+      type: compound
+      operator: ⿳
+      references: [{id: 0x08107}, {id: 0x00197}, {id: 0x003bd}]
+      name: 衮（蓝宝石）
+    - id: 0xf002a
+      type: compound
+      operator: ⿴
+      references: [{id: 0x1e22a}, {id: 0x00258}]
+      name: （蓝宝石）
+    - id: 0xf002b
+      type: compound
+      operator: ⿴
+      references: [{id: 0x00258}, {id: 0x15204}]
+      name: （蓝宝石）
+    - id: 0xf002c
+      type: compound
+      operator: ⿱
+      references: [{id: 0x00170}, {id: 0x00622}]
+      name: 㒸（蓝宝石）
+    - id: 0xf002d
+      type: compound
+      operator: ⿴
+      references: [{id: 0x002f3}, {id: 0x003d2}]
+      name: （蓝宝石）
+    - id: 0xf002e
+      type: compound
+      operator: ⿳
+      references: [{id: 0x00105}, {id: 0x09129}, {id: 0x00175}]
+      name: （蓝宝石）
+    - id: 0xf002f
+      type: compound
+      operator: ⿱
+      references: [{id: 0xd8004}, {id: 0x0032b}]
+      name: 蕖（蓝宝石）
+    - id: 0xf0030
+      type: compound
+      operator: ⿱
+      references: [{id: 0xf0018}, {id: 0x0045f}]
+      name: 鼍（蓝宝石）
+    - id: 0xf0031
+      type: compound
+      operator: ⿱
+      references: [{id: 0x003d1}, {id: 0xf0019}]
+      name: 齑（蓝宝石）
+  character_customization:
+    临:
+      - {type: update, sources: [G], id: 0xf001a}
+    鬼:
+      - {type: update, sources: [G], id: 0xf001b}
     兰:
-      type: compound
-      operator: ⿱
-      operandList: [丷, 三]
-      tags: []
+      - {type: update, sources: [G], id: 0xf001c}
     后:
-      type: compound
-      tags: [同字心]
-      operator: ⿸
-      operandList: ["\ue024", "\ue800"]
+      - {type: update, sources: [G], id: 0xf001d}
     哀:
-      type: compound
-      operator: ⿱
-      operandList: ["\ue006", "\ue0b7"]
+      - {type: update, sources: [G], id: 0xf001e}
     壹:
-      type: compound
-      operator: ⿳
-      operandList: ["\ue04b", 口, 䒑]
+      - {type: update, sources: [G], id: 0xf001f}
     夔:
-      type: compound
-      operator: ⿱
-      operandList: ["\uf006", "\ue989"]
+      - {type: update, sources: [G], id: 0xf0020}
     容:
-      type: compound
-      operator: ⿳
-      operandList: [穴, "\ue43d", 口]
+      - {type: update, sources: [G], id: 0xf0021}
     寡:
-      type: compound
-      operator: ⿳
-      operandList: [宀, "\ue03d", 分]
+      - {type: update, sources: [G], id: 0xf0022}
     廑:
-      type: compound
-      operator: ⿸
-      operandList: ["\ue85e", "\ue0dd"]
-    "\ue9be":
-      type: compound
-      operator: ⿴
-      operandList: [矢, 比]
+      - {type: update, sources: [G], id: 0xf0023}
     㝵:
-      type: compound
-      operator: ⿱
-      operandList: [旦, 寸]
+      - {type: update, sources: [G], id: 0xf0025}
     重:
-      type: compound
-      operator: ⿻
-      operandList: ["\uf002", "\uf007"]
+      - {type: update, sources: [G], id: 0xf0026}
     熏:
-      type: compound
-      operator: ⿻
-      operandList: ["\uf002", "\uf000"]
+      - {type: update, sources: [G], id: 0xf0027}
     衰:
-      type: compound
-      operator: ⿳
-      operandList: ["\ue006", 一, "\ue0b7"]
+      - {type: update, sources: [G], id: 0xf0028}
     衮:
-      type: compound
-      operator: ⿳
-      operandList: [六, 厶, "\ue0b7"]
-    "\ue0e4":
-      type: compound
-      operator: ⿴
-      operandList: [吅, 口]
-    "\ue995":
-      type: compound
-      operator: ⿴
-      operandList: [口, 北]
+      - {type: update, sources: [G], id: 0xf0029}
     㒸:
-      type: compound
-      operator: ⿱
-      operandList: [丷, 豕]
-    "\uea02":
-      type: compound
-      operator: ⿴
-      operandList: [幺, "\ue42b"]
-    "\ue819":
-      type: compound
-      operator: ⿳
-      operandList: [十, 从, 冖]
+      - {type: update, sources: [G], id: 0xf002c}
     蕖:
-      type: compound
-      operator: ⿱
-      operandList: [菃, 木]
+      - {type: update, sources: [G], id: 0xf002f}
     鼍:
-      type: compound
-      operator: ⿱
-      operandList: ["\uf008", 电]
+      - {type: update, sources: [G], id: 0xf0030}
     齑:
-      type: compound
-      operator: ⿱
-      operandList: [文, "\uf009"]
+      - {type: update, sources: [G], id: 0xf0031}
+  glyph_algebra:
+    # 本方案将盥、舆的两侧合为臼根取码。
+    - from: 0x86304
+      to: {operator: ⿴, references: [0x0451f, 0x0037c]}
+    - from: 0x86303
+      to: {operator: ⿴, references: [0x0451f, 0x00340]}
+    - from: 0x6f301
+      to: 0xf0024
+    - from: 0x1e583
+      to: 0xf002a
+    - from: 0x1e44c
+      to: 0xf002b
+    - from: 0x0f427
+      to: 0xf002d
+    - from: 0x09508
+      to: 0xf002e
+    - from: 0x04543
+      to: {operator: ⿱, references: [0x00284, 0x0032b]}
+    - from: {operator: ⿲, references: [0x00137, 0x00002, {variable: 0}]}
+      to: {operator: ⿰, references: [0x09001, {variable: 0}]}
+    - from: 0x01544
+      to: {operator: ⿱, references: [0x0121e, 0x002a9]}
+    - from: 0x0832b
+      to: {operator: ⿱, references: [0x0810c, 0x00175]}
+    - from: {operator: ⿰, references: [0x0810e, {operator: ⿱, references: [0x00134, {variable: 0}]}]}
+      to: {operator: ⿰, references: [0x46105, {variable: 0}]}
+    - from: 0x01868
+      to: {operator: ⿱, references: [0x0121e, 0x0d322]}
+    - from: 0x2e20d
+      to: {operator: ⿱, references: [0x2e000, 0x00151]}
+    - from: 0x2e401
+      to: {operator: ⿱, references: [0x2e000, 0x00307]}
+    - from: 0x2e633
+      to: {operator: ⿱, references: [0x2e000, 0x002f3]}
+    - from: 0x02713
+      to: 0xf001a
+    - from: 0x1c60c
+      to: 0xf001b
+    - from: 0x03321
+      to: 0xf001c
+    - from: 0x1e269
+      to: 0xf001d
+    - from: 0x0861b
+      to: 0xf001e
+    - from: 0x97400
+      to: 0xf001f
+    - from: 0x22f09
+      to: 0xf0020
+    - from: 0x28646
+      to: 0xf0021
+    - from: 0x28a1f
+      to: 0xf0022
+    - from: 0x35a07
+      to: 0xf0023
+    - from: 0x48311
+      to: 0xf0025
+    - from: 0x0080e
+      to: 0xf0026
+    - from: 0x56922
+      to: 0xf0027
+    - from: 0x08721
+      to: 0xf0028
+    - from: 0x08744
+      to: 0xf0029
+    - from: 0x00814
+      to: 0xf002c
+    - from: 0xd84e7
+      to: 0xf002f
+    - from: 0xcdb02
+      to: 0xf0030
+    - from: 0xb3502
+      to: 0xf0031
+    - from: {operator: ⿱, references: [0x00215, {operator: ⿰, references: [0x002ae, {variable: 0}]}]}
+      to: {operator: ⿰, references: [0x8c243, {variable: 0}]}
+    - from: 0x0da10
+      to: {operator: ⿴, references: [0x0451f, 0x0d30d]}
+    - from: 0xd7f65
+      to: {operator: ⿱, references: [0x8c118, 0x00340]}

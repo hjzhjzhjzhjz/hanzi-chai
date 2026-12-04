@@ -6,7 +6,7 @@
     "deploy": "wrangler deploy",
     "start": "wrangler dev",
     "format": "biome format --write .",
-    "typecheck": "tsc"
+    "typecheck": "bun check"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261202.1",

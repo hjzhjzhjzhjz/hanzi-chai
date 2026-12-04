@@ -2110,7 +2110,7 @@ function 智能选根面板() {
 
   const 表列表 = (配置 as 智能选根配置).statistics?.tables ?? [];
   const 键盘 = useAtomValue(键盘原子);
-  const 起始安排引用 = useRef<键盘配置>();
+  const 起始安排引用 = useRef<键盘配置 | undefined>(undefined);
   const 起始mapping = (键盘 as any).mapping as Record<string, any>;
   // 根身份 = string 键位安排 ∪ 数组逐位安排（键位引用把根从 string 改写成数组，仍是根——
   // 增删判定必须按根身份，只认 string 会把"改逐位安排"的根误报成"移除根"）

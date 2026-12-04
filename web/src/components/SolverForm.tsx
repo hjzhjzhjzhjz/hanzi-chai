@@ -1,4 +1,4 @@
-import type { ProFormInstance } from "@ant-design/pro-components";
+import type { ProFormRef } from "@ant-design/pro-components";
 import {
   ProForm,
   ProFormDependency,
@@ -13,7 +13,8 @@ import { useAtom, 求解器原子 } from "~/atoms";
 
 export default function SolverForm() {
   const [metaheuristic, setMetaheuristic] = useAtom(求解器原子);
-  const formRef = useRef<ProFormInstance>(null);
+  // pro-components 3 把表单 ref 类型改名为 ProFormRef
+  const formRef = useRef<ProFormRef<求解器配置>>(undefined);
   const defaultParams = {
     t_max: 1.0,
     t_min: 1.0e-6,

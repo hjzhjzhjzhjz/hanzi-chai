@@ -34,9 +34,9 @@
     "audit:glyph-ids": "bun scripts/audit-glyph-ids.ts",
     "migrate:glyph-ids": "bun scripts/migrate-glyph-ids.ts",
     "analyze:equivalence": "bun scripts/analyze-equivalence.ts",
-    "typecheck": "tsc",
-    "typecheck:web": "bun run --cwd web typecheck",
-    "typecheck:api": "bun run --cwd api typecheck",
+    "typecheck": "bun check",
+    "typecheck:web": "bun run --cwd web check",
+    "typecheck:api": "bun run --cwd api check",
     "lint": "biome check . --error-on-warnings",
     "lint:web": "bun run --cwd web lint",
     "fix": "biome check --write --unsafe .",
@@ -53,7 +53,13 @@
     "build:BEX": "bun run build && bun run --cwd web build:BEX",
     "build:PAGES": "bun run build && bun run --cwd web build:PAGES",
     "build:CF": "bun run build && bun run --cwd web build:CF",
-    "build:CLIENT": "bun run build && bun run --cwd web build:CLIENT"
+    "build:CLIENT": "bun run build && bun run --cwd web build:CLIENT",
+    "typecheck:all": "bun run --parallel --filter '*' typecheck",
+    "audit": "bun audit",
+    "dedupe": "bun dedupe",
+    "prune": "bun prune",
+    "why": "bun why",
+    "outdated": "bun outdated"
   },
   "dependencies": {
     "d3-array": "^3.2.5",
@@ -92,5 +98,8 @@
   "workspaces": [
     "web",
     "api"
-  ]
+  ],
+  "patchedDependencies": {
+    "jotai-minidb@0.0.8": "patches/jotai-minidb@0.0.8.patch"
+  }
 }

@@ -65,7 +65,7 @@ function 落键试算({ 元素, 类型 }: { 元素: 元素; 类型: 部分目标
   }>();
   const [错误, 设错误] = useState("");
   const [运行中, 设运行中] = useState(false);
-  const 作业 = useRef<AbortController>();
+  const 作业 = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => 作业.current?.abort(), []);
 
   const 运行 = async () => {

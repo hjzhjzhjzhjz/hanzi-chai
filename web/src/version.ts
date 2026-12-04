@@ -9,5 +9,6 @@ export const APP_VERSION = import.meta.env.APP_VERSION;
  * 获取允许热更新的固定数据资源路径
  */
 export function getDataPath(filename: string): string {
-  return `/data/${filename}`;
+  // 使用 BASE_URL，保证部署在子路径（如 GitHub Pages 的 /hanzi-chai/）时也能取到数据
+  return `${import.meta.env.BASE_URL}data/${filename}`;
 }

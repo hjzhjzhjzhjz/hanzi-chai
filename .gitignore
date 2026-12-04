@@ -26,3 +26,7 @@ dist-ssr
 
 coverage
 public/data/
+
+# bun 本地缓存与临时目录（不应入库）
+.bun-cache/
+.tmp/

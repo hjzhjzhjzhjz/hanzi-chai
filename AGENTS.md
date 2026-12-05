@@ -44,6 +44,8 @@ bun run format              # 格式化，不执行 Git 暂存
 bun run check:package       # 将真实 tarball 安装至仓库外验证
 ```
 
+`web` 通过包的 `exports` 引用根目录的 `dist/`，不是 `src/`：改了 `src/` 之后必须先 `bun run build`，再构建 `web`。直接跑 `vite build` 会把旧的算法构建产物打进前端，页面上看不到任何核心改动。整条链路用 `bun run build:PAGES`（先建包再建前端）。
+
 发布准备命令 `bun run release` 会 bump 版本、提交、打标签并推送；npm 发布由 CI 执行。不能把发布准备当作本地验证命令。当前没有 `pre-commit` / `precommit` 脚本，不能假定提交前会自动格式化。
 
 ## 共享工程配置

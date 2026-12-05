@@ -7,7 +7,6 @@ import {
   Button,
   Col,
   InputNumber,
-  notification,
   Row,
   Tooltip,
   Upload,
@@ -31,6 +30,7 @@ import {
   当前元素原子,
   键盘原子,
 } from "~/atoms";
+import { 通知 } from "~/提示";
 import BorderItem from "./BorderItem";
 import GlyphView from "./GlyphView";
 import Item from "./Item";
@@ -85,8 +85,8 @@ export const Uploader = ({
           if (typeof result === "string") {
             action(result);
           } else {
-            notification.error({
-              message: "无法获取文件内容",
+            通知.error({
+              title: "无法获取文件内容",
             });
           }
         });

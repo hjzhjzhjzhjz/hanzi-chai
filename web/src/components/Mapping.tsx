@@ -23,7 +23,6 @@ import {
   Flex,
   Input,
   List,
-  notification,
   Popconfirm,
   Popover,
   Select,
@@ -45,7 +44,6 @@ import {
 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
 import { sortBy } from "lodash-es";
-import { 元素名 } from "~/lib/元素名";
 import { type ComponentProps, memo, useEffect, useState } from "react";
 import {
   useAtom,
@@ -70,8 +68,10 @@ import {
   编码类型原子,
   选重色原子,
 } from "~/atoms";
+import { 元素名 } from "~/lib/元素名";
 import { 选重淡色 } from "~/selection";
 import { exportTSV } from "~/utils";
+import { 通知 } from "~/提示";
 import MappingSpace, { RulesForm } from "./MappingSpace";
 import SelectionInsightMenu from "./SelectionInsight";
 import {
@@ -115,7 +115,7 @@ export const ElementDetail = ({
         removeMapping(element);
         onClose();
       } else {
-        notification.error({ message: "无法删除有归并关系的元素" });
+        通知.error({ title: "无法删除有归并关系的元素" });
       }
     } else {
       addMapping(element, currentValue);
@@ -137,8 +137,8 @@ export const ElementDetail = ({
       removeMapping(element);
       onClose();
     } else {
-      notification.error({
-        message: (
+      通知.error({
+        title: (
           <span>
             无法删除元素，因为元素被其他元素引用：
             {referenced.map((x) => (
@@ -823,7 +823,7 @@ export default function MappingComponent() {
         (Array.isArray(现) && typeof 现[0] === "string")
       )
     ) {
-      notification.warning({ message: "这个元素是归并子，不能单独换键" });
+      通知.warning({ title: "这个元素是归并子，不能单独换键" });
       return;
     }
     const 新决策 = new Map(决策);

@@ -23,7 +23,6 @@ import {
 import { useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { useMemo, useState } from "react";
-import { 拼词名 } from "~/lib/元素名";
 import {
   useAtomValueUnwrapped,
   字库原子,
@@ -39,6 +38,7 @@ import {
   CodePositionDisplay,
   Uploader,
 } from "~/components/Utils";
+import { 拼词名 } from "~/lib/元素名";
 import BorderItem from "./BorderItem";
 import { 全角无色空格连接 } from "./组间分隔";
 

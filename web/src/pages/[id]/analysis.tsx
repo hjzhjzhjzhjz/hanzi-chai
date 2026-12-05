@@ -4,7 +4,6 @@ import {
   Collapse,
   Flex,
   Modal,
-  notification,
   Pagination,
   Radio,
   Row,
@@ -53,6 +52,7 @@ import ResultDetail from "~/components/ResultDetail";
 import ResultSummary from "~/components/ResultSummary";
 import Selector from "~/components/Selector";
 import { exportTSV, useChaifenTitle } from "~/utils";
+import { 通知 } from "~/提示";
 
 const 导出字形分析结果 = (a: 字形分析结果 | 动态字形分析结果) => {
   const { 分析结果 } = a;
@@ -259,8 +259,8 @@ const AnalysisResults = ({ filter }: { filter: 过滤器参数 }) => {
               const last = 字根序列列表[字根序列列表.length - 1];
               if (!last) continue;
               if (last.some((x) => !是必要字根(x))) {
-                notification.warning({
-                  message: "存在不合法的自定义拆分",
+                通知.warning({
+                  title: "存在不合法的自定义拆分",
                   description: `部件 ${格式化字形ID(部件.id)} 的自定义拆分中包含非必要字根 ${last
                     .filter((x) => !是必要字根(x))
                     .join("、")}，请修改后重试`,
@@ -268,8 +268,8 @@ const AnalysisResults = ({ filter }: { filter: 过滤器参数 }) => {
                 return;
               }
             }
-            notification.success({
-              message: "检查通过",
+            通知.success({
+              title: "检查通过",
               description: "所有自定义拆分均合法",
             });
           }}

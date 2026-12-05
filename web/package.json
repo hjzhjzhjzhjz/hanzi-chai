@@ -42,7 +42,6 @@
     "@modyfi/vite-plugin-yaml": "^1.1.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/js-md5": "^0.8.0",
     "@types/mdx": "^2.0.14",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

@@ -1,10 +1,11 @@
-import { Button, Flex, notification } from "antd";
+import { Button, Flex } from "antd";
 import { 生成, type 配置 } from "hanzi-chai";
 import { REDO, RESET, UNDO } from "jotai-history";
 import { load } from "js-yaml";
 import { useAtom, 配置历史原子, 配置原子 } from "~/atoms";
 import { type Example, examples } from "~/templates";
 import { exportYAML, roundTestConfig, validateConfig } from "~/utils";
+import { 通知 } from "~/提示";
 import { Uploader } from "./Utils";
 
 export default function ConfigManager() {
@@ -31,7 +32,7 @@ export default function ConfigManager() {
         disabled={!history.canUndo}
         onClick={() => {
           setHistory(UNDO);
-          notification.success({ message: "已撤销" });
+          通知.success({ title: "已撤销" });
         }}
       >
         撤销
@@ -40,7 +41,7 @@ export default function ConfigManager() {
         disabled={!history.canRedo}
         onClick={() => {
           setHistory(REDO);
-          notification.success({ message: "已重做" });
+          通知.success({ title: "已重做" });
         }}
       >
         重做
@@ -50,7 +51,7 @@ export default function ConfigManager() {
         title="丢掉撤销/重做记录，当前配置保持不变"
         onClick={() => {
           setHistory(RESET);
-          notification.success({ message: "已清空撤销历史" });
+          通知.success({ title: "已清空撤销历史" });
         }}
       >
         清空历史

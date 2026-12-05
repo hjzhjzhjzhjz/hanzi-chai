@@ -10,7 +10,6 @@ import {
   Dropdown,
   Flex,
   Modal,
-  message,
   Select,
   Table,
   Typography,
@@ -38,16 +37,17 @@ import {
 import { type 原码条目, 码表范围, 统计原码指法 } from "~/encoding-insights";
 import { 清除编码快照 } from "~/encoding-snapshot";
 import {
+  写对照并排,
   写对照隐藏,
   写指标表顺序,
   取配置摘要,
   type 指标快照,
   记录数值,
+  读对照并排,
   读对照隐藏,
   读指标表顺序,
-  读对照并排,
-  写对照并排,
 } from "~/metric-snapshots";
+import { 消息 } from "~/提示";
 import { 创建详情查询, type 单元格详情, 构建共享投影 } from "./metricDetail";
 import { use多重排序 } from "./table-sort";
 import { 用列宽 } from "./列宽可调";
@@ -273,9 +273,7 @@ const 取滚动容器 = (): HTMLElement =>
   document.querySelector<HTMLElement>(".ant-layout-content") ?? document.body;
 
 /** 一张指标表的全部格子数值（三个分组都算，隐藏某组不会造成「数值变了」的假象）。 */
-const 算数值 = (
-  指标: 层级指标 | 部分指标,
-): Record<string, number | null> => {
+const 算数值 = (指标: 层级指标 | 部分指标): Record<string, number | null> => {
   const 结果: Record<string, number | null> = {};
   for (const 行 of 取行(指标))
     for (const 列 of Object.values(取列(指标)).flat())
@@ -539,10 +537,7 @@ function 指标分区({
             <Table
               rowKey="id"
               size="small"
-              columns={建列(
-                (r, c) => 当前页.数值[格键(r, c)] ?? null,
-                false,
-              )}
+              columns={建列((r, c) => 当前页.数值[格键(r, c)] ?? null, false)}
               dataSource={表行}
               pagination={false}
               scroll={{ x: "max-content" }}
@@ -594,10 +589,7 @@ export default function MetricTable() {
   const 配置 = useAtomValue(配置原子);
   const 用户词典 = useAtomValue(用户原始词典原子);
   const 分布目标 = useAtomValue(用户键位分布目标原子);
-  const 可用类型 = useMemo(
-    () => 类型列.filter((x) => 评估[x] != null),
-    [评估],
-  );
+  const 可用类型 = useMemo(() => 类型列.filter((x) => 评估[x] != null), [评估]);
 
   // ---- 哪几张表、什么顺序：上移/下移调整，记在浏览器里 ----
   const [顺序, 设顺序] = useState<部分目标类型[]>(() => {
@@ -721,9 +713,9 @@ export default function MetricTable() {
       ];
       const 历史 = 对照表[类型] ?? [];
       if (含全部历史) {
-        历史.forEach((项, i) =>
-          数据组.push([`对照（上 ${i + 1} 次变动）`, 项.数值]),
-        );
+        历史.forEach((项, i) => {
+          数据组.push([`对照（上 ${i + 1} 次变动）`, 项.数值]);
+        });
       } else {
         const 页 = Math.min(页码, Math.max(历史.length - 1, 0));
         const 当 = 历史[页];
@@ -737,8 +729,7 @@ export default function MetricTable() {
             标签,
             行.名称,
             ...列集.map(
-              ({ 组, 列 }) =>
-                值[`${行.名称}|${组}|${列.子列}`] ?? "",
+              ({ 组, 列 }) => 值[`${行.名称}|${组}|${列.子列}`] ?? "",
             ),
           ]);
     }
@@ -833,8 +824,8 @@ export default function MetricTable() {
         <Button
           onClick={() => {
             void 清除编码快照(方案).then(
-              () => message.success("已清除该方案的浏览器编码快照"),
-              () => message.error("无法清除浏览器编码快照"),
+              () => 消息.success("已清除该方案的浏览器编码快照"),
+              () => 消息.error("无法清除浏览器编码快照"),
             );
           }}
         >

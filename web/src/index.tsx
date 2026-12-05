@@ -1,4 +1,4 @@
-import { ConfigProvider, Skeleton } from "antd";
+import { App, ConfigProvider, Skeleton } from "antd";
 import { Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -9,6 +9,7 @@ import {
 import AutoRoute from "~react-pages";
 import ErrorResult from "./components/Error";
 import { useHashRouter } from "./utils";
+import { 提示挂载 } from "./提示";
 import "jotai-devtools/styles.css";
 import "./index.css";
 
@@ -33,9 +34,13 @@ createRoot(document.getElementById("root")!).render(
       },
     }}
   >
-    <Suspense fallback={<Skeleton active />}>
-      {/* <DevTools /> */}
-      <RouterProvider router={router} />
-    </Suspense>
+    {/* App 只提供 message / notification 的上下文，不额外包一层 div */}
+    <App component={false}>
+      <提示挂载 />
+      <Suspense fallback={<Skeleton active />}>
+        {/* <DevTools /> */}
+        <RouterProvider router={router} />
+      </Suspense>
+    </App>
   </ConfigProvider>,
 );

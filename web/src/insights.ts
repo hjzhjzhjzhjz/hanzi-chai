@@ -1,13 +1,13 @@
 import type { 元素 } from "hanzi-chai";
 import { sumBy } from "lodash-es";
 import type { 联合条目 } from "~/atoms";
-import { 拼词名, 元素名 } from "~/lib/元素名";
 import {
   判定差手感,
   差手感权重,
   差手感标签,
   type 差手感标签 as 标签,
 } from "~/fingering";
+import { 元素名, 拼词名 } from "~/lib/元素名";
 import {
   按计数上色,
   排重码对,

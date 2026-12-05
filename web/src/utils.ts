@@ -1,5 +1,4 @@
 import useTitle from "ahooks/es/useTitle";
-import { notification } from "antd";
 import { diff } from "deep-object-diff";
 import type { 离散分析配置, 配置 } from "hanzi-chai";
 import { dump } from "js-yaml";
@@ -7,6 +6,7 @@ import init, { validate } from "libchai";
 import { isEqual, range } from "lodash-es";
 import type { 后端错误 } from "~/api";
 import type { WorkerOutput } from "~/worker";
+import { 通知 } from "~/提示";
 import { APP_VERSION } from "./version";
 
 export const useHashRouter = import.meta.env.MODE !== "CF";
@@ -24,14 +24,14 @@ export async function validateConfig(config: 配置) {
   await init();
   try {
     validate(config);
-    notification.success({
-      message: "配置校验成功",
+    通知.success({
+      title: "配置校验成功",
       description: "该配置可以被正常使用。",
     });
     return true;
   } catch (e) {
-    notification.error({
-      message: "配置校验失败，原因是：",
+    通知.error({
+      title: "配置校验失败，原因是：",
       description: (e as Error).message,
     });
     return false;
@@ -43,14 +43,14 @@ export async function roundTestConfig(config: 配置) {
   try {
     const rustConfig = validate(config) as object;
     if (isEqual(config, rustConfig)) {
-      notification.success({
-        message: "配置环行成功",
+      通知.success({
+        title: "配置环行成功",
         description: "该配置在 libchai 中具有同样语义。",
       });
       return true;
     }
-    notification.warning({
-      message: "配置环行失败",
+    通知.warning({
+      title: "配置环行失败",
       description: `该配置在 libchai 中具有不同语义。以下是两者的差异：\n${JSON.stringify(
         diff(config, rustConfig),
       )}`,
@@ -60,8 +60,8 @@ export async function roundTestConfig(config: 配置) {
     exportYAML(rustConfig, "round-tested-config");
     return false;
   } catch (e) {
-    notification.error({
-      message: "配置校验失败，原因是：",
+    通知.error({
+      title: "配置校验失败，原因是：",
       description: (e as Error).message,
     });
     return false;
@@ -72,10 +72,10 @@ export const errorFeedback = <T extends number | boolean>(
   res: T | 后端错误,
 ): res is 后端错误 => {
   if (typeof res === "object" && "err" in res && "msg" in res) {
-    notification.error({ message: `错误 ${res.err}`, description: res.msg });
+    通知.error({ title: `错误 ${res.err}`, description: res.msg });
     return true;
   }
-  notification.success({ message: "操作成功" });
+  通知.success({ title: "操作成功" });
   return false;
 };
 

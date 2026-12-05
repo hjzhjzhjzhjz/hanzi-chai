@@ -11,7 +11,6 @@ import {
   Flex,
   Input,
   InputNumber,
-  message,
   Popover,
   Progress,
   Radio,
@@ -24,7 +23,6 @@ import {
   Typography,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { 拼词名 } from "~/lib/元素名";
 import type { 元素, 配置, 键盘配置, 非空安排 } from "hanzi-chai";
 import {
   下转换,
@@ -78,10 +76,12 @@ import {
   ElementDisplay,
 } from "~/components/Utils";
 import Value from "~/components/Value";
+import { 拼词名 } from "~/lib/元素名";
 import { 按分隔拆分 } from "~/lib/分隔";
 import { 汇总字频 } from "~/lib/字频";
 import { 安排文本, 根安排描述 } from "~/lib/安排显示";
 import { get预加载数据 } from "~/preload";
+import { 消息 } from "~/提示";
 import {
   取手动指定白名单,
   字形同形键,
@@ -1217,7 +1217,7 @@ function 手动分析面板() {
     设候选mapping(null);
     设已完成("");
     设操作列表([]);
-    message.success("已把分析结果写入方案的字根映射");
+    消息.success("已把分析结果写入方案的字根映射");
   };
 
   /** 单个阶重模式的变化量与变化组（top 为统计范围前 N 条，0 为全部；类型 = 统计对象，
@@ -1532,7 +1532,13 @@ function 手动分析面板() {
           已分析：{富文本(已完成)}
         </Typography.Text>
       )}
-      {运行中 && <Spin tip="正在重新拆分……" />}
+      {运行中 && (
+        // antd 6 起 Spin 的 tip 只在包裹内容或 fullscreen 时生效，孤立使用要自带文字
+        <Flex align="center" gap="small">
+          <Spin />
+          <Typography.Text type="secondary">正在重新拆分……</Typography.Text>
+        </Flex>
+      )}
       <Typography.Title level={3} className="mt-2!">
         {候选 ? (
           <>
@@ -1735,22 +1741,18 @@ const 默认四表 = (maxLength: number): 评分表输入[] => [
     type: "single",
     top: 1500,
     weight: 26,
-    patterns: [
-      [3],
-      [0, 3],
-      [1, 3],
-      [2, 3],
-      [0, 1, 3],
-      [0, 2, 3],
-      [1, 2, 3],
-    ],
+    patterns: [[3], [0, 3], [1, 3], [2, 3], [0, 1, 3], [0, 2, 3], [1, 2, 3]],
   },
   {
     name: "二简拥挤",
     type: "single",
     top: 800,
     weight: 676,
-    patterns: [[2, 3], [0, 2, 3], [1, 2, 3]],
+    patterns: [
+      [2, 3],
+      [0, 2, 3],
+      [1, 2, 3],
+    ],
   },
 ];
 
@@ -1789,14 +1791,13 @@ function 评分表面板() {
                 全部（混排），口径与「统计一」的「类型」相同，缺省一字词。
               </p>
               <p>
-                统计前 N：只算这类词里频率最高的前 N 条，0 = 全算。字多的方案通常设成几百到一千五，免得低频词把分数淹没。
+                统计前 N：只算这类词里频率最高的前 N 条，0 =
+                全算。字多的方案通常设成几百到一千五，免得低频词把分数淹没。
               </p>
               <p>
                 空位模式：一行一组「哪几位相同」。例：「一二**」是前两码相同的那批字算一处拥挤；「*二**」是第二码相同的。想压哪种重码就加哪一行。
               </p>
-              <p>
-                权重：这样一处拥挤计多少分——越在意它，调得越大。
-              </p>
+              <p>权重：这样一处拥挤计多少分——越在意它，调得越大。</p>
             </div>
           }
         >
@@ -2835,7 +2836,7 @@ function 智能选根面板() {
   const 应用 = () => {
     if (!生效mapping) return;
     if (!isEqual(起始安排引用.current, 配置.form)) {
-      message.error("方案的字根安排已变化，请重新搜索");
+      消息.error("方案的字根安排已变化，请重新搜索");
       return;
     }
     try {
@@ -2859,9 +2860,9 @@ function 智能选根面板() {
       );
       组装选根方案(替换方案键盘(上下文, form));
       设配置({ ...配置, form });
-      message.success("已把结果写入字根映射");
+      消息.success("已把结果写入字根映射");
     } catch (e) {
-      message.error(e instanceof Error ? e.message : String(e));
+      消息.error(e instanceof Error ? e.message : String(e));
     }
   };
 

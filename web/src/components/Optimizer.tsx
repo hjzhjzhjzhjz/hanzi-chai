@@ -3,7 +3,6 @@ import {
   Col,
   Flex,
   List,
-  notification,
   Progress,
   Row,
   Statistic,
@@ -17,6 +16,7 @@ import { useState } from "react";
 import { useAtomValueUnwrapped, 如前端输入原子, 求解器原子 } from "~/atoms";
 import { basePath, exportYAML, thread } from "~/utils";
 import type { WorkerOutput } from "~/worker";
+import { 通知 } from "~/提示";
 
 const Schedule = ({
   params,
@@ -141,12 +141,12 @@ export default function Optimizer() {
             );
             setBestResult(load(finalResult.配置文件) as 配置);
             setBestScore(finalResult.分数);
-            notification.success({
-              message: "优化已完成，请查看结果!",
+            通知.success({
+              title: "优化已完成，请查看结果!",
             });
           } catch (error) {
-            notification.error({
-              message: "优化过程中 libchai 出现错误",
+            通知.error({
+              title: "优化过程中 libchai 出现错误",
               description: (error as any).message,
             });
           }

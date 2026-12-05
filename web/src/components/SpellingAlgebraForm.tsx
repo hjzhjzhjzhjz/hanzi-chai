@@ -4,10 +4,11 @@ import {
   ProFormSelect,
   ProFormText,
 } from "@ant-design/pro-components";
-import { Button, Form, notification, Space } from "antd";
+import { Button, Form, Space } from "antd";
 import type { 运算规则 } from "hanzi-chai";
 import { 拼写运算查找表 } from "hanzi-chai";
 import { useAddAtom, 拼写运算自定义原子 } from "~/atoms";
+import { 通知 } from "~/提示";
 import ProFormListMovable from "./ProFormListMovable";
 
 interface SpellingAlgebraFormProps {
@@ -42,8 +43,8 @@ export default function SpellingAlgebraForm({
       initialValues={initialValues}
       onFinish={async (values) => {
         addAlgebra(values.name, values.rules);
-        notification.success({
-          message: "提交成功",
+        通知.success({
+          title: "提交成功",
         });
         return true;
       }}

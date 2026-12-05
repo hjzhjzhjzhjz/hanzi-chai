@@ -12,6 +12,7 @@ import {
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -712,8 +713,8 @@ export const ElementInsightsDialog = ({
    * 只在切表 / 换口径时读一次当次的签名。
    */
   const 签名 = useAtomValue(母数据签名原子);
-  const 签名引用 = useRef(签名);
-  签名引用.current = 签名;
+  /** 只在 effect 里读当次签名；用 useEffectEvent 拿最新值，省掉手动同步的 ref。 */
+  const 读签名 = useEffectEvent(() => 签名);
   const 顺序 = useAtomValue(字根显示顺序原子);
   const 设置顺序 = useSetAtom(字根显示顺序原子);
   const 图 = 决策图.ok ? 决策图.value : null;
@@ -872,7 +873,7 @@ export const ElementInsightsDialog = ({
   useEffect(() => {
     const 我 = ++算号.current;
     void (async () => {
-      const 签名 = 签名引用.current;
+      const 签名 = 读签名();
       const 子键 = `${类型}|${JSON.stringify(范围)}|${字根名}|${名集键}`;
       const 已算 = 读子数据<状态>(签名, 子键);
       if (已算 !== undefined) {

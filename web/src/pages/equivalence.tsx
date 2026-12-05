@@ -1,13 +1,4 @@
-import {
-  Button,
-  Flex,
-  Modal,
-  notification,
-  Progress,
-  Select,
-  Table,
-  Typography,
-} from "antd";
+import { Button, Flex, Modal, Progress, Select, Table, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { EquivalenceData, Pair } from "hanzi-chai";
 import { mean, random, range, shuffle } from "lodash-es";
@@ -18,6 +9,7 @@ import { createEquivalence, listEquivalence } from "~/api";
 import User, { getUser } from "~/components/User";
 import { DeleteButton } from "~/components/Utils";
 import { exportJSON } from "~/utils";
+import { 通知 } from "~/提示";
 
 interface RankingData {
   user: string;
@@ -376,8 +368,8 @@ const Equivalence = () => {
         version: CURRENT_VERSION,
       },
     ]);
-    notification.success({
-      message: "保存成功",
+    通知.success({
+      title: "保存成功",
       description: "您可以在下次访问时恢复数据",
     });
   };
@@ -396,8 +388,8 @@ const Equivalence = () => {
         const last = performance.now();
         const delta = Math.round(last - timestamps[0]);
         if (delta > 500) {
-          notification.error({
-            message: "间隔过长",
+          通知.error({
+            title: "间隔过长",
             description: "请尽可能快地依次按下两个键",
           });
           setTimestamps([]);
@@ -535,14 +527,14 @@ const Equivalence = () => {
           ]);
           setLoading(false);
           if (result === true) {
-            notification.success({
-              message: "上传成功",
+            通知.success({
+              title: "上传成功",
               description: "感谢您的参与",
             });
             reset();
           } else {
-            notification.error({
-              message: "上传失败",
+            通知.error({
+              title: "上传失败",
               description: "已将数据下载为 JSON 文件，请您把它手动发送给管理员",
             });
             setTimeout(() => {

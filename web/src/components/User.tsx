@@ -1,7 +1,8 @@
 import { ModalForm, ProFormText } from "@ant-design/pro-components";
-import { Button, Flex, notification, Typography } from "antd";
+import { Button, Flex, Typography } from "antd";
 import { md5 } from "js-md5";
 import { login, type Signin, type Signup, signup, type UserData } from "~/api";
+import { 通知 } from "~/提示";
 
 const SigninForm = () => {
   return (
@@ -11,16 +12,16 @@ const SigninForm = () => {
       onFinish={async ({ id, password }) => {
         const response = await login(id, md5.base64(password));
         if ("err" in response) {
-          notification.error({
-            message: "无法登录",
+          通知.error({
+            title: "无法登录",
             description: JSON.stringify(response),
           });
           return;
         }
         localStorage.setItem("user", JSON.stringify(response.user));
         localStorage.setItem("token", response.token);
-        notification.success({
-          message: "登录成功",
+        通知.success({
+          title: "登录成功",
           description: "",
         });
         window.location.reload();
@@ -41,14 +42,14 @@ const SignupForm = () => {
         const hashedValue = { ...value, password: md5.base64(value.password) };
         const response = await signup(hashedValue);
         if (typeof response !== "boolean") {
-          notification.error({
-            message: "无法注册",
+          通知.error({
+            title: "无法注册",
             description: JSON.stringify(response),
           });
           return;
         }
-        notification.success({
-          message: "注册成功",
+        通知.success({
+          title: "注册成功",
           description: "现在请您登录",
         });
         window.location.reload();

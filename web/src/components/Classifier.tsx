@@ -1,5 +1,5 @@
 import { DndContext, useDraggable, useDroppable } from "@dnd-kit/core";
-import { Button, Flex, notification, Space } from "antd";
+import { Button, Flex, Space } from "antd";
 import type { 笔画名称 } from "hanzi-chai";
 import type { PropsWithChildren } from "react";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import {
   分类器自定义原子,
 } from "~/atoms";
 import BorderItem from "~/components/BorderItem";
+import { 通知 } from "~/提示";
 
 function Draggable({ name }: { name: string }) {
   const { attributes, listeners, setNodeRef, transform } = useDraggable({
@@ -88,8 +89,8 @@ export default function Classifier() {
           <Button
             onClick={() => {
               if (items[items.length - 1]?.[1].length) {
-                notification.warning({
-                  message: "不能删除分类",
+                通知.warning({
+                  title: "不能删除分类",
                   description: "最后一个分类里还有笔画",
                 });
               } else {

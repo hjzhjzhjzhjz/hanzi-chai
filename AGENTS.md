@@ -48,7 +48,7 @@ bun run check:package       # 将真实 tarball 安装至仓库外验证
 
 Pages 部署由 CI 完成：推送 `main` 触发 `.github/workflows/static.yml`，它跑 `bun run fetch` + `bun run build:PAGES`，再把 `web/dist/pages` 强推为 `gh-pages` 分支（本仓库 Pages 是 branch 部署，不能用 `actions/deploy-pages`）。`test.yml` 在同一个 push 上跑 Biome（警告即失败）、核心与 web 类型检查、全量测试。手工部署只作 CI 故障时的兜底。
 
-`bun audit` 必须显式指定 registry（已封进 `bun run audit`）：默认走 npmmirror 时没有 audit 接口，会报 404。`bun run check:all` 一次跑齐 Biome 与两处类型检查。
+`bun audit` 必须显式指定 registry（已封进 `bun run audit`）：默认走 npmmirror 时没有 audit 接口，会报 404。`bun run check:all` 一次跑齐 Biome 与两处类型检查；它要求根 `dist/` 已存在（`bun run typecheck` 与 web 都通过包 `exports` 解析 `../dist/*`），CI 里先 `bun run build` 再查类型。
 
 发布准备命令 `bun run release` 会 bump 版本、提交、打标签并推送；npm 发布由 CI 执行。不能把发布准备当作本地验证命令。当前没有 `pre-commit` / `precommit` 脚本，不能假定提交前会自动格式化。
 

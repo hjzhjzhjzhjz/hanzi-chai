@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   publish:
+    # 只在上游仓库发布；fork 里没有 npm trusted publishing 配置，跑了必然失败。
+    if: github.repository == 'hanzi-chai/hanzi-chai'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

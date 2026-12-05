@@ -29,6 +29,11 @@ jobs:
       - name: Lint
         run: bun x biome check --error-on-warnings .
 
+      # 类型检查与 lint 都依赖根 dist/（脚本与 web 通过包 exports 引用 ../dist/*），
+      # 所以必须先建包，否则 CI 里会报 Cannot find module 'hanzi-chai'。
+      - name: Build core
+        run: bun run build
+
       - name: Typecheck (core, web)
         run: |
           bun run typecheck

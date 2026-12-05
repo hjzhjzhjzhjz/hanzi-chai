@@ -47,6 +47,7 @@ import { atom } from "jotai";
 import { MiniDb } from "jotai-minidb";
 import { sortBy } from "lodash-es";
 import { 保存编码快照, 读取编码快照 } from "~/encoding-snapshot";
+import { 拼词名 } from "~/lib/元素名";
 import { get预加载数据 } from "~/preload";
 import { thread, type 编码条目, type 编码结果 } from "~/utils";
 import {
@@ -541,7 +542,7 @@ export const 联合结果原子 = atom(async (get) => {
   const combined: 联合条目[] = [];
   for (const [i, 编码] of 编码结果.entries()) {
     const 组装 = 组装结果[i];
-    if (!组装 || 组装.词.map((x) => x.获取名称()).join("") !== 编码.词) {
+    if (!组装 || 拼词名(组装.词) !== 编码.词) {
       return err(new Error(`找不到「${编码.词}」对应的组装条目`));
     }
     const { 词: _, ...码 } = 编码;

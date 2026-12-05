@@ -23,6 +23,7 @@ import {
 import { useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { useMemo, useState } from "react";
+import { 拼词名 } from "~/lib/元素名";
 import {
   useAtomValueUnwrapped,
   字库原子,
@@ -78,7 +79,7 @@ export default function Debugger() {
     () =>
       校对码表(
         联合结果.map(({ 词, 全码, 元素序列 }) => ({
-          词: 词.map((x) => x.获取名称()).join(""),
+          词: 拼词名(词),
           编码: 全码,
           元素序列: [元素序列],
         })),

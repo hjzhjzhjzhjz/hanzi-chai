@@ -45,6 +45,7 @@ import {
 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
 import { sortBy } from "lodash-es";
+import { 元素名 } from "~/lib/元素名";
 import { type ComponentProps, memo, useEffect, useState } from "react";
 import {
   useAtom,
@@ -618,7 +619,7 @@ const 分簇 = (elements: 映射项[]) => {
   return 簇;
 };
 
-const 簇名 = (簇: 映射项[]) => 簇[0]!.元素.获取名称();
+const 簇名 = (簇: 映射项[]) => 元素名(簇[0]?.元素);
 
 function 拖动手柄({
   目标,

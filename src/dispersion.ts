@@ -5,6 +5,7 @@ import {
   type 强类型元素位或编码,
   type 强类型决策,
   是强类型归并,
+  拼词名,
 } from "./utils.js";
 
 export interface 离散分析配置 {
@@ -122,7 +123,7 @@ export function 分析原始重码(
 ): Map<string, string[]> {
   return new Map(
     [...分析元素分组(配置, 条目, 最大码长, 合并组列表)].map(([key, 组]) => {
-      const 对象 = 组.map(({ 词 }) => 词.map((c) => c.获取名称()).join(""));
+      const 对象 = 组.map(({ 词 }) => 拼词名(词));
       return [key, 按对象去重 ? [...new Set(对象)] : 对象];
     }),
   );

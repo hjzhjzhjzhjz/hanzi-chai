@@ -1,6 +1,7 @@
 import { 指法标签列表, type 部分目标类型 } from "hanzi-chai";
 import { type 联合条目, 部分目标类型名称映射 } from "~/atoms";
 import { 取指法集合 } from "~/fingering";
+import { 拼词名 } from "~/lib/元素名";
 
 /** 一段可着色的详情文字；灰色表示「该字词不在当前层级内」。 */
 export interface 详情片段 {
@@ -113,7 +114,7 @@ export const 构建共享投影 = (
     .map((x) => {
       const 码 = 是全码 ? x.全码 : x.简码;
       return {
-        词: x.词.map((c) => c.获取名称()).join(""),
+        词: 拼词名(x.词),
         码,
         长: 码.length,
         频率: x.频率,

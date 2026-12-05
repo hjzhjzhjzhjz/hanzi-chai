@@ -1,6 +1,7 @@
 import type { 元素 } from "hanzi-chai";
 import { sumBy } from "lodash-es";
 import type { 联合条目 } from "~/atoms";
+import { 拼词名, 元素名 } from "~/lib/元素名";
 import {
   判定差手感,
   差手感权重,
@@ -26,12 +27,12 @@ import {
  */
 
 /** 把词拼回显示用的字符串。 */
-const 词名 = (item: 联合条目) => item.词.map((c) => c.获取名称()).join("");
+const 词名 = (item: 联合条目) => 拼词名(item.词);
 
 /** 元素序列里每一位对应的字根名；同一位可能直接是个字母，这类取不到名字。 */
 const 位名 = (item: 联合条目, i: number) => {
   const 位 = item.元素序列.元素序列[i];
-  return 位 && typeof 位 !== "string" ? 位.element.获取名称() : "";
+  return 位 && typeof 位 !== "string" ? 元素名(位.element) : "";
 };
 
 /** 目标字根（或整棵字根树里的任一字根）在这个词的编码里占了哪几位。 */

@@ -24,6 +24,7 @@ import {
   Typography,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
+import { 拼词名 } from "~/lib/元素名";
 import type { 元素, 配置, 键盘配置, 非空安排 } from "hanzi-chai";
 import {
   下转换,
@@ -519,7 +520,7 @@ const 预处理条目 = (条目列表: 组装条目[], maxLength: number, 含词
     .map((条目) => {
       const 序列 = 条目.元素序列.元素序列;
       return {
-        词: 条目.词.map((c) => c.获取名称()).join(""),
+        词: 拼词名(条目.词),
         码: range(maxLength).map((i) => {
           const v =
             序列[i] === undefined ? "ε" : (下转换(序列[i] as any) as any);

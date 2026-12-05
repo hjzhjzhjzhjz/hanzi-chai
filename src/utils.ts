@@ -117,6 +117,18 @@ interface 键位频率目标 {
   高于惩罚: number;
 }
 
+/**
+ * 拼出词名。
+ *
+ * 词语来自方案、字典、本地存储，理论上每个位置都是字符实例；实际偶有 undefined
+ * 混进来（缺字、字典与字库不同步、旧配置里删掉的字根）。以前这里是
+ * `词.map((x) => x.获取名称()).join("")`，一遇到这种位置就抛
+ * `Cannot read properties of undefined (reading '获取名称')`，把整页送进错误边界。
+ * 现在缺字符按空串处理：名字会少一个字，但页面还能用，也方便顺着空位找到坏数据。
+ */
+export const 拼词名 = (词: readonly (字符 | undefined)[]) =>
+  词.map((x) => x?.获取名称() ?? "").join("");
+
 export type 词典条目 = { 词: 字符[]; 拼音: string[]; 频率: number };
 export type 原始词典条目 = Omit<词典条目, "词"> & { 词: string };
 export type 词典 = 词典条目[];

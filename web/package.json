@@ -37,7 +37,6 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@emotion/react": "^11.14.0",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@modyfi/vite-plugin-yaml": "^1.1.1",
@@ -54,8 +53,7 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.1",
     "vite-plugin-pages": "^0.33.3",
-    "vite-plugin-wasm": "^3.6.0",
-    "vite-plugin-wasm-pack": "^0.1.12"
+    "vite-plugin-wasm": "^3.6.0"
   },
   "scripts": {
     "dev": "vite --mode PAGES",

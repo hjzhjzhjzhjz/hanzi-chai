@@ -1,6 +1,6 @@
 import { Button, Flex, notification } from "antd";
 import { 生成, type 配置 } from "hanzi-chai";
-import { REDO, UNDO } from "jotai-history";
+import { REDO, RESET, UNDO } from "jotai-history";
 import { load } from "js-yaml";
 import { useAtom, 配置历史原子, 配置原子 } from "~/atoms";
 import { type Example, examples } from "~/templates";
@@ -44,6 +44,16 @@ export default function ConfigManager() {
         }}
       >
         重做
+      </Button>
+      <Button
+        disabled={!history.canUndo && !history.canRedo}
+        title="丢掉撤销/重做记录，当前配置保持不变"
+        onClick={() => {
+          setHistory(RESET);
+          notification.success({ message: "已清空撤销历史" });
+        }}
+      >
+        清空历史
       </Button>
     </Flex>
   );

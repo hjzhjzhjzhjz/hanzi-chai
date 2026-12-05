@@ -8,6 +8,7 @@ import {
 } from "hanzi-chai";
 import { useAddAtom, 自定义拆分原子 } from "~/atoms";
 import { BoxedElementWithTooltip } from "./Utils";
+import { 全角无色空格连接 } from "./组间分隔";
 
 export default function ResultDetail({
   glyph,
@@ -52,7 +53,7 @@ export default function ResultDetail({
       title: key,
       key,
       render: (_, { 评价 }) => {
-        return <span>{评价.get(key)?.join(", ")}</span>;
+        return <span>{全角无色空格连接(评价.get(key) ?? [])}</span>;
       },
     });
   }
@@ -83,7 +84,11 @@ export default function ResultDetail({
             <BoxedElementWithTooltip
               element={s instanceof 部件字根 ? s.元素 : s}
             />
-            <span>{v.map((ar) => `(${ar.join(", ")})`).join(" ")}</span>
+            <span>
+              {全角无色空格连接(
+                v.map((ar, i) => <span key={i}>({全角无色空格连接(ar)})</span>),
+              )}
+            </span>
           </Space>
         ))}
       </Flex>

@@ -39,6 +39,7 @@ import {
   Uploader,
 } from "~/components/Utils";
 import BorderItem from "./BorderItem";
+import { 全角无色空格连接 } from "./组间分隔";
 
 const 码表格式选项: { label: string; value: 码表格式 }[] = [
   { label: "单字 ⇥ 编码", value: "char_tab_code" },
@@ -153,7 +154,7 @@ export default function Debugger() {
       title: "参考编码列表",
       dataIndex: "参考编码列表",
       key: "参考编码列表",
-      render: (参考编码列表) => 参考编码列表.join(", "),
+      render: (参考编码列表) => <>{全角无色空格连接(参考编码列表)}</>,
     },
   ];
 

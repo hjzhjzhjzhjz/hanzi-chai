@@ -24,6 +24,7 @@ import {
 import { exportTSV } from "~/utils";
 import { use多重排序 } from "./table-sort";
 import { CodePositionDisplay, Select } from "./Utils";
+import { 全角无色空格连接 } from "./组间分隔";
 
 export function 编码渲染({ code, rank }: { code: string; rank: number }) {
   return (
@@ -288,8 +289,9 @@ export default function SequenceTable() {
     {
       title: "拼音",
       dataIndex: "拼音来源列表",
-      render: (_, record) =>
-        record.拼音来源列表.map((x) => x.join(" ")).join(", "),
+      render: (_, record) => (
+        <>{全角无色空格连接(record.拼音来源列表.map((x) => x.join(" ")))}</>
+      ),
       width: 128,
     },
     {

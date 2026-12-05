@@ -266,14 +266,26 @@ export function 解析码表(tsv: string[][]): 码表条目[] {
   return result;
 }
 
+let 已报坏码位 = false;
+
 export const 序列化 = (key?: 强类型元素位或编码) => {
   if (key === undefined) {
     return "ε";
   } else if (typeof key === "string") {
     return key;
-  } else {
-    return `${key.element.获取名称()}.${key.index}`;
   }
+  // 码位里的元素可能缺失：旧方案里删掉的字根、界面把空笔画列表首项写进安排，
+  // 都能造出 { element: undefined }。以前这里直接 .获取名称() 会把整页送进错误边界，
+  // 现在用「?」占位（哈希仍稳定、页面还能用），并报一次原始值方便回头查。
+  const 元素 = (key as { element?: 元素 }).element;
+  if (!元素) {
+    if (!已报坏码位) {
+      已报坏码位 = true;
+      console.warn("码位缺少元素，已按「?」占位：", key);
+    }
+    return `?.${key.index}`;
+  }
+  return `${元素.获取名称()}.${key.index}`;
 };
 
 export const 总序列化 = (keys: (强类型元素位或编码 | undefined)[]) => {
@@ -292,7 +304,9 @@ export const 反序列化 = (
     if (element === undefined || index_s === undefined || Number.isNaN(index)) {
       return default_err(`无法反序列化码位: ${key}`);
     }
-    return ok({ element: map.get(element)!, index });
+    const 元素 = map.get(element);
+    if (!元素) return default_err(`无法反序列化码位: ${key}（没有名为「${element}」的字根）`);
+    return ok({ element: 元素, index });
   } else {
     return ok(key);
   }
@@ -744,9 +758,9 @@ export function 计算当前或潜在长度(
 export type 强类型元素位或编码 = string | { element: 元素; index: number };
 
 export const 下转换 = (c: 强类型元素位或编码) => {
-  return typeof c === "string"
-    ? c
-    : { element: c.element.获取名称(), index: c.index };
+  if (typeof c === "string") return c;
+  const 元素 = (c as { element?: 元素 }).element;
+  return { element: 元素 ? 元素.获取名称() : "?", index: c.index };
 };
 
 export type 强类型广义引用 = 强类型元素位或编码 | null | { variable: string };
@@ -813,7 +827,7 @@ export interface 强类型条件 {
 
 export const 识别符 = (词: 字符[], 拼音来源列表: string[][]) => {
   const 拼音列表 = 拼音来源列表.map((list) => list.join(" "));
-  return `${词.map((c) => c.获取名称()).join("")}-${拼音列表.join(",")}`;
+  return `${拼词名(词)}-${拼音列表.join(",")}`;
 };
 
 export type 自定义分析 = Record<string, string[]>;

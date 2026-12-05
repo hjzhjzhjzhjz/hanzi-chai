@@ -200,7 +200,7 @@ function 读音覆盖({ 条目 }: 评分) {
   return new Set(
     条目.flatMap(({ 词, 拼音来源列表 }) =>
       拼音来源列表.map((拼音) =>
-        JSON.stringify([词.map((字) => 字.获取名称()), 拼音]),
+        JSON.stringify([词.map((字) => 字?.获取名称() ?? ""), 拼音]),
       ),
     ),
   );

@@ -5,7 +5,7 @@ import type { 元素 } from "./element.js";
 import type { 拼音分析 } from "./pinyin.js";
 import type { 字形分析结果 } from "./repertoire.js";
 import type { 方案上下文 } from "./scheme.js";
-import { 计算当前或潜在长度 } from "./utils.js";
+import { 计算当前或潜在长度, 拼词名 } from "./utils.js";
 
 interface 词组 {
   词: 拼音分析["词"];
@@ -29,7 +29,7 @@ export function 创建静态选根组装(方案: 方案上下文) {
   const 行号 = new Map<拼音分析, number>();
   const 所属词组 = new Map<拼音分析, 词组>();
   for (const [i, 项] of 方案.拼音分析结果.entries()) {
-    const 名 = 项.词.map((字) => 字.获取名称()).join("");
+    const 名 = 拼词名(项.词);
     let 词组 = 词组表.get(名);
     if (!词组) {
       词组 = { 词: 项.词, 拼音条目: [] };

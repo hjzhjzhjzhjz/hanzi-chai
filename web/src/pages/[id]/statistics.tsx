@@ -42,6 +42,7 @@ import {
   DeleteButton,
   PlusButton,
 } from "~/components/Utils";
+import { 拼词名 } from "~/lib/元素名";
 import { type AnalyzerForm, useChaifenTitle, 数字 } from "~/utils";
 
 interface Density {
@@ -216,8 +217,7 @@ const UnaryDistribution = ({ init }: { init: AnalyzerForm }) => {
           key,
           range(maxLength).map(() => new Set()),
         );
-      reverseMap.get(key)?.[i]?.add(词.map((c) => c.获取名称()).join("")) ??
-        null;
+      reverseMap.get(key)?.[i]?.add(拼词名(词)) ?? null;
     });
   }
   const dataSource = [...reverseMap]

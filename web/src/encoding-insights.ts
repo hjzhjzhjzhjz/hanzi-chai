@@ -1,7 +1,8 @@
 import type { 强类型元素位或编码, 部分目标类型 } from "hanzi-chai";
 import type { 联合条目 } from "~/atoms";
+import { 拼词名 } from "~/lib/元素名";
 
-export const 词名 = (项: 联合条目) => 项.词.map((字) => 字.获取名称()).join("");
+export const 词名 = (项: 联合条目) => 拼词名(项.词);
 
 export function 码表范围(条目: readonly 联合条目[], 类型: 部分目标类型) {
   const 全码 = 类型.endsWith("_full");

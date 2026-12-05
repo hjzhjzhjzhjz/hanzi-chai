@@ -21,6 +21,7 @@ import {
   type 联合条目,
   联合结果原子,
 } from "~/atoms";
+import { 拼词名 } from "~/lib/元素名";
 import { exportTSV } from "~/utils";
 import { use多重排序 } from "./table-sort";
 import { CodePositionDisplay, Select } from "./Utils";
@@ -84,9 +85,7 @@ const getColumnSearchProps = (
   ),
   onFilter: (value, record) => {
     const entry = record[dataIndex];
-    const text = Array.isArray(entry)
-      ? entry.map((x) => x.获取名称()).join("")
-      : entry;
+    const text = Array.isArray(entry) ? 拼词名(entry) : entry;
     try {
       return new RegExp(String(value), "u").test(text);
     } catch {
@@ -220,7 +219,7 @@ function CommitShortCodeButton({
           );
         } else {
           newList.push({
-            word: word.map((c) => c.获取名称()).join(""),
+            word: 拼词名(word),
             sources,
             level,
           });
@@ -269,17 +268,12 @@ export default function SequenceTable() {
   const columns: ProColumns<联合条目>[] = [
     {
       ...列排序("词", "名称", (a, b) =>
-        a.词
-          .map((c) => c.获取名称())
-          .join("")
-          .localeCompare(b.词.map((c) => c.获取名称()).join("")),
+        拼词名(a.词).localeCompare(拼词名(b.词)),
       ),
       dataIndex: "词",
       width: 96,
       ...getColumnSearchProps("词"),
-      render: (_, record) => (
-        <span>{record.词.map((c) => c.获取名称()).join("")}</span>
-      ),
+      render: (_, record) => <span>{拼词名(record.词)}</span>,
     },
     {
       ...列排序("频率", "频率", (a, b) => a.频率 - b.频率),

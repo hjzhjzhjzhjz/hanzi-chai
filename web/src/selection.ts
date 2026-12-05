@@ -1,6 +1,7 @@
 import { 序列化 } from "hanzi-chai";
 import { sumBy } from "lodash-es";
 import type { 联合条目 } from "~/atoms";
+import { 拼词名 } from "~/lib/元素名";
 
 /** 重码统计的词长范围：多字词指二字及二字以上的词。 */
 export const 词长范围选项 = [
@@ -84,8 +85,8 @@ export function 统计重码(combined: 联合条目[], 范围: 词长范围): �
         const [高, 低] =
           first.频率 >= second.频率 ? [first, second] : [second, first];
         const pair: 重码对 = {
-          甲: 高.词.map((c) => c.获取名称()).join(""),
-          乙: 低.词.map((c) => c.获取名称()).join(""),
+          甲: 拼词名(高.词),
+          乙: 拼词名(低.词),
           频: [高.频率, 低.频率],
         };
         const length = Math.max(

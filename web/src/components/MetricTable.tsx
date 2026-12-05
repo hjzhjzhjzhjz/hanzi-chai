@@ -256,6 +256,21 @@ type 读数 = (行: 指标行, 列: 指标列) => number | null | undefined;
 /** 快照里一格的键：`层级|分组|子列`，直接可读，说明文字里也用它。 */
 const 格键 = (行: 指标行, 列: 指标列) => `${行.名称}|${列.组}|${列.子列}`;
 
+/** 页面内容在 `.ant-layout-content` 里滚动，表头吸顶要跟着这个容器走。 */
+const 取滚动容器 = (): HTMLElement =>
+  document.querySelector<HTMLElement>(".ant-layout-content") ?? document.body;
+
+/** 一张指标表的全部格子数值（三个分组都算，隐藏某组不会造成「数值变了」的假象）。 */
+const 算数值 = (
+  指标: 层级指标 | 部分指标,
+): Record<string, number | null> => {
+  const 结果: Record<string, number | null> = {};
+  for (const 行 of 取行(指标))
+    for (const 列 of Object.values(取列(指标)).flat())
+      结果[格键(行, 列)] = 列.值(行.指标) ?? null;
+  return 结果;
+};
+
 /** 对照表里与当前数值不同的格子：浅橙底，悬停显示当前值。 */
 const 对照格 = ({
   旧,
@@ -284,6 +299,7 @@ function 指标分区({
   配置摘要,
   方案,
   分组,
+  数值,
   历史,
   记历史,
   页码,
@@ -301,6 +317,7 @@ function 指标分区({
   配置摘要: Parameters<typeof 记录数值>[3];
   方案: string;
   分组: 分组[];
+  数值: Record<string, number | null>;
   历史: 指标快照[];
   记历史: (类型: 部分目标类型, 历史: 指标快照[]) => void;
   页码: number;
@@ -317,14 +334,6 @@ function 指标分区({
   const { 宽, 可调 } = 用列宽("指标", { 层级: 100 });
   const 行 = 取行(指标);
   const 内容 = 取列(指标);
-  /** 当前表的全部数值（三张分组表都算，隐藏某组不会造成「数值变了」的假象）。 */
-  const 数值 = useMemo(() => {
-    const 结果: Record<string, number | null> = {};
-    for (const 行 of 取行(指标))
-      for (const 列 of Object.values(取列(指标)).flat())
-        结果[格键(行, 列)] = 列.值(行.指标) ?? null;
-    return 结果;
-  }, [指标]);
   useEffect(() => {
     记历史(类型, 记录数值(方案, 类型, 数值, 配置摘要, 格式));
   }, [方案, 类型, 数值, 配置摘要, 记历史]);
@@ -476,6 +485,7 @@ function 指标分区({
         dataSource={行}
         onChange={onChange}
         scroll={{ x: "max-content" }}
+        sticky={{ getContainer: 取滚动容器 }}
         pagination={false}
       />
       {总数 > 0 && !已隐藏 && 当前页 && (
@@ -486,6 +496,7 @@ function 指标分区({
           dataSource={行}
           pagination={false}
           scroll={{ x: "max-content" }}
+          sticky={{ getContainer: 取滚动容器 }}
         />
       )}
       <Modal
@@ -590,11 +601,87 @@ export default function MetricTable() {
     };
   }, [条目]);
 
+  /** 每张表的全部格子数值：记录快照与导出的 CSV 都用这一份。 */
+  const 数值表 = useMemo(() => {
+    const 结果: Partial<Record<部分目标类型, Record<string, number | null>>> =
+      {};
+    for (const 类型 of 顺序) {
+      const 指标 = 评估[类型];
+      if (指标 != null) 结果[类型] = 算数值(指标);
+    }
+    return 结果;
+  }, [顺序, 评估]);
+
   /** 所有对照表里最长的那份历史，决定「较早」最多翻到哪一页。 */
   const 最大页 = Math.max(
     0,
     ...Object.values(对照表).map((历史) => (历史?.length ?? 0) - 1),
   );
+
+  /** 把当前显示的所有表（每类一张 + 当前页对照）合成一个 CSV，Excel 直接打开。 */
+  const 导出全部 = () => {
+    const 列集: { 组: 分组; 列: 指标列 }[] = [];
+    const 见过 = new Set<string>();
+    for (const 类型 of 顺序) {
+      const 指标 = 评估[类型];
+      if (指标 == null) continue;
+      const 内容 = 取列(指标);
+      for (const 组 of 分组选项) {
+        if (!分组.includes(组)) continue;
+        for (const 列 of 内容[组] ?? []) {
+          const 键 = `${组}|${列.子列}`;
+          if (见过.has(键)) continue;
+          见过.add(键);
+          列集.push({ 组, 列 });
+        }
+      }
+    }
+    const 表头 = [
+      "表",
+      "数据",
+      "层级",
+      ...列集.map(({ 组, 列 }) => `${组}·${列.子列}`),
+    ];
+    const 行们: (string | number)[][] = [];
+    for (const 类型 of 顺序) {
+      const 指标 = 评估[类型];
+      const 数值 = 数值表[类型];
+      if (指标 == null || 数值 == null) continue;
+      const 数据组: [string, Record<string, number | null>][] = [
+        ["当前", 数值],
+      ];
+      const 历史 = 对照表[类型] ?? [];
+      const 页 = Math.min(页码, Math.max(历史.length - 1, 0));
+      const 当 = 历史[页];
+      if (当 !== undefined)
+        数据组.push([`对照（上 ${页 + 1} 次变动）`, 当.数值]);
+      for (const [标签, 值] of 数据组)
+        for (const 行 of 取行(指标))
+          行们.push([
+            部分目标类型名称映射[类型],
+            标签,
+            行.名称,
+            ...列集.map(
+              ({ 组, 列 }) =>
+                值[`${行.名称}|${组}|${列.子列}`] ?? "",
+            ),
+          ]);
+    }
+    const 转义 = (值: string | number) => {
+      const 文本 = String(值);
+      return /[",\r\n]/.test(文本) ? `"${文本.replace(/"/g, '""')}"` : 文本;
+    };
+    const 内容 = [表头, ...行们]
+      .map((行) => 行.map(转义).join(","))
+      .join("\r\n");
+    const 链接 = document.createElement("a");
+    链接.href = URL.createObjectURL(
+      new Blob([`\uFEFF${内容}`], { type: "text/csv;charset=utf-8" }),
+    );
+    链接.download = `指标表-${new Date().toISOString().slice(0, 10)}.csv`;
+    链接.click();
+    setTimeout(() => URL.revokeObjectURL(链接.href), 4000);
+  };
 
   if (可用类型.length === 0)
     return <Typography.Text>暂无编码指标</Typography.Text>;
@@ -639,6 +726,7 @@ export default function MetricTable() {
         >
           较早 ›
         </Button>
+        <Button onClick={导出全部}>导出全部表</Button>
         <Button
           onClick={() => {
             void 清除编码快照(方案).then(
@@ -663,6 +751,7 @@ export default function MetricTable() {
             配置摘要={配置摘要}
             方案={方案}
             分组={分组}
+            数值={数值表[类型] ?? {}}
             历史={对照表[类型] ?? []}
             记历史={记历史}
             页码={页码}

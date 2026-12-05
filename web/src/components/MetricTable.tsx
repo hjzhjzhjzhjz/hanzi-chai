@@ -4,7 +4,17 @@ import {
   CopyOutlined,
 } from "@ant-design/icons";
 import type { TableColumnsType } from "antd";
-import { Button, Flex, Modal, message, Select, Table, Typography } from "antd";
+import {
+  Button,
+  Checkbox,
+  Dropdown,
+  Flex,
+  Modal,
+  message,
+  Select,
+  Table,
+  Typography,
+} from "antd";
 import {
   type 层级指标,
   指法标签列表,
@@ -306,6 +316,9 @@ function 指标分区({
   对照隐藏,
   设对照隐藏,
   全部类型,
+  冻结首组,
+  只看变动,
+  设只看变动,
   序号,
   上移,
   下移,
@@ -324,6 +337,9 @@ function 指标分区({
   对照隐藏: string[];
   设对照隐藏: (值: string[]) => void;
   全部类型: 部分目标类型[];
+  冻结首组: boolean;
+  只看变动: boolean;
+  设只看变动: (值: boolean) => void;
   序号: number;
   上移: () => void;
   下移: () => void;
@@ -361,11 +377,12 @@ function 指标分区({
     },
     ...分组选项
       .filter((组) => 分组.includes(组) && 内容[组].length > 0)
-      .map((组) => {
+      .map((组, 组序) => {
         const 列键 = `组-${组}`;
         return {
           title: 可调(列键, 组),
           width: 宽(列键) || undefined,
+          fixed: 冻结首组 && 组序 === 0 ? ("left" as const) : undefined,
           children: 内容[组].map((项, i) => {
             const k = `${组}-${i}`;
             const 排序 = 交互
@@ -414,6 +431,20 @@ function 指标分区({
   const 页 = Math.min(页码, Math.max(总数 - 1, 0));
   const 当前页 = 历史[页];
   const 已隐藏 = 对照隐藏.includes(类型);
+  /** 只看变动：任一格与对照不同的层级行。 */
+  const 变动行 = useMemo(() => {
+    if (当前页 === undefined) return 行;
+    return 行.filter((记录) =>
+      Object.values(内容)
+        .flat()
+        .some(
+          (列) =>
+            (数值[格键(记录, 列)] ?? null) !==
+            (当前页.数值[格键(记录, 列)] ?? null),
+        ),
+    );
+  }, [行, 内容, 数值, 当前页]);
+  const 表行 = 只看变动 && 当前页 !== undefined ? 变动行 : 行;
   const 切换隐藏 = () => {
     const 下一步 = 已隐藏
       ? 对照隐藏.filter((x) => x !== 类型)
@@ -462,6 +493,12 @@ function 指标分区({
             >
               {当前页.改动.join("；")}
             </Typography.Text>
+            <Checkbox
+              checked={只看变动}
+              onChange={(e) => 设只看变动(e.target.checked)}
+            >
+              只看变动层级（{变动行.length}）
+            </Checkbox>
             <Button
               size="small"
               type="link"
@@ -482,7 +519,7 @@ function 指标分区({
         rowKey="id"
         size="small"
         columns={建列((r, c) => c.值(r.指标), true)}
-        dataSource={行}
+        dataSource={表行}
         onChange={onChange}
         scroll={{ x: "max-content" }}
         sticky={{ getContainer: 取滚动容器 }}
@@ -493,7 +530,7 @@ function 指标分区({
           rowKey="id"
           size="small"
           columns={建列((r, c) => 当前页.数值[格键(r, c)] ?? null, false)}
-          dataSource={行}
+          dataSource={表行}
           pagination={false}
           scroll={{ x: "max-content" }}
           sticky={{ getContainer: 取滚动容器 }}
@@ -569,6 +606,8 @@ export default function MetricTable() {
   };
 
   const [分组, 设分组] = useState<分组[]>([...分组选项]);
+  const [冻结首组, 设冻结首组] = useState(false);
+  const [只看变动, 设只看变动] = useState(false);
   const [页码, 设页码] = useState(0);
   const [对照表, 设对照表] = useState<
     Partial<Record<部分目标类型, 指标快照[]>>
@@ -619,7 +658,7 @@ export default function MetricTable() {
   );
 
   /** 把当前显示的所有表（每类一张 + 当前页对照）合成一个 CSV，Excel 直接打开。 */
-  const 导出全部 = () => {
+  const 导出全部 = (含全部历史: boolean) => {
     const 列集: { 组: 分组; 列: 指标列 }[] = [];
     const 见过 = new Set<string>();
     for (const 类型 of 顺序) {
@@ -651,10 +690,16 @@ export default function MetricTable() {
         ["当前", 数值],
       ];
       const 历史 = 对照表[类型] ?? [];
-      const 页 = Math.min(页码, Math.max(历史.length - 1, 0));
-      const 当 = 历史[页];
-      if (当 !== undefined)
-        数据组.push([`对照（上 ${页 + 1} 次变动）`, 当.数值]);
+      if (含全部历史) {
+        历史.forEach((项, i) =>
+          数据组.push([`对照（上 ${i + 1} 次变动）`, 项.数值]),
+        );
+      } else {
+        const 页 = Math.min(页码, Math.max(历史.length - 1, 0));
+        const 当 = 历史[页];
+        if (当 !== undefined)
+          数据组.push([`对照（上 ${页 + 1} 次变动）`, 当.数值]);
+      }
       for (const [标签, 值] of 数据组)
         for (const 行 of 取行(指标))
           行们.push([
@@ -708,6 +753,12 @@ export default function MetricTable() {
           options={分组选项.map((value) => ({ value, label: value }))}
           style={{ minWidth: 200 }}
         />
+        <Checkbox
+          checked={冻结首组}
+          onChange={(e) => 设冻结首组(e.target.checked)}
+        >
+          冻结首个指标组
+        </Checkbox>
         <Button
           size="small"
           disabled={页码 <= 0}
@@ -726,7 +777,17 @@ export default function MetricTable() {
         >
           较早 ›
         </Button>
-        <Button onClick={导出全部}>导出全部表</Button>
+        <Dropdown
+          menu={{
+            items: [
+              { key: "页", label: "导出当前页对照" },
+              { key: "全", label: "导出全部对照历史" },
+            ],
+            onClick: ({ key }) => 导出全部(key === "全"),
+          }}
+        >
+          <Button>导出全部表</Button>
+        </Dropdown>
         <Button
           onClick={() => {
             void 清除编码快照(方案).then(
@@ -758,6 +819,9 @@ export default function MetricTable() {
             对照隐藏={对照隐藏}
             设对照隐藏={设对照隐藏}
             全部类型={顺序}
+            冻结首组={冻结首组}
+            只看变动={只看变动}
+            设只看变动={设只看变动}
             序号={i}
             上移={() => 移动(i, -1)}
             下移={() => 移动(i, 1)}

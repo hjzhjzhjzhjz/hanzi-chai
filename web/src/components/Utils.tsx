@@ -34,6 +34,7 @@ import {
 import BorderItem from "./BorderItem";
 import GlyphView from "./GlyphView";
 import Item from "./Item";
+import { 刚拖完, 开始池拖拽 } from "./池拖拽";
 
 export const EditorRow = ({ className, ...props }: RowProps) => (
   <Row className={`h-full overflow-y-auto ${className ?? ""}`} {...props} />
@@ -282,7 +283,14 @@ export const BoxedElementWithTooltip = ({ element }: { element: 元素 }) => {
   return core;
 };
 
-export const CharacterWithTooltip = ({ element }: { element: 元素 }) => {
+export const CharacterWithTooltip = ({
+  element,
+  可拖拽,
+}: {
+  element: 元素;
+  /** 元素页左侧的字根框：按住可直接拖到右侧映射区，松手就落到那一行的键上。 */
+  可拖拽?: boolean;
+}) => {
   const keyboard = useAtomValue(键盘原子);
   const { mapping } = keyboard;
   const [currentElement, setElement] = useAtom(当前元素原子);
@@ -313,9 +321,20 @@ export const CharacterWithTooltip = ({ element }: { element: 元素 }) => {
   }
   const core = (
     <Item
-      onClick={() =>
-        setElement(element === currentElement ? undefined : element)
+      onClick={() => {
+        // 拖完浏览器会补一个 click，别顺手把选中项改了
+        if (可拖拽 && 刚拖完()) return;
+        setElement(element === currentElement ? undefined : element);
+      }}
+      onPointerDown={
+        可拖拽
+          ? (event) => {
+              if (event.button !== 0) return;
+              开始池拖拽(element, event.nativeEvent);
+            }
+          : undefined
       }
+      style={可拖拽 ? { cursor: "grab", touchAction: "none" } : undefined}
       type={type}
     >
       {text}

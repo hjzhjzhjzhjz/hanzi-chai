@@ -45,7 +45,7 @@ import {
 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
 import { sortBy } from "lodash-es";
-import { type ComponentProps, memo, useState } from "react";
+import { type ComponentProps, memo, useEffect, useState } from "react";
 import {
   useAtom,
   useAtomValue,
@@ -81,6 +81,7 @@ import {
   Uploader,
 } from "./Utils";
 import ValueEditor from "./Value";
+import { 注册池落点 } from "./池拖拽";
 import { 洞察弹窗宿主, 洞察按钮组 } from "./洞察入口";
 
 export const ElementDetail = ({
@@ -652,6 +653,30 @@ function 拖动手柄({
   );
 }
 
+/** 标签本身也能拖：移动超过 5px 才算拖，原地按一下照旧开「编辑决策」气泡。 */
+function 可拖标签({
+  目标,
+  children,
+}: {
+  目标: 拖动目标;
+  children: React.ReactNode;
+}) {
+  const { attributes, listeners, setNodeRef } = useDraggable({
+    id: `标签-${拖动ID(目标)}`,
+    data: 目标,
+  });
+  return (
+    <span
+      ref={setNodeRef}
+      className="inline-flex touch-none"
+      {...attributes}
+      {...listeners}
+    >
+      {children}
+    </span>
+  );
+}
+
 function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
   const 显示手柄 = useAtomValue(拖动手柄原子);
   const 目标 = { 键: symbol, 根: 簇名(簇) };
@@ -669,12 +694,16 @@ function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
           <MenuOutlined />
         </拖动手柄>
       )}
-      {簇.map(({ 元素, 安排 }) => (
-        <Flex key={元素.获取名称()} align="center">
-          {typeof 安排[0] !== "string" && <sup title="引用首码">2</sup>}
-          <AdjustableElementGroup element={元素} value={安排} />
-        </Flex>
-      ))}
+      {簇.map(({ 元素, 安排 }, i) => {
+        const 内容 = <AdjustableElementGroup element={元素} value={安排} />;
+        return (
+          <Flex key={元素.获取名称()} align="center">
+            {typeof 安排[0] !== "string" && <sup title="引用首码">2</sup>}
+            {/* 只给首键那一颗挂拖拽：归并子跟父走，单独拖它会拆散归并关系 */}
+            {i === 0 && 可拖 ? <可拖标签 目标={目标}>{内容}</可拖标签> : 内容}
+          </Flex>
+        );
+      })}
     </Flex>
   );
 }
@@ -692,6 +721,7 @@ const MappingRow = memo(
       <Flex
         ref={setNodeRef}
         align="center"
+        data-映射行={symbol}
         className={`border-t border-[#aaa] min-h-9 ${isOver ? "bg-blue-50" : ""}`}
       >
         <Button
@@ -767,6 +797,54 @@ export default function MappingComponent() {
       ] as const;
     }),
   );
+
+  /** 行名按「显示顺序」取，取不到就按这一行实际的簇序。 */
+  const 行名 = (键: string) =>
+    顺序[键] ?? (行.get(键) ?? []).map((簇) => 簇名(簇));
+
+  /**
+   * 元素池里按住拖出来、落在某一行：把它的首键换成这一行的键，
+   * 排在那一行最后。等价于映射区里把这个字根搬到这个键上。
+   */
+  function 放元素到键(元素: 元素, 键: string) {
+    if (!键) return;
+    const 名 = 元素.获取名称();
+    const 旧键 = [...行].find(([, 簇们]) =>
+      簇们.some((簇) => 簇名(簇) === 名),
+    )?.[0];
+    if (旧键 === 键) return;
+    const 现 = 决策.get(元素);
+    // 归并子（引用父根的那种）跟父走，不能单独换键
+    if (
+      现 !== undefined &&
+      !(
+        typeof 现 === "string" ||
+        (Array.isArray(现) && typeof 现[0] === "string")
+      )
+    ) {
+      notification.warning({ message: "这个元素是归并子，不能单独换键" });
+      return;
+    }
+    const 新决策 = new Map(决策);
+    新决策.set(
+      元素,
+      typeof 现 === "string"
+        ? 键 + [...现].slice(1).join("")
+        : Array.isArray(现)
+          ? [键, ...现.slice(1)]
+          : 键,
+    );
+    const 新顺序: 行顺序 = { ...顺序 };
+    for (const 旧 of 旧键 ? [旧键] : []) {
+      新顺序[旧] = 行名(旧).filter((x) => x !== 名);
+    }
+    新顺序[键] = [...行名(键).filter((x) => x !== 名), 名];
+    设顺序(新顺序);
+    设决策(新决策);
+  }
+
+  // 元素池拖拽是页面里的兄弟节点，入口从这里注册
+  useEffect(() => 注册池落点(放元素到键));
 
   function 拖动结束({ active, over }: DragEndEvent) {
     const 起点 = active.data.current as 拖动目标 | undefined;

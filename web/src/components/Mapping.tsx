@@ -44,7 +44,6 @@ import {
   默认分类器,
 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
-import { atomFamily } from "jotai-family";
 import { sortBy } from "lodash-es";
 import { type ComponentProps, memo, useState } from "react";
 import {
@@ -57,19 +56,23 @@ import {
   全部合法元素原子,
   决策图原子,
   字库原子,
+  字根显示顺序原子,
   字母表原子,
   强类型决策与决策空间原子,
   强类型决策原子,
   强类型决策空间原子,
   强类型线性化决策原子,
-  强类型翻转决策原子,
   当前元素原子,
-  方案序列号原子,
+  显示决策原子,
+  显示翻转决策原子,
+  显示顺序原子,
   编码类型原子,
+  选重色原子,
 } from "~/atoms";
+import { 选重淡色 } from "~/selection";
 import { exportTSV } from "~/utils";
-import ElementInsights from "./ElementInsights";
 import MappingSpace, { RulesForm } from "./MappingSpace";
+import SelectionInsightMenu from "./SelectionInsight";
 import {
   BoxedElementWithTooltip,
   CodePositionDisplay,
@@ -78,6 +81,7 @@ import {
   Uploader,
 } from "./Utils";
 import ValueEditor from "./Value";
+import { 洞察弹窗宿主, 洞察按钮组 } from "./洞察入口";
 
 export const ElementDetail = ({
   element,
@@ -158,7 +162,7 @@ export const ElementDetail = ({
           isCurrent
         />
         <Button onClick={handleConfirm}>确定</Button>
-        <ElementInsights 元素={element} />
+        <洞察按钮组 元素={element} />
         <DeleteButton onClick={handleDelete} disabled={affiliates.length > 0} />
       </Flex>
       <Flex align="center" gap="small">
@@ -215,6 +219,13 @@ export const AdjustableElementGroup = ({
   const mappingSpace = useAtomValueUnwrapped(强类型决策空间原子);
   const isOptional = (e: 元素) =>
     mappingSpace.get(e)?.some((x) => x.value === null) ?? false;
+  /** 选重透视给每个字根算的色：只有开了透视才有内容。 */
+  const 选重色表 = useAtomValue(选重色原子);
+  const 透视样式 = (e: 元素) => {
+    const 色 = 选重色表.get(e.获取名称());
+    if (!色) return undefined;
+    return { color: isOptional(e) ? 选重淡色(色) : 色 };
+  };
   const rest = value.slice(1);
   const [openPopover, setOpenPopover] = useState(false);
   const [openAffiliatePopover, setOpenAffiliatePopover] = useState<
@@ -244,6 +255,7 @@ export const AdjustableElementGroup = ({
                 ? "text-[#9d9d9d]"
                 : "text-black"
             }
+            style={displayMode ? undefined : 透视样式(element)}
           />
         </ElementLabelWrapper>
       </Popover>
@@ -518,6 +530,7 @@ const MappingHeader = () => {
   return (
     <>
       <Typography.Title level={3}>键盘映射</Typography.Title>
+      <SelectionInsightMenu />
       <Flex justify="center" align="baseline" gap="small" wrap="wrap">
         编码类型：
         <Select
@@ -587,9 +600,6 @@ const MappingHeader = () => {
 type 映射项 = { 元素: 元素; 安排: 强类型非归并安排 };
 type 拖动目标 = { 键: string; 根?: string };
 type 行顺序 = Record<string, string[]>;
-const 行顺序存储 = atomFamily((id: string) =>
-  atomWithStorage<行顺序>(`chai.row-order:${id}`, {}),
-);
 /** 是否显示拖动手柄（字根簇的「拖动 ×根」与行首的「对换 ×键」）。
  *  关掉 = 手柄不渲染，映射顺序只能看不能拖；已存的「行顺序」仍照常显示。 */
 const 拖动手柄原子 = atomWithStorage("chai.drag-handle", true);
@@ -694,11 +704,7 @@ const MappingRow = memo(
           }
           icon={<DeleteOutlined />}
         />
-        <拖动手柄
-          目标={目标}
-          标签={`对换 ${symbol} 行`}
-          只显示={!显示手柄}
-        >
+        <拖动手柄 目标={目标} 标签={`对换 ${symbol} 行`} 只显示={!显示手柄}>
           {symbol}
         </拖动手柄>
         <Flex align="center" wrap="wrap" gap="small">
@@ -739,11 +745,15 @@ const 查找落点: CollisionDetection = (args) => {
 };
 
 export default function MappingComponent() {
-  const 翻转决策 = useAtomValueUnwrapped(强类型翻转决策原子);
-  const 决策 = useAtomValueUnwrapped(强类型决策原子);
+  // 读的是「冻结」的那一份：洞察弹窗里每搬一次字根，底下这几百个字根标签不会跟着重渲染；
+  // 弹窗关掉时它回到活值，页面一次性更新成搬动之后的字根位。写仍然写活原子。
+  const 翻转决策 = useAtomValueUnwrapped(显示翻转决策原子);
+  const 决策 = useAtomValueUnwrapped(显示决策原子);
   const 设决策 = useSetAtom(强类型决策原子);
-  const 方案 = useAtomValue(方案序列号原子);
-  const [顺序, 设顺序] = useAtom(行顺序存储(方案));
+  const { 行: 顺序, 组 } = useAtomValue(显示顺序原子);
+  const 设显示顺序 = useSetAtom(字根显示顺序原子);
+  /** 每行里字根的先后，只影响目视；与洞察弹窗共用同一份本机存储，组内顺序原样保留。 */
+  const 设顺序 = (行: 行顺序) => 设显示顺序({ 行, 组 });
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor),
@@ -830,6 +840,7 @@ export default function MappingComponent() {
         />
       </DndContext>
       <MappingSpace />
+      <洞察弹窗宿主 />
     </Flex>
   );
 }

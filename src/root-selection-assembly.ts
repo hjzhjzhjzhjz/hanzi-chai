@@ -5,7 +5,7 @@ import type { 元素 } from "./element.js";
 import type { 拼音分析 } from "./pinyin.js";
 import type { 字形分析结果 } from "./repertoire.js";
 import type { 方案上下文 } from "./scheme.js";
-import { 计算当前或潜在长度, 拼词名 } from "./utils.js";
+import { 拼词名, 计算当前或潜在长度 } from "./utils.js";
 
 interface 词组 {
   词: 拼音分析["词"];

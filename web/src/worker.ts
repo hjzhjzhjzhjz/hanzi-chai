@@ -1,5 +1,6 @@
 import { 编码评估 } from "hanzi-chai/evaluation";
 import init, { Web } from "libchai";
+import { 调试 } from "~/lib/日志";
 
 export interface WorkerInput {
   type: "sync" | "encode" | "evaluate" | "optimize";
@@ -49,13 +50,13 @@ async function updateStatus(onProgress?: (data: any) => void): Promise<any> {
       eventSource = new EventSource(sseUrl);
 
       eventSource.onopen = () => {
-        console.log("✅ SSE 已连接:", sseUrl);
+        调试("✅ SSE 已连接:", sseUrl);
       };
 
       eventSource.onmessage = (event) => {
         try {
           const response: OptimizationStatus = JSON.parse(event.data);
-          console.log("📩 SSE 消息:", response);
+          调试("📩 SSE 消息:", response);
           switch (response.status) {
             case "idle":
               // 空闲状态，无需处理

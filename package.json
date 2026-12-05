@@ -55,11 +55,12 @@
     "build:CF": "bun run build && bun run --cwd web build:CF",
     "build:CLIENT": "bun run build && bun run --cwd web build:CLIENT",
     "typecheck:all": "bun run --parallel --filter '*' typecheck",
-    "audit": "bun audit",
+    "audit": "bun audit --registry https://registry.npmjs.org",
     "dedupe": "bun dedupe",
     "prune": "bun prune",
     "why": "bun why",
-    "outdated": "bun outdated"
+    "outdated": "bun outdated",
+    "check:all": "bun x biome check --error-on-warnings . && bun run typecheck && bun run typecheck:web"
   },
   "dependencies": {
     "d3-array": "^3.2.5",
@@ -79,7 +80,8 @@
     "dotenv": "^18.0.10",
     "fs-extra": "^11.4.1",
     "mupdf": "1.28.6",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "typescript-api": "npm:typescript@5.9.3"
   },
   "engines": {
     "node": ">=20",

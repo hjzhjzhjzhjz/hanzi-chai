@@ -8,17 +8,6 @@ import { PreloadGuard } from "./[id]";
 function Repertoire() {
   const repertoire = useAtomValue(字符列表原子);
   const unicodes = Object.keys(repertoire).map((key) => key.codePointAt(0)!);
-  for (const unicode of unicodes) {
-    let identified = false;
-    for (const block of 区块列表) {
-      if (unicode >= block.begin && unicode <= block.end) {
-        identified = true;
-      }
-    }
-    if (!identified) {
-      console.log(`${unicode.toString(16).toUpperCase()} is not identified`);
-    }
-  }
 
   const columns: ColumnsType<区块> = [
     {

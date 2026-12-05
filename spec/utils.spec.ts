@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import type { 元素 } from "../src/element.js";
 import { 字符, 模拟矢量笔画, 解析原始词典 } from "../src/index.js";
-import { 反序列化, 下转换, 序列化, 拼词名 } from "../src/utils.js";
+import { 下转换, 反序列化, 序列化, 拼词名 } from "../src/utils.js";
 
 describe("Unicode 方法", () => {
   it("基本区汉字判断", () => {
@@ -78,4 +78,3 @@ describe("码位序列化容错", () => {
     expect(拼词名([假元素, undefined, 假元素])).toBe("口口");
   });
 });
-

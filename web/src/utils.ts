@@ -55,8 +55,6 @@ export async function roundTestConfig(config: 配置) {
         diff(config, rustConfig),
       )}`,
     });
-    console.log("config", config);
-    console.log("rustConfig", rustConfig);
     exportYAML(rustConfig, "round-tested-config");
     return false;
   } catch (e) {
@@ -111,7 +109,6 @@ export class Thread {
         } else if (typeof data.type === "string" && updater) {
           updater(data);
         } else {
-          console.log(data);
           throw new Error(`Unexpected message: ${data}`);
         }
       };

@@ -90,45 +90,43 @@ describe("冰雪飞花静态与动态规则", () => {
     const { 静 } = 对照(配置(), [横部件(2, 2), 横部件(3, 3)]);
     expect(名称(静)).toEqual(["1", "1", "1"]);
   });
-  it.each([
-    "b",
-    "e",
-    undefined,
-  ])("字根跨集合或不选取时仍有一致回退：%s", (键) => {
-    const c = 配置();
-    if (键) c.form.mapping["字形-00002"] = 键;
-    else delete c.form.mapping["字形-00002"];
-    c.form.mapping_space = {
-      "字形-00002": [
-        { value: "b", score: 0 },
-        { value: "e", score: 0 },
-        { value: null, score: 0 },
-      ],
-    };
-    对照(c, [横部件(2, 2), 横部件(3, 3)]);
-  });
-  it.each([
-    "b",
-    "e",
-    undefined,
-  ])("可选复合体正根继续回退且随布局一致：%s", (键) => {
-    const c = 配置();
-    if (键) c.form.mapping["字形-0000a"] = 键;
-    else delete c.form.mapping["字形-0000a"];
-    c.form.mapping_space = {
-      "字形-0000a": [
-        { value: "b", score: 0 },
-        { value: "e", score: 0 },
-        { value: null, score: 0 },
-      ],
-    };
-    对照(
-      c,
-      [横部件(1, 1), 横部件(2, 2), 复合(10, [1, 2]), 复合(11, [10, 1])],
-      "功",
-      11,
-    );
-  });
+  it.each(["b", "e", undefined])(
+    "字根跨集合或不选取时仍有一致回退：%s",
+    (键) => {
+      const c = 配置();
+      if (键) c.form.mapping["字形-00002"] = 键;
+      else delete c.form.mapping["字形-00002"];
+      c.form.mapping_space = {
+        "字形-00002": [
+          { value: "b", score: 0 },
+          { value: "e", score: 0 },
+          { value: null, score: 0 },
+        ],
+      };
+      对照(c, [横部件(2, 2), 横部件(3, 3)]);
+    },
+  );
+  it.each(["b", "e", undefined])(
+    "可选复合体正根继续回退且随布局一致：%s",
+    (键) => {
+      const c = 配置();
+      if (键) c.form.mapping["字形-0000a"] = 键;
+      else delete c.form.mapping["字形-0000a"];
+      c.form.mapping_space = {
+        "字形-0000a": [
+          { value: "b", score: 0 },
+          { value: "e", score: 0 },
+          { value: null, score: 0 },
+        ],
+      };
+      对照(
+        c,
+        [横部件(1, 1), 横部件(2, 2), 复合(10, [1, 2]), 复合(11, [10, 1])],
+        "功",
+        11,
+      );
+    },
+  );
   it("兼容取码按字符解析出的字形生效，并保留常规取根", () => {
     const c = 配置();
     const { 静, 首选 } = 对照(

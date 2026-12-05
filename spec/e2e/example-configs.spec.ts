@@ -2,7 +2,9 @@ import { expect, it } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { load } from "js-yaml";
-import ts from "typescript";
+// 构建用的 typescript 7 是原生实现，主入口只导出 version，
+// 经典编译器 API 已不在其中；这里用固定版本的经典 API 做类型级契约检查。
+import ts from "typescript-api";
 
 it("内置 YAML 完整符合当前配置类型，不包含被运行时忽略的旧字段", () => {
   const 目录 = new URL("../../examples/", import.meta.url);

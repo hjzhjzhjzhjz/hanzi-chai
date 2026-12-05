@@ -126,7 +126,7 @@ interface 键位频率目标 {
  * `Cannot read properties of undefined (reading '获取名称')`，把整页送进错误边界。
  * 现在缺字符按空串处理：名字会少一个字，但页面还能用，也方便顺着空位找到坏数据。
  */
-export const 拼词名 = (词: readonly (字符 | undefined)[]) =>
+export const 拼词名 = (词: readonly ({ 获取名称(): string } | undefined)[]) =>
   词.map((x) => x?.获取名称() ?? "").join("");
 
 export type 词典条目 = { 词: 字符[]; 拼音: string[]; 频率: number };
@@ -305,7 +305,10 @@ export const 反序列化 = (
       return default_err(`无法反序列化码位: ${key}`);
     }
     const 元素 = map.get(element);
-    if (!元素) return default_err(`无法反序列化码位: ${key}（没有名为「${element}」的字根）`);
+    if (!元素)
+      return default_err(
+        `无法反序列化码位: ${key}（没有名为「${element}」的字根）`,
+      );
     return ok({ element: 元素, index });
   } else {
     return ok(key);

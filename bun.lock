@@ -36,7 +36,7 @@
         "itty-router": "^5.0.24",
       },
       "devDependencies": {
-        "@cloudflare/workers-types": "^5.20261202.1",
+        "@cloudflare/workers-types": "^5.20261203.1",
         "@types/node": "^26.6.11",
         "dotenv": "^18.0.10",
         "wrangler": "^4.171.0",
@@ -62,11 +62,11 @@
         "hanzi-chai": "file:..",
         "jotai": "^3.1.0",
         "jotai-family": "^1.1.0",
-        "jotai-history": "^0.5.1",
+        "jotai-history": "0.6.0",
         "jotai-location": "^0.6.2",
         "jotai-minidb": "^0.0.8",
         "jotai-optics": "^0.4.0",
-        "js-md5": "^0.8.3",
+        "js-md5": "0.11.0",
         "js-yaml": "^5.5.0",
         "libchai": "0.4.0",
         "lodash-es": "^4.18.1",
@@ -235,7 +235,7 @@
 
     "@cloudflare/workerd-windows-64": ["@cloudflare/workerd-windows-64@1.20261201.1", "https://registry.npmmirror.com/@cloudflare/workerd-windows-64/-/workerd-windows-64-1.20261201.1.tgz", { "os": "win32", "cpu": "x64" }, "sha512-Vbvb6HttqEwIoB2SNhDfySyubnD+R8aTGv9lqEfg/AFhyqzm6llmRFUuqlCCPp3pNgRGSI1DUhqUVked0A6Pag=="],
 
-    "@cloudflare/workers-types": ["@cloudflare/workers-types@5.20261202.1", "https://registry.npmmirror.com/@cloudflare/workers-types/-/workers-types-5.20261202.1.tgz", {}, "sha512-bFux97sAXO2i2mECH8YoFmL2b4TH3+wDXL/4NWUNzLIKZr7SAVmcGUUHeuzPuZ1h9GiBxpQgguXuvFCJ2HvI6w=="],
+    "@cloudflare/workers-types": ["@cloudflare/workers-types@5.20261203.1", "https://registry.npmmirror.com/@cloudflare/workers-types/-/workers-types-5.20261203.1.tgz", {}, "sha512-eGUKXCBOnUGtTbDp+9KgyGOjVsJzxA3tRVUOy9NPgrBc7r/uI8PVXwigRgO9jVXFlY2lp9UWpyIQKj0pT7wkmQ=="],
 
     "@cloudflare/workers-utils": ["@cloudflare/workers-utils@0.61.0", "https://registry.npmmirror.com/@cloudflare/workers-utils/-/workers-utils-0.61.0.tgz", { "dependencies": { "@cspotcode/source-map-support": "0.8.1", "chalk": "5.3.0", "dotenv": "16.3.1", "undici": "7.30.2" }, "peerDependencies": { "vitest": "^4.1.0 || ^5.0.0" }, "optionalPeers": ["vitest"] }, "sha512-xJaWBTrLAn/umnvegxIrGemY8wUnKQecmHlPKOcvOHMiLrpKklipTK1XbOk2Qzivpx5yZsiDIjAv9uU8TTIJ6Q=="],
 
@@ -1251,7 +1251,7 @@
 
     "jotai-family": ["jotai-family@1.1.0", "https://registry.npmmirror.com/jotai-family/-/jotai-family-1.1.0.tgz", { "peerDependencies": { "jotai": ">=2.9.0" } }, "sha512-T1ACRsLnN5Mu0B8/DIWUW1hW7x1RmpBprm/+CWmUTf4ZZUmIFEQpBJ9PNQtXPjdUD2uu8RvwBxr7nJPdCw5BXg=="],
 
-    "jotai-history": ["jotai-history@0.5.1", "https://registry.npmmirror.com/jotai-history/-/jotai-history-0.5.1.tgz", { "peerDependencies": { "jotai": ">=2.9.0" } }, "sha512-2c/Z8QMbCgk+UnjmI6ieCJzmt3z9J/ho+bDh2rg7B+r9LyDJ8NHEugQJqMEHBMDpqV/2klfrrxqzYb9sZT6JLQ=="],
+    "jotai-history": ["jotai-history@0.6.0", "https://registry.npmmirror.com/jotai-history/-/jotai-history-0.6.0.tgz", { "peerDependencies": { "jotai": ">=2.9.0" } }, "sha512-nBs1qNar1CzxWQ1krqmcnCimJMAFzT63upR184Msq1ucfAzQCHfDP6wbrmlQkdExrOGEEpDZsDSgThjCKB9Vjg=="],
 
     "jotai-location": ["jotai-location@0.6.2", "https://registry.npmmirror.com/jotai-location/-/jotai-location-0.6.2.tgz", { "peerDependencies": { "jotai": ">=1.11.0" } }, "sha512-D+fqGNNgPHpehOsGBsYsS7F3kNgml099MJrGYt8YlLumcnoTVrBdcO+Y11KyMlyzwPihEN0HPUgke9Iihz9OXw=="],
 
@@ -1261,7 +1261,7 @@
 
     "js-cookie": ["js-cookie@3.0.7", "https://registry.npmmirror.com/js-cookie/-/js-cookie-3.0.7.tgz", {}, "sha512-z/wZZgDrkNV1eA0ULjM/F9/50Ya8fbzgKneSpoPsXSGd0KnpdtHfOZWK+GcwLk+EZbS4F9RBhU+K2RgzuDaItw=="],
 
-    "js-md5": ["js-md5@0.8.3", "https://registry.npmmirror.com/js-md5/-/js-md5-0.8.3.tgz", {}, "sha512-qR0HB5uP6wCuRMrWPTrkMaev7MJZwJuuw4fnwAzRgP4J4/F8RwtodOKpGp4XpqsLBFzzgqIO42efFAyz2Et6KQ=="],
+    "js-md5": ["js-md5@0.11.0", "https://registry.npmmirror.com/js-md5/-/js-md5-0.11.0.tgz", {}, "sha512-/H/cS7fFxJvOy/oIlkEdfWBOxggi8MQ24rZWUFCOfNYV0Y5E3hepUacQ0kbpdmsItul7l9gfiHa04hZnZR+osA=="],
 
     "js-tokens": ["js-tokens@4.0.0", "https://registry.npmmirror.com/js-tokens/-/js-tokens-4.0.0.tgz", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 

@@ -151,8 +151,18 @@ abstract class 按规则构词<
 > implements 组装器<A, B>
 {
   private 组词器: 组词器;
+  protected readonly 配置: 组装配置;
   constructor(配置: 组装配置) {
+    this.配置 = 配置;
     this.组词器 = new 组词器(配置.构词规则列表);
+  }
+
+  /** 任何组装器产出的元素序列都不得超过方案的最大码长（libchai 会直接拒绝超长编码）。 */
+  protected 规整(结果: 元素序列): 元素序列 {
+    const 上限 = Math.max(1, this.配置.最大码长);
+    return 结果.元素序列.length > 上限
+      ? { ...结果, 元素序列: 结果.元素序列.slice(0, 上限) }
+      : 结果;
   }
 
   abstract 一字词组装(
@@ -173,7 +183,8 @@ abstract class 按规则构词<
       if (!元素序列.ok) return 元素序列;
       全部元素序列.push(元素序列.value);
     }
-    return this.组词器.组词(全部元素序列);
+    const 组词结果 = this.组词器.组词(全部元素序列);
+    return 组词结果.ok ? ok(this.规整(组词结果.value)) : 组词结果;
   }
 }
 
@@ -181,7 +192,7 @@ class 默认组装器 extends 按规则构词 {
   static readonly type = "默认";
   private 取码器: 取码器;
 
-  constructor(private 配置: 组装配置) {
+  constructor(配置: 组装配置) {
     super(配置);
     this.取码器 = new 取码器(
       this.配置.决策,
@@ -206,16 +217,18 @@ class 默认组装器 extends 按规则构词 {
       ...字形分析,
       自定义元素: this.配置.自定义分析映射.get(汉字) ?? new Map(),
     };
-    return ok({
-      元素序列: this.取码器.取码(汉字分析),
-      sources: 字形分析.sources,
-    });
+    return ok(
+      this.规整({
+        元素序列: this.取码器.取码(汉字分析),
+        sources: 字形分析.sources,
+      }),
+    );
   }
 }
 
 class 星空键道组装器 extends 按规则构词<默认部件分析, 星空键道复合体分析> {
   static readonly type = "星空键道";
-  constructor(private 配置: 组装配置) {
+  constructor(配置: 组装配置) {
     super(配置);
   }
 
@@ -237,6 +250,11 @@ class 星空键道组装器 extends 按规则构词<默认部件分析, 星空�
       { element: 拼写运算.get("键道声母")!, index: 0 },
       { element: 拼写运算.get("键道韵母")!, index: 0 },
     ];
+    // 键道惯例是「两码音 + 四码形」，但码长必须服从方案自己的最大码长：
+    // 超过它的元素序列会被 libchai 直接拒绝（「包含的元素数量为 N，超过了最大码长 M」），
+    // 整页指标随之报错，所以这里一律按最大码长截断与补位。
+    const 形码上限 = Math.max(0, this.配置.最大码长 - 2);
+    const 上限 = 2 + 形码上限;
     if (
       "首部字根序列" in 字形分析 &&
       字形分析.首部字根序列.length > 0 &&
@@ -248,14 +266,14 @@ class 星空键道组装器 extends 按规则构词<默认部件分析, 星空�
           元素序列.push({ element: 名称, index: i });
         }
       }
-      元素序列.splice(2 + 2); // 首部最多取两个形码
+      元素序列.splice(2 + Math.min(2, 形码上限)); // 首部最多取两个形码
       for (const 字根 of 字形分析.余部字根序列) {
         const 名称 = 字根 instanceof 部件字根 ? 字根.元素 : 字根;
         for (let i = 0; i < this.编码长度(名称); i++) {
           元素序列.push({ element: 名称, index: i });
         }
       }
-      元素序列.splice(2 + 4); // 一共最多取四个形码
+      元素序列.splice(上限); // 一共最多取「最大码长 - 2」个形码
     } else {
       for (const 字根 of 字形分析.字根序列) {
         const 名称 = 字根 instanceof 部件字根 ? 字根.元素 : 字根;
@@ -263,16 +281,13 @@ class 星空键道组装器 extends 按规则构词<默认部件分析, 星空�
           元素序列.push({ element: 名称, index: i });
         }
       }
-      元素序列.splice(2 + 4); // 一共最多取四个形码
+      元素序列.splice(上限); // 一共最多取「最大码长 - 2」个形码
     }
-    // 不足四个形码时补一次末码（双编码字根补其第二码）。
-    if (元素序列.length > 2 && 元素序列.length < 6) {
+    // 形码不足时补一次末码（双编码字根补其第二码）。
+    if (元素序列.length > 2 && 元素序列.length < 上限) {
       元素序列.push(元素序列[元素序列.length - 1]!);
     }
-    return ok({
-      元素序列,
-      sources: 字形分析.sources,
-    });
+    return ok(this.规整({ 元素序列, sources: 字形分析.sources }));
   }
 }
 

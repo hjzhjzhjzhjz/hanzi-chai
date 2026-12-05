@@ -1008,7 +1008,9 @@ export const ElementInsightsDialog = ({
       zIndex={1100}
       // 换口径时要重算，给个最小高度，免得窗口先塌下去再弹回来
       styles={{
-        wrapper: { position: "relative" },
+        // 必须保持 fixed：antd 的 wrap 本身是 fixed 全屏容器，
+        // 改成 relative 会退回文档流，弹窗被推到页面末尾（视口外）看不见。
+        wrapper: { position: "fixed" },
         body: { maxHeight: 窗高, overflow: "auto", minHeight: 240 },
       }}
     >

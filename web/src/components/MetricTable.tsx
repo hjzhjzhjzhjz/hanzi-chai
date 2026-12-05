@@ -45,6 +45,8 @@ import {
   记录数值,
   读对照隐藏,
   读指标表顺序,
+  读对照并排,
+  写对照并排,
 } from "~/metric-snapshots";
 import { 创建详情查询, type 单元格详情, 构建共享投影 } from "./metricDetail";
 import { use多重排序 } from "./table-sort";
@@ -319,6 +321,7 @@ function 指标分区({
   冻结首组,
   只看变动,
   设只看变动,
+  并排,
   序号,
   上移,
   下移,
@@ -340,6 +343,7 @@ function 指标分区({
   冻结首组: boolean;
   只看变动: boolean;
   设只看变动: (值: boolean) => void;
+  并排: boolean;
   序号: number;
   上移: () => void;
   下移: () => void;
@@ -515,27 +519,50 @@ function 指标分区({
           </Button>
         )}
       </Flex>
-      <Table
-        rowKey="id"
-        size="small"
-        columns={建列((r, c) => c.值(r.指标), true)}
-        dataSource={表行}
-        onChange={onChange}
-        scroll={{ x: "max-content" }}
-        sticky={{ getContainer: 取滚动容器 }}
-        pagination={false}
-      />
-      {总数 > 0 && !已隐藏 && 当前页 && (
-        <Table
-          rowKey="id"
-          size="small"
-          columns={建列((r, c) => 当前页.数值[格键(r, c)] ?? null, false)}
-          dataSource={表行}
-          pagination={false}
-          scroll={{ x: "max-content" }}
-          sticky={{ getContainer: 取滚动容器 }}
-        />
-      )}
+      {(() => {
+        const 主表 = (
+          <Table
+            rowKey="id"
+            size="small"
+            columns={建列((r, c) => c.值(r.指标), true)}
+            dataSource={表行}
+            onChange={onChange}
+            scroll={{ x: "max-content" }}
+            sticky={{ getContainer: 取滚动容器 }}
+            pagination={false}
+          />
+        );
+        const 对照表 =
+          总数 > 0 && !已隐藏 && 当前页 ? (
+            <Table
+              rowKey="id"
+              size="small"
+              columns={建列(
+                (r, c) => 当前页.数值[格键(r, c)] ?? null,
+                false,
+              )}
+              dataSource={表行}
+              pagination={false}
+              scroll={{ x: "max-content" }}
+              sticky={{ getContainer: 取滚动容器 }}
+            />
+          ) : null;
+        if (对照表 === null) return 主表;
+        // 左右并排：两张表各占一半宽，行数相同所以逐行对得齐
+        if (并排)
+          return (
+            <Flex gap="small" align="flex-start">
+              <div style={{ flex: 1, minWidth: 0 }}>{主表}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>{对照表}</div>
+            </Flex>
+          );
+        return (
+          <>
+            {主表}
+            {对照表}
+          </>
+        );
+      })()}
       <Modal
         open={明细 !== undefined}
         title={明细 && `${名称} · ${明细.行.名称} · ${明细.列.标签}明细`}
@@ -608,6 +635,7 @@ export default function MetricTable() {
   const [分组, 设分组] = useState<分组[]>([...分组选项]);
   const [冻结首组, 设冻结首组] = useState(false);
   const [只看变动, 设只看变动] = useState(false);
+  const [并排, 设并排] = useState(读对照并排);
   const [页码, 设页码] = useState(0);
   const [对照表, 设对照表] = useState<
     Partial<Record<部分目标类型, 指标快照[]>>
@@ -759,6 +787,15 @@ export default function MetricTable() {
         >
           冻结首个指标组
         </Checkbox>
+        <Checkbox
+          checked={并排}
+          onChange={(e) => {
+            设并排(e.target.checked);
+            写对照并排(e.target.checked);
+          }}
+        >
+          对照并排
+        </Checkbox>
         <Button
           size="small"
           disabled={页码 <= 0}
@@ -822,6 +859,7 @@ export default function MetricTable() {
             冻结首组={冻结首组}
             只看变动={只看变动}
             设只看变动={设只看变动}
+            并排={并排}
             序号={i}
             上移={() => 移动(i, -1)}
             下移={() => 移动(i, 1)}

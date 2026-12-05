@@ -374,3 +374,20 @@ export const 写指标表顺序 = (值: string[]) => {
     // 存不进去就只在本次会话内生效
   }
 };
+
+/** 对照表摆在主表右侧（左右并排）还是下面（上下堆叠）。 */
+const 并排键 = "chai:metricSideBySide";
+export const 读对照并排 = (): boolean => {
+  try {
+    return localStorage.getItem(并排键) === "1";
+  } catch {
+    return false;
+  }
+};
+export const 写对照并排 = (值: boolean) => {
+  try {
+    localStorage.setItem(并排键, 值 ? "1" : "0");
+  } catch {
+    // 存不进去就只在本次会话内生效
+  }
+};

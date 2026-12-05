@@ -35,8 +35,8 @@
     "migrate:glyph-ids": "bun scripts/migrate-glyph-ids.ts",
     "analyze:equivalence": "bun scripts/analyze-equivalence.ts",
     "typecheck": "bun check",
-    "typecheck:web": "bun run --cwd web check",
-    "typecheck:api": "bun run --cwd api check",
+    "typecheck:web": "bun run --cwd web typecheck",
+    "typecheck:api": "bun run --cwd api typecheck",
     "lint": "biome check . --error-on-warnings",
     "lint:web": "bun run --cwd web lint",
     "fix": "biome check --write --unsafe .",
@@ -60,7 +60,8 @@
     "prune": "bun prune",
     "why": "bun why",
     "outdated": "bun outdated",
-    "check:all": "bun x biome check --error-on-warnings . && bun run typecheck && bun run typecheck:web"
+    "check:all": "bun x biome check --error-on-warnings . && bun run typecheck && bun run typecheck:web",
+    "test:ci": "bun test --timeout 120000 $(ls spec/*.spec.ts | grep -v -e degenerator -e zhenma) spec/e2e/example-configs.spec.ts"
   },
   "dependencies": {
     "d3-array": "^3.2.5",

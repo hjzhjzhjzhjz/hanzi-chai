@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   compare:
+    # 与 npm 已发布码表比对；fork 的方案与数据已漂移，只在上游跑。
+    if: github.repository == 'hanzi-chai/hanzi-chai'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -169,7 +169,48 @@ export const ElementDisplay = ({
 };
 
 /**
- * 如果是私用区字符，则显示其第一个字形的图形，否则显示字符本身。
+ * 本机字体能不能把这个字画出来：拿它和一个一定缺字的码位各画一遍，
+ * 像素完全一样就说明画的是方框。画布字体跟着全局样式走，判断结果和页面所见一致。
+ */
+let 缺字画布: HTMLCanvasElement | null = null;
+let 缺字字体: string | null = null;
+let 方框像素: Uint8ClampedArray | null = null;
+const 缺字缓存 = new Map<string, boolean>();
+const 字体画不出 = (文本: string): boolean => {
+  const 已判 = 缺字缓存.get(文本);
+  if (已判 !== undefined) return 已判;
+  if (typeof document === "undefined") return false;
+  if (!缺字画布) {
+    缺字画布 = document.createElement("canvas");
+    缺字画布.width = 32;
+    缺字画布.height = 32;
+  }
+  const 上下文 = 缺字画布.getContext("2d", { willReadFrequently: true });
+  if (!上下文) return false;
+  缺字字体 ??= getComputedStyle(document.body).fontFamily || "sans-serif";
+  const 画 = (字: string) => {
+    上下文.clearRect(0, 0, 32, 32);
+    上下文.font = `24px ${缺字字体}`;
+    上下文.fillStyle = "#000";
+    上下文.fillText(字, 4, 26);
+    return 上下文.getImageData(0, 0, 32, 32).data;
+  };
+  方框像素 ??= 画("\uFFFE");
+  const 本次 = 画(文本);
+  let 画不出 = true;
+  for (let 位 = 0; 位 < 本次.length; 位++) {
+    if (本次[位] !== 方框像素[位]) {
+      画不出 = false;
+      break;
+    }
+  }
+  缺字缓存.set(文本, 画不出);
+  return 画不出;
+};
+
+/**
+ * 私用区字符一定没有对应字体，直接画第一个字形；
+ * 其余字符先用文字显示，只有本机字体画不出来（显示成方框）时才退回字形。
  */
 export const CharacterDisplay = ({
   character,
@@ -179,10 +220,13 @@ export const CharacterDisplay = ({
 } & ComponentProps<"span">) => {
   const 字库 = useAtomValue(字库原子);
   const 图形 = 字库.查询字符的字形(character)?.[0]?.图形盒子;
-  if (!character.是私用区() || 图形 === undefined) {
+  const 名称 = character.获取名称();
+  const 用字形 =
+    图形 !== undefined && (character.是私用区() || 字体画不出(名称));
+  if (!用字形) {
     return (
       <span {...rest} className={`whitespace-nowrap ${rest.className ?? ""}`}>
-        {character.获取名称()}
+        {名称}
       </span>
     );
   }

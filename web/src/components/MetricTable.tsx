@@ -1,4 +1,8 @@
-import { CopyOutlined } from "@ant-design/icons";
+import {
+  ArrowDownOutlined,
+  ArrowUpOutlined,
+  CopyOutlined,
+} from "@ant-design/icons";
 import type { TableColumnsType } from "antd";
 import { Button, Flex, Modal, message, Select, Table, Typography } from "antd";
 import {
@@ -25,10 +29,12 @@ import { type 原码条目, 码表范围, 统计原码指法 } from "~/encoding-
 import { 清除编码快照 } from "~/encoding-snapshot";
 import {
   写对照隐藏,
+  写指标表顺序,
   取配置摘要,
   type 指标快照,
   记录数值,
   读对照隐藏,
+  读指标表顺序,
 } from "~/metric-snapshots";
 import { 创建详情查询, type 单元格详情, 构建共享投影 } from "./metricDetail";
 import { use多重排序 } from "./table-sort";
@@ -269,78 +275,73 @@ const 对照格 = ({
   );
 };
 
-export default function MetricTable() {
-  const 方案 = useAtomValue(方案序列号原子);
-  const [, 评估] = useAtomValueUnwrapped(如编码结果原子);
-  const 条目: Parameters<typeof 构建共享投影>[0] =
-    useAtomValueUnwrapped(联合结果原子);
-  const 用户当量 = useAtomValue(用户当量映射原子);
-  const 默认当量 = useAtomValue(默认当量原子);
-  const 当量映射 = 用户当量 ?? 默认当量;
-  const 配置 = useAtomValue(配置原子);
-  const 用户词典 = useAtomValue(用户原始词典原子);
-  const 分布目标 = useAtomValue(用户键位分布目标原子);
-  const 可用类型 = 类型列.filter((x) => 评估[x] != null);
-  const [类型选择, 设类型] = useState<部分目标类型>();
-  const [分组, 设分组] = useState<分组[]>([...分组选项]);
-  const [明细, 设明细] = useState<{
-    行: 指标行;
-    列: 指标列;
-    类型: 部分目标类型;
-  }>();
+/** 一张编码范围的指标表：主表 + 它自己的对照表。多张叠在一起就是分区视图。 */
+function 指标分区({
+  类型,
+  指标,
+  投影,
+  当量映射,
+  配置摘要,
+  方案,
+  分组,
+  历史,
+  记历史,
+  页码,
+  对照隐藏,
+  设对照隐藏,
+  全部类型,
+  序号,
+  上移,
+  下移,
+}: {
+  类型: 部分目标类型;
+  指标: 层级指标 | 部分指标;
+  投影: ReturnType<typeof 构建共享投影>;
+  当量映射: Parameters<typeof 创建详情查询>[0]["当量映射"];
+  配置摘要: Parameters<typeof 记录数值>[3];
+  方案: string;
+  分组: 分组[];
+  历史: 指标快照[];
+  记历史: (类型: 部分目标类型, 历史: 指标快照[]) => void;
+  页码: number;
+  对照隐藏: string[];
+  设对照隐藏: (值: string[]) => void;
+  全部类型: 部分目标类型[];
+  序号: number;
+  上移: () => void;
+  下移: () => void;
+}) {
+  const 名称 = 部分目标类型名称映射[类型];
+  const [明细, 设明细] = useState<{ 行: 指标行; 列: 指标列 }>();
   const { 列排序, onChange } = use多重排序<指标行>("指标");
   const { 宽, 可调 } = 用列宽("指标", { 层级: 100 });
-  const 类型 = 类型选择 && 可用类型.includes(类型选择) ? 类型选择 : 可用类型[0];
-  const 指标 = 类型 === undefined ? undefined : 评估[类型]!;
-  /** 三张分组表共用同一份投影，点开哪个单元格都只做一次遍历。 */
-  const 查询 = useMemo(
-    () =>
-      指标 === undefined || 类型 === undefined
-        ? undefined
-        : 创建详情查询({
-            type: 类型,
-            tiers: 指标.tiers ?? [],
-            lengths: (指标.levels ?? []).map(({ length }) => length),
-            投影: 构建共享投影(条目, 类型.endsWith("_full")),
-            当量映射,
-          }),
-    [指标, 类型, 条目, 当量映射],
-  );
-
-  // ---- 对照：记下每次改动前的数值 ----
-  const 配置摘要 = useMemo(
-    () =>
-      取配置摘要(配置, {
-        词典: 用户词典,
-        当量: 用户当量,
-        分布目标,
-      }),
-    [配置, 用户词典, 用户当量, 分布目标],
-  );
+  const 行 = 取行(指标);
+  const 内容 = 取列(指标);
   /** 当前表的全部数值（三张分组表都算，隐藏某组不会造成「数值变了」的假象）。 */
   const 数值 = useMemo(() => {
     const 结果: Record<string, number | null> = {};
-    if (指标 === undefined) return 结果;
     for (const 行 of 取行(指标))
       for (const 列 of Object.values(取列(指标)).flat())
         结果[格键(行, 列)] = 列.值(行.指标) ?? null;
     return 结果;
   }, [指标]);
-  const [对照表, 设对照表] = useState<指标快照[]>([]);
-  const [对照页码, 设对照页码] = useState(0);
-  const [对照隐藏, 设对照隐藏] = useState(读对照隐藏);
   useEffect(() => {
-    if (类型 === undefined) return;
-    设对照表(记录数值(方案, 类型, 数值, 配置摘要, 格式));
-  }, [方案, 类型, 数值, 配置摘要]);
-  useEffect(() => {
-    设对照页码(0);
-  }, [类型]);
-
-  if (类型 === undefined || 指标 === undefined)
-    return <Typography.Text>暂无编码指标</Typography.Text>;
-  const 行 = 取行(指标);
-  const 内容 = 取列(指标);
+    记历史(类型, 记录数值(方案, 类型, 数值, 配置摘要, 格式));
+  }, [方案, 类型, 数值, 配置摘要, 记历史]);
+  /** 明细查询按需构建：没点开单元格就不必扫一遍全部条目。 */
+  const 查询 = useMemo(
+    () =>
+      明细 === undefined
+        ? undefined
+        : 创建详情查询({
+            type: 类型,
+            tiers: "tiers" in 指标 ? (指标.tiers ?? []) : [],
+            lengths: (指标.levels ?? []).map(({ length }) => length),
+            投影,
+            当量映射,
+          }),
+    [明细, 类型, 指标, 投影, 当量映射],
+  );
   /** 主表与对照表共用同一份表头 / 字段配置，保证两表结构完全一致。 */
   const 建列 = (读: 读数, 交互: boolean): TableColumnsType<指标行> => [
     {
@@ -385,7 +386,7 @@ export default function MetricTable() {
                   <Button
                     type="link"
                     size="small"
-                    onClick={() => 设明细({ 行: record, 列: 项, 类型 })}
+                    onClick={() => 设明细({ 行: record, 列: 项 })}
                   >
                     {显示值}
                   </Button>
@@ -400,9 +401,9 @@ export default function MetricTable() {
     明细 && 查询 ? 查询.取(明细.行.名称, 明细.列.组, 明细.列.子列) : undefined;
 
   // ---- 对照表的翻页与显隐 ----
-  const 总数 = 对照表.length;
-  const 页 = Math.min(对照页码, Math.max(总数 - 1, 0));
-  const 当前页 = 对照表[页];
+  const 总数 = 历史.length;
+  const 页 = Math.min(页码, Math.max(总数 - 1, 0));
+  const 当前页 = 历史[页];
   const 已隐藏 = 对照隐藏.includes(类型);
   const 切换隐藏 = () => {
     const 下一步 = 已隐藏
@@ -411,18 +412,206 @@ export default function MetricTable() {
     设对照隐藏(下一步);
     写对照隐藏(下一步);
   };
+  const 联合隐藏 = () => {
+    const 下一步 = [...new Set([...对照隐藏, ...全部类型])];
+    设对照隐藏(下一步);
+    写对照隐藏(下一步);
+  };
 
   return (
     <Flex vertical gap="small">
-      <Flex gap="small" wrap>
+      <Flex align="center" gap="small" wrap>
+        <Typography.Text strong>{名称}</Typography.Text>
+        <Button
+          type="text"
+          size="small"
+          icon={<ArrowUpOutlined />}
+          aria-label={`上移${名称}`}
+          title="上移"
+          disabled={序号 <= 0}
+          onClick={上移}
+        />
+        <Button
+          type="text"
+          size="small"
+          icon={<ArrowDownOutlined />}
+          aria-label={`下移${名称}`}
+          title="下移"
+          disabled={序号 >= 全部类型.length - 1}
+          onClick={下移}
+        />
+        {总数 > 0 && 当前页 && !已隐藏 && (
+          <>
+            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              对照（上 {页 + 1} 次变动）
+            </Typography.Text>
+            <Typography.Text
+              type="secondary"
+              ellipsis
+              style={{ maxWidth: 460, fontSize: 12 }}
+              title={当前页.改动.join("；")}
+            >
+              {当前页.改动.join("；")}
+            </Typography.Text>
+            <Button
+              size="small"
+              type="link"
+              aria-label="联合隐藏三张对照表"
+              onClick={联合隐藏}
+            >
+              联合隐藏
+            </Button>
+          </>
+        )}
+        {总数 > 0 && (
+          <Button size="small" type="link" onClick={切换隐藏}>
+            {已隐藏 ? "显示对照表" : "隐藏对照表"}
+          </Button>
+        )}
+      </Flex>
+      <Table
+        rowKey="id"
+        size="small"
+        columns={建列((r, c) => c.值(r.指标), true)}
+        dataSource={行}
+        onChange={onChange}
+        scroll={{ x: "max-content" }}
+        pagination={false}
+      />
+      {总数 > 0 && !已隐藏 && 当前页 && (
+        <Table
+          rowKey="id"
+          size="small"
+          columns={建列((r, c) => 当前页.数值[格键(r, c)] ?? null, false)}
+          dataSource={行}
+          pagination={false}
+          scroll={{ x: "max-content" }}
+        />
+      )}
+      <Modal
+        open={明细 !== undefined}
+        title={明细 && `${名称} · ${明细.行.名称} · ${明细.列.标签}明细`}
+        onCancel={() => 设明细(undefined)}
+        footer={null}
+        width={720}
+      >
+        {明细 && (
+          <Flex vertical gap="middle">
+            {详情 && <详情正文 详情={详情} />}
+            <原码明细 类型={类型} 列={明细.列} 行={明细.行} />
+          </Flex>
+        )}
+      </Modal>
+    </Flex>
+  );
+}
+
+export default function MetricTable() {
+  const 方案 = useAtomValue(方案序列号原子);
+  const [, 评估] = useAtomValueUnwrapped(如编码结果原子);
+  const 条目: Parameters<typeof 构建共享投影>[0] =
+    useAtomValueUnwrapped(联合结果原子);
+  const 用户当量 = useAtomValue(用户当量映射原子);
+  const 默认当量 = useAtomValue(默认当量原子);
+  const 当量映射 = 用户当量 ?? 默认当量;
+  const 配置 = useAtomValue(配置原子);
+  const 用户词典 = useAtomValue(用户原始词典原子);
+  const 分布目标 = useAtomValue(用户键位分布目标原子);
+  const 可用类型 = useMemo(
+    () => 类型列.filter((x) => 评估[x] != null),
+    [评估],
+  );
+
+  // ---- 哪几张表、什么顺序：上移/下移调整，记在浏览器里 ----
+  const [顺序, 设顺序] = useState<部分目标类型[]>(() => {
+    const 存 = 读指标表顺序() ?? 类型列;
+    const 保 = 存.filter((x): x is 部分目标类型 =>
+      类型列.includes(x as 部分目标类型),
+    );
+    const 补 = 可用类型.filter((x) => !保.includes(x));
+    return [...保.filter((x) => 可用类型.includes(x)), ...补];
+  });
+  useEffect(() => {
+    设顺序((旧) => {
+      const 留 = 旧.filter((x) => 可用类型.includes(x));
+      const 补 = 可用类型.filter((x) => !留.includes(x));
+      const 新 = [...留, ...补];
+      return 新.length === 旧.length && 新.every((x, i) => x === 旧[i])
+        ? 旧
+        : 新;
+    });
+  }, [可用类型]);
+  /** 显示哪几张表与顺序是同一件事：多选框增删表，标题旁箭头调顺序。 */
+  const 设显示 = (值: 部分目标类型[]) => {
+    const 保 = 顺序.filter((x) => 值.includes(x));
+    const 新 = [...保, ...值.filter((x) => !保.includes(x))];
+    设顺序(新);
+    写指标表顺序(新);
+  };
+  const 移动 = (i: number, 步: -1 | 1) => {
+    const 新 = [...顺序];
+    const 目标 = i + 步;
+    if (目标 < 0 || 目标 >= 新.length) return;
+    [新[i], 新[目标]] = [新[目标]!, 新[i]!];
+    设顺序(新);
+    写指标表顺序(新);
+  };
+
+  const [分组, 设分组] = useState<分组[]>([...分组选项]);
+  const [页码, 设页码] = useState(0);
+  const [对照表, 设对照表] = useState<
+    Partial<Record<部分目标类型, 指标快照[]>>
+  >({});
+  const [对照隐藏, 设对照隐藏] = useState<string[]>(读对照隐藏);
+  const 记历史 = useCallback(
+    (类型: 部分目标类型, 历史: 指标快照[]) =>
+      设对照表((旧) => ({ ...旧, [类型]: 历史 })),
+    [],
+  );
+  const 配置摘要 = useMemo(
+    () =>
+      取配置摘要(配置, {
+        词典: 用户词典,
+        当量: 用户当量,
+        分布目标,
+      }),
+    [配置, 用户词典, 用户当量, 分布目标],
+  );
+  /** full / short 各只建一次投影，所有表共用。 */
+  const 取投影 = useMemo(() => {
+    const 缓存 = new Map<boolean, ReturnType<typeof 构建共享投影>>();
+    return (全码: boolean) => {
+      let 值 = 缓存.get(全码);
+      if (值 === undefined) {
+        值 = 构建共享投影(条目, 全码);
+        缓存.set(全码, 值);
+      }
+      return 值;
+    };
+  }, [条目]);
+
+  /** 所有对照表里最长的那份历史，决定「较早」最多翻到哪一页。 */
+  const 最大页 = Math.max(
+    0,
+    ...Object.values(对照表).map((历史) => (历史?.length ?? 0) - 1),
+  );
+
+  if (可用类型.length === 0)
+    return <Typography.Text>暂无编码指标</Typography.Text>;
+
+  return (
+    <Flex vertical gap="middle">
+      <Flex gap="small" wrap align="center">
         <Select
-          aria-label="编码范围"
-          value={类型}
-          onChange={设类型}
+          mode="multiple"
+          aria-label="显示编码范围"
+          value={顺序}
+          onChange={(值) => 设显示(值)}
           options={可用类型.map((value) => ({
             value,
             label: 部分目标类型名称映射[value],
           }))}
+          style={{ minWidth: 260 }}
         />
         <Select
           mode="multiple"
@@ -432,6 +621,24 @@ export default function MetricTable() {
           options={分组选项.map((value) => ({ value, label: value }))}
           style={{ minWidth: 200 }}
         />
+        <Button
+          size="small"
+          disabled={页码 <= 0}
+          aria-label="联合翻页较新一次"
+          title="所有对照表一起往后翻"
+          onClick={() => 设页码((p) => Math.max(p - 1, 0))}
+        >
+          ‹ 较新
+        </Button>
+        <Button
+          size="small"
+          disabled={页码 >= 最大页}
+          aria-label="联合翻页较早一次"
+          title="所有对照表一起往前翻"
+          onClick={() => 设页码((p) => p + 1)}
+        >
+          较早 ›
+        </Button>
         <Button
           onClick={() => {
             void 清除编码快照(方案).then(
@@ -443,73 +650,31 @@ export default function MetricTable() {
           清除编码快照
         </Button>
       </Flex>
-      <Table
-        rowKey="id"
-        size="small"
-        columns={建列((r, c) => c.值(r.指标), true)}
-        dataSource={行}
-        onChange={onChange}
-        scroll={{ x: "max-content" }}
-        pagination={false}
-      />
-      {总数 > 0 && (
-        <Flex vertical gap="small">
-          <Flex align="center" gap="small" wrap>
-            <Typography.Text strong>
-              对照：第 {页 + 1} / {总数} 次改动前
-            </Typography.Text>
-            <Typography.Text
-              type="secondary"
-              ellipsis
-              style={{ maxWidth: 560 }}
-              title={当前页?.改动.join("；")}
-            >
-              {当前页?.改动.join("；")}
-            </Typography.Text>
-            <Button
-              size="small"
-              disabled={页 >= 总数 - 1}
-              onClick={() => 设对照页码(页 + 1)}
-            >
-              ‹ 更早
-            </Button>
-            <Button
-              size="small"
-              disabled={页 <= 0}
-              onClick={() => 设对照页码(页 - 1)}
-            >
-              更近 ›
-            </Button>
-            <Button size="small" type="link" onClick={切换隐藏}>
-              {已隐藏 ? "显示对照表" : "隐藏对照表"}
-            </Button>
-          </Flex>
-          {!已隐藏 && 当前页 && (
-            <Table
-              rowKey="id"
-              size="small"
-              columns={建列((r, c) => 当前页.数值[格键(r, c)] ?? null, false)}
-              dataSource={行}
-              pagination={false}
-              scroll={{ x: "max-content" }}
-            />
-          )}
-        </Flex>
-      )}
-      <Modal
-        open={明细 !== undefined}
-        title={明细 && `${明细.行.名称} · ${明细.列.标签}明细`}
-        onCancel={() => 设明细(undefined)}
-        footer={null}
-        width={720}
-      >
-        {明细 && (
-          <Flex vertical gap="middle">
-            {详情 && <详情正文 详情={详情} />}
-            <原码明细 {...明细} />
-          </Flex>
-        )}
-      </Modal>
+      {顺序.map((类型, i) => {
+        const 指标 = 评估[类型];
+        if (指标 == null) return null;
+        return (
+          <指标分区
+            key={类型}
+            类型={类型}
+            指标={指标}
+            投影={取投影(类型.endsWith("_full"))}
+            当量映射={当量映射}
+            配置摘要={配置摘要}
+            方案={方案}
+            分组={分组}
+            历史={对照表[类型] ?? []}
+            记历史={记历史}
+            页码={页码}
+            对照隐藏={对照隐藏}
+            设对照隐藏={设对照隐藏}
+            全部类型={顺序}
+            序号={i}
+            上移={() => 移动(i, -1)}
+            下移={() => 移动(i, 1)}
+          />
+        );
+      })}
     </Flex>
   );
 }

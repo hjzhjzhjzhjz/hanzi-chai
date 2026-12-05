@@ -356,3 +356,21 @@ export const 写对照隐藏 = (值: string[]) => {
     // 存不进去就只在本次会话内生效
   }
 };
+
+/** 指标页各张表的先后顺序：拖不了那么细，用每张表标题旁的上移/下移调整。 */
+const 表顺序键 = "chai:metricOrder";
+export const 读指标表顺序 = (): string[] | null => {
+  try {
+    const 值 = JSON.parse(localStorage.getItem(表顺序键) ?? "null");
+    return Array.isArray(值) ? 值.map(String) : null;
+  } catch {
+    return null;
+  }
+};
+export const 写指标表顺序 = (值: string[]) => {
+  try {
+    localStorage.setItem(表顺序键, JSON.stringify(值));
+  } catch {
+    // 存不进去就只在本次会话内生效
+  }
+};

@@ -908,8 +908,14 @@ export const ElementInsightsDialog = ({
         set状态(新状态);
         记子数据(签名, "联合", true);
         记子数据(签名, 子键, 新状态);
-      } catch {
-        // 重算被下一次改动打断，交给新的那次
+      } catch (错误) {
+        // 有更晚的一次计算在跑，这次的结果作废
+        if (我 !== 算号.current) return;
+        // 真正的失败（读方案出错、算法抛错）要说出来，不能永远停在「计算中」
+        set状态({
+          阶段: "错",
+          消息: 错误 instanceof Error ? 错误.message : String(错误),
+        });
       }
     })();
   }, [store, 类型, 范围, 字根名, 字母表, 名集键]);

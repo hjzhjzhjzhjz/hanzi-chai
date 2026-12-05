@@ -448,7 +448,9 @@ function 指标分区({
         ),
     );
   }, [行, 内容, 数值, 当前页]);
-  const 表行 = 只看变动 && 当前页 !== undefined ? 变动行 : 行;
+  // 对照收起后「只看变动」的勾选框也不在了，过滤必须一起失效，
+  // 否则表会悄悄少行、而用户找不到原因。
+  const 表行 = 只看变动 && 当前页 !== undefined && !已隐藏 ? 变动行 : 行;
   const 切换隐藏 = () => {
     const 下一步 = 已隐藏
       ? 对照隐藏.filter((x) => x !== 类型)
@@ -751,7 +753,10 @@ export default function MetricTable() {
     链接.href = URL.createObjectURL(
       new Blob([`\uFEFF${内容}`], { type: "text/csv;charset=utf-8" }),
     );
-    链接.download = `指标表-${new Date().toISOString().slice(0, 10)}.csv`;
+    // 用本地日期，别用 UTC：晚上 8 点后 toISOString 会退回前一天
+    const 今 = new Date();
+    const 日期 = `${今.getFullYear()}-${String(今.getMonth() + 1).padStart(2, "0")}-${String(今.getDate()).padStart(2, "0")}`;
+    链接.download = `指标表-${日期}.csv`;
     链接.click();
     setTimeout(() => URL.revokeObjectURL(链接.href), 4000);
   };

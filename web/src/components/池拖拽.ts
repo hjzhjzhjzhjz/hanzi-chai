@@ -70,22 +70,26 @@ export const 开始池拖拽 = (元素: 元素, 事件: PointerEvent) => {
     设高亮(找行(e.clientX, e.clientY));
   };
 
-  const 收 = (e: PointerEvent) => {
+  /** 落下：真松手才搬运；pointercancel（滚动/手势被系统接管）只收尾，不落子。 */
+  const 收 = (e: PointerEvent, 落下: boolean) => {
     window.removeEventListener("pointermove", 移);
-    window.removeEventListener("pointerup", 收);
-    window.removeEventListener("pointercancel", 收);
-    const 行 = 幽灵 ? 找行(e.clientX, e.clientY) : null;
+    window.removeEventListener("pointerup", 松手);
+    window.removeEventListener("pointercancel", 取消);
+    const 行 = 落下 && 幽灵 ? 找行(e.clientX, e.clientY) : null;
     if (幽灵) {
       幽灵.remove();
       幽灵 = null;
-      上次拖完 = Date.now();
+      // 只有真拖完才压制紧随其后的 click，取消时点击照常生效
+      if (落下) 上次拖完 = Date.now();
     }
     设高亮(null);
     // 只把落点定成这一行的键：行内排第几，交给映射表放到最后。
     if (行 && 放上键) 放上键(元素, 行.dataset.映射行 ?? "");
   };
+  const 松手 = (e: PointerEvent) => 收(e, true);
+  const 取消 = (e: PointerEvent) => 收(e, false);
 
   window.addEventListener("pointermove", 移);
-  window.addEventListener("pointerup", 收);
-  window.addEventListener("pointercancel", 收);
+  window.addEventListener("pointerup", 松手);
+  window.addEventListener("pointercancel", 取消);
 };

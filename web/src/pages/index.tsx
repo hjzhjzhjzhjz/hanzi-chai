@@ -197,7 +197,7 @@ export default function HomeLayout() {
         <Image
           wrapperStyle={{ maxWidth: "50vh" }}
           alt="favicon"
-          src="/icon.webp"
+          src={`${import.meta.env.BASE_URL}icon.webp`}
         />
         <Typography.Title className="m-0!">汉字自动拆分系统</Typography.Title>
         <Flex>

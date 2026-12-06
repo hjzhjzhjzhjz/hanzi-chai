@@ -98,7 +98,7 @@ export default function EditorLayout() {
             <Link to="/" className={`flex flex-col items-center w-full py-4!`}>
               <Avatar
                 shape="square"
-                src="/icon.webp"
+                src={`${import.meta.env.BASE_URL}icon.webp`}
                 className={`${isCollapsed ? "h-8! w-8!" : "h-12! w-12!"} shrink-0`}
               />
               {isCollapsed ? null : (

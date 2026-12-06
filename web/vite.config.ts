@@ -27,8 +27,13 @@ const wasmContentTypePlugin = {
 
 export default defineConfig(({ mode, command }) => {
   const isDev = command === "serve";
+  // Pages 子路径：CI 里按仓库名推导（fork 改名也不用改代码），本地缺省 /hanzi-chai/。
+  // 少了这一步，PAGES 构建会把资源写成 /assets/...，站点打开就是白屏。
+  const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+  const 站点前缀 = mode === "PAGES" ? `/${repoName ?? "hanzi-chai"}/` : "/";
   // https://vitejs.dev/config/
   const sharedConfig: UserConfig = {
+    base: 站点前缀,
     resolve: {
       alias: Object.entries(tsconfig.compilerOptions.paths)
         .filter(([alias]) => isDev || !alias.startsWith("hanzi-chai"))

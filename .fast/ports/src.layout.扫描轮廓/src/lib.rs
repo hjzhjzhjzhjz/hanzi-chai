@@ -3,7 +3,6 @@
 //! 因为扫描轮廓的开销基本都压在它上面。
 //! Check it with:  fast-anything verify src.layout.扫描轮廓
 
-
 use napi_derive::napi;
 use serde_json::{json, Value};
 
@@ -13,7 +12,7 @@ const 扫描数: usize = 64;
 const 采样段数: usize = 32;
 
 /// 入参用 napi 结构体直接接字段，避免先构造 serde_json::Value 的开销
-/// （实测 Value 探路比原始 JS 还慢，因为它要为每个键建 Map 节点）。
+/// （实测 Value 探路比原始 JS 还慢，因为它要为每个键建节点）。
 #[napi(object)]
 pub struct 曲线输入 {
     pub command: String,
@@ -31,8 +30,26 @@ pub struct 笔画输入 {
 
 type 线段 = ([f64; 2], [f64; 2]);
 
-fn 骨架线段(笔画列表: &[笔画输入]) -> Vec<线段> {
-    let mut result: Vec<线段> = Vec::with_capacity(笔画列表.len() * 4);
+/// 这条命令会展开成多少条线段；用于一次性备好容量，省掉反复扩容。
+fn 线段数(笔画列表: &[笔画输入]) -> usize {
+    笔画列表
+        .iter()
+        .map(|笔画| {
+            笔画
+                .curve_list
+                .iter()
+                .map(|曲线| match 曲线.command.as_str() {
+                    "a" | "c" | "z" => 采样段数,
+                    "h" | "v" | "l" => 1,
+                    _ => 0,
+                })
+                .sum::<usize>()
+        })
+        .sum()
+}
+
+fn 骨架线段(笔画列表: &[笔画输入], 容量: usize) -> Vec<线段> {
+    let mut result: Vec<线段> = Vec::with_capacity(容量);
     for 笔画 in 笔画列表 {
         let (mut x, mut y) = (笔画.start[0], 笔画.start[1]);
         for 曲线 in &笔画.curve_list {
@@ -97,7 +114,7 @@ pub fn 扫描轮廓(笔画列表: Vec<笔画输入>, axis: i32) -> Value {
     let axis = axis as usize;
     let other = 1 - axis;
 
-    let segments = 骨架线段(&笔画列表);
+    let segments = 骨架线段(&笔画列表, 线段数(&笔画列表));
 
     let mut lo = f64::INFINITY;
     let mut hi = f64::NEG_INFINITY;
@@ -118,10 +135,31 @@ pub fn 扫描轮廓(笔画列表: Vec<笔画输入>, axis: i32) -> Value {
     }
 
     let step = 跨度 / 扫描数 as f64;
-    let mut hits: Vec<Vec<f64>> = Vec::with_capacity(扫描数);
-    for _ in 0..扫描数 {
-        hits.push(Vec::new());
+    // 每行交点先统计个数，再一次填进同一块缓冲：原写法是 64 个 Vec 各自动态扩容，
+    // 分配开销比计算本身还大。
+    let mut 行内个数 = [0usize; 扫描数];
+    for (a, b) in &segments {
+        let low = a[other].min(b[other]);
+        let high = a[other].max(b[other]);
+        if low == high {
+            continue;
+        }
+        let begin = (0.0f64).max(((low - lo) / step - 0.5).ceil());
+        let end = (扫描数 as f64).min(((high - lo) / step - 0.5).ceil());
+        let mut i = begin;
+        while i < end {
+            行内个数[i as usize] += 1;
+            i += 1.0;
+        }
     }
+    let mut 行起点 = [0usize; 扫描数];
+    let mut 已填 = [0usize; 扫描数];
+    let mut 总交点 = 0usize;
+    for i in 0..扫描数 {
+        行起点[i] = 总交点;
+        总交点 += 行内个数[i];
+    }
+    let mut buffer = vec![0.0f64; 总交点];
     for (a, b) in &segments {
         let low = a[other].min(b[other]);
         let high = a[other].max(b[other]);
@@ -133,7 +171,9 @@ pub fn 扫描轮廓(笔画列表: Vec<笔画输入>, axis: i32) -> Value {
         let mut i = begin;
         while i < end {
             let t = (lo + (i + 0.5) * step - a[other]) / (b[other] - a[other]);
-            hits[i as usize].push(a[axis] + t * (b[axis] - a[axis]));
+            let 行 = i as usize;
+            buffer[行起点[行] + 已填[行]] = a[axis] + t * (b[axis] - a[axis]);
+            已填[行] += 1;
             i += 1.0;
         }
     }
@@ -143,8 +183,9 @@ pub fn 扫描轮廓(笔画列表: Vec<笔画输入>, axis: i32) -> Value {
     let edge = 主轴跨度 * 0.01;
     let mut squares = 0.0f64;
     let mut flatness = 0.0f64;
-    for row in hits.iter_mut() {
-        row.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    for i in 0..扫描数 {
+        let row = &mut buffer[行起点[i]..行起点[i] + 行内个数[i]];
+        row.sort_unstable_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
         let mut count = 0.0f64;
         let mut previous = f64::NEG_INFINITY;
         for &value in row.iter() {

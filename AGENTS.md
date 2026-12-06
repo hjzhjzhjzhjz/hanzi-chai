@@ -487,7 +487,9 @@ bun run chai compare "$work/baseline" "$work/candidate" --json
 - 重排热点：`fast-anything scan -- bun scripts/perf-entry.ts`。排名看 self 时间，不看 inclusive；模块初始化期（如 js-yaml 编译 schema）的采样是噪声。
 - 移植：`fast-anything port <qualname>` 录制真实调用并生成 crate（`.fast/ports/<qualname>/`），`verify` 要求与 JS 逐位一致（含 held-out 与边界用例），`bench` 给单次耗时对比。单次调用小于约 15µs 的函数要慎移植：跨语言传参本身就吃掉收益，这种情况启用后反而更慢。
 - 入参一律用 `#[napi(object)]` 结构体，不要用 `serde_json::Value`：Value 要为每个键建节点，实测比原始 JS 慢 1.3 倍；换成结构体后同一函数从 18.7µs 降到 10.0µs。
-- 已移植 `src.layout.扫描轮廓`（含私有辅助 `骨架线段`）：JS 14.5µs → Rust 10.0µs（1.5×），`verify` 747/747 一致；端到端「运行方案」5.7–6.3s → 5.3–5.6s。
+- 已移植 `src.layout.扫描轮廓`（含私有辅助 `骨架线段`）：JS 11.3µs → Rust 7.7µs（1.5×），`verify` 747/747 一致。Rust 侧还做了两件事：每行交点先计数再填同一块缓冲（原来 64 个 Vec 各自扩容，分配比计算还贵），线段表按精确容量一次备好。拆开量过：空输入的固定开销约 1.1µs，3 笔画 3.3µs，6 笔画含曲线/圆弧 7.2µs，剩下的成本随数据走，不是调度开销。
+- 端到端（`bun scripts/perf-entry.ts`，yustar）：JS 9.8 + 6.0 + 2.9 = 18.8s → Rust 8.5 + 5.1 + 3.0 = 17.0s，约快 10%。
+- 真实分布（临时探针实测；cpuprofile 的采样总量会把墙钟放大两倍以上，`defineScalarTag` 那类模块初始化帧的十几秒是假的，只能看单个阶段内部的占比）：`读取方案项目` 8.5s = 字形库构造 6.6s + 字库构造 0.76s + 五个文件读盘 0.24s + characters/glyphs 解析 0.29s + 准备方案其余 0.55s；`运行方案` 5.1s 分散在 `生成新二进制切片列表`、`评价`、`获取名称` 等处；`编码评估` 3.0s 里 libchai wasm 自建 Error 约 0.6s（依赖内部行为，本仓改不了）。剩余大头是「把字形树建出来」本身：`复合体` 构造 → `仿射合并` → `复杂度布局` → `扫描轮廓`，都挂在类实例上，不是能整段搬走的纯循环。
 - 开关在 `src/layout.ts` 末尾，用 `typeof process !== "undefined"` 判断：浏览器、CI 与发布包拿不到 `.fast/lib/*.node`，自动落回 JS 实现，产物里该分支会被摇掉；`FAST_ANYTHING_DISABLE=1` 强制走 JS 对照。函数声明不可重新赋值，所以入口写成 `let 扫描轮廓 = 扫描轮廓JS`。
 - `.fast/` 只提交 `ports/*/src` 与 `Cargo.toml`（见 `.fast/.gitignore`），`target/`、`lib/`、`recordings.jsonl`、profile 都不入库；因此 CI 与发布包始终走 JS。
 - 改完端口照旧要 `bun run build` 再跑 `bun run test:ci`（web 与测试读 `dist/`）。

@@ -302,8 +302,10 @@ export const AdjustableElementGroup = ({
         </Popover>
       ))}
       {
-        /* 第二码及之后的编码 */ rest.length > 0 && (
-          <span className="text-[0.85em] pl-0.5 flex items-baseline">
+        /* 第二码及之后的编码：缩一号、调灰、等宽，跟字根拉开层次。
+           原来编码和字根同号同色贴在一起，一行几十个时「高𠄎𠄎」读不出边界。 */ rest.length >
+          0 && (
+          <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#8c8c8c] tracking-tight">
             {typeof rest === "string"
               ? rest
               : rest.map((x, i) => {
@@ -694,8 +696,8 @@ function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
     <Flex
       ref={setNodeRef}
       align="center"
-      gap="small"
-      className={isOver ? "outline rounded outline-blue-400" : undefined}
+      gap={4}
+      className={`rounded px-0.5 ${isOver ? "outline outline-blue-400" : "hover:bg-[#e8f0fe]"}`}
     >
       {可拖 && 显示手柄 && (
         <拖动手柄 目标={目标} 标签={`拖动 ${目标.根}`}>
@@ -764,11 +766,12 @@ const MappingRow = memo(
             <span className="font-mono text-[13px]">{symbol}</span>
           </拖动手柄>
         </Flex>
+        {/* 列间距比行内间距大一号：一行里几十个「字根+编码」靠这条缝分组，
+            不用再靠数字符形状去猜哪儿是一个字根。 */}
         <Flex
           align="center"
           wrap="wrap"
-          gap="small"
-          className="flex-1 py-1 pl-2"
+          className="flex-1 gap-x-3 gap-y-0.5 py-1 pl-2"
         >
           {clusters.map((簇) => (
             <字根簇 key={簇名(簇)} symbol={symbol} 簇={簇} />

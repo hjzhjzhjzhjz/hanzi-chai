@@ -139,7 +139,8 @@ export default function ElementPicker() {
     },
   ];
   return (
-    <Flex vertical gap="small" className="flex-none w-100">
+    // 宽度由外层分栏容器给；这里只管撑满那一格
+    <Flex vertical gap="small" className="w-full">
       <Typography.Title level={3}>元素选择器</Typography.Title>
       <Flex gap="middle" align="baseline">
         <span>元素类型：</span>

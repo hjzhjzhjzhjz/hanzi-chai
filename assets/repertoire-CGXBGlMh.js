@@ -1,0 +1,1 @@
+import{I as e}from"./antd-DnZpLEE0.js";import{Ft as t,Tn as n,r}from"./GlyphView--JQKIHaW.js";import{n as i,t as a}from"./CharacterTable-CtI9lCnP.js";import{n as o}from"./react-BzdfOJ3U.js";var s=o();function c(){t(`数据`);let o=n(r);return(0,s.jsx)(e,{vertical:!0,gap:`middle`,className:`h-full`,children:o===`character`?(0,s.jsx)(a,{}):(0,s.jsx)(i,{})})}export{c as default};

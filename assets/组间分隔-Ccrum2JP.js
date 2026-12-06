@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{$t as t}from"./antd-DnZpLEE0.js";import{n}from"./react-BzdfOJ3U.js";var r=e(t(),1),i=n(),a=()=>(0,i.jsx)(`span`,{children:`　`}),o=e=>e.map((e,t)=>(0,i.jsxs)(r.Fragment,{children:[t>0&&(0,i.jsx)(a,{}),e]},t));export{o as n,a as t};

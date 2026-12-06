@@ -110,52 +110,66 @@ export default function ElementPool({
     <Flex vertical gap="middle" align="center">
       {type === "字根" && (
         <>
-          <Flex align="baseline" justify="center">
-            显示康熙部首：
-            <Checkbox
-              checked={显示康熙部首}
-              onChange={(e) => 设置康熙部首(e.target.checked)}
-            />
-            &nbsp; 显示部首补充：
-            <Checkbox
-              checked={显示部首补充}
-              onChange={(e) => 设置部首补充(e.target.checked)}
-            />
-          </Flex>
-          <Flex>
-            推荐相似字根：
-            <Checkbox
-              checked={推荐相似字根}
-              onChange={(e) => 设置推荐相似字根(e.target.checked)}
-            />
-            &nbsp; 隐藏旧版私用区：
-            <Checkbox
-              checked={隐藏旧版私用区}
-              onChange={(e) => 设置隐藏旧版私用区(e.target.checked)}
-            />
-          </Flex>
-          <Flex>
-            字符字形偏好：
-            <Select
-              value={字符字形偏好}
-              onChange={(value) => {
-                设置字符字形偏好(value);
+          {/* 筛选区收进一块浅底面板：原来是四行居中散排，标签和控件各走各的对齐线，
+              换行时「字符字形偏好」还会被挤成两行。 */}
+          <Flex
+            vertical
+            gap="small"
+            className="w-full rounded-lg bg-[#fafafa] p-3"
+          >
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+              <Checkbox
+                checked={显示康熙部首}
+                onChange={(e) => 设置康熙部首(e.target.checked)}
+              >
+                康熙部首
+              </Checkbox>
+              <Checkbox
+                checked={显示部首补充}
+                onChange={(e) => 设置部首补充(e.target.checked)}
+              >
+                部首补充
+              </Checkbox>
+              <Checkbox
+                checked={推荐相似字根}
+                onChange={(e) => 设置推荐相似字根(e.target.checked)}
+              >
+                推荐相似字根
+              </Checkbox>
+              <Checkbox
+                checked={隐藏旧版私用区}
+                onChange={(e) => 设置隐藏旧版私用区(e.target.checked)}
+              >
+                隐藏旧版私用区
+              </Checkbox>
+            </div>
+            <Flex vertical gap={2}>
+              <Typography.Text type="secondary" className="text-xs!">
+                字符字形偏好
+              </Typography.Text>
+              <Select
+                className="w-full"
+                value={字符字形偏好}
+                onChange={(value) => {
+                  设置字符字形偏好(value);
+                  setPage(1);
+                }}
+                options={字符字形偏好列表.map((value) => ({
+                  value,
+                  label: value,
+                }))}
+              />
+            </Flex>
+            <Input
+              placeholder="输入笔画（12345）、汉字或字形 ID 搜索"
+              onChange={(event) => {
+                setInput(event.target.value);
                 setPage(1);
               }}
-              options={字符字形偏好列表.map((value) => ({
-                value,
-                label: value,
-              }))}
+              prefix={<SearchOutlined />}
+              allowClear
             />
           </Flex>
-          <Input
-            placeholder="输入笔画（12345）、汉字或字形 ID 搜索"
-            onChange={(event) => {
-              setInput(event.target.value);
-              setPage(1);
-            }}
-            prefix={<SearchOutlined />}
-          />
         </>
       )}
       {type === "笔画" && (
@@ -174,13 +188,20 @@ export default function ElementPool({
           </Modal>
         </>
       )}
-      <Flex wrap="wrap" className="p-2 border border-black w-full">
+      {/* 池子固定高度内滚：100 个字根换成别的筛选条件时高度不再跳，
+          下面的按键设置和计数也不必跟着上下挪。 */}
+      <Flex
+        wrap="wrap"
+        align="flex-start"
+        className="p-2 border border-[#e5e5e5] rounded-lg bg-white w-full max-h-[42vh] overflow-y-auto"
+      >
         {range.map((x) => (
           <CharacterWithTooltip key={JSON.stringify(x)} element={x} 可拖拽 />
         ))}
       </Flex>
       {filtered.length > pageSize && (
         <Pagination
+          size="small"
           current={page}
           onChange={(page) => {
             setPage(page);

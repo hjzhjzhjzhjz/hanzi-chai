@@ -1,4 +1,4 @@
-import { Col, Row, Statistic, Typography } from "antd";
+import { Flex, Typography } from "antd";
 import {
   二笔,
   type 元素,
@@ -18,6 +18,8 @@ interface Count {
   拼音: number;
 }
 
+const 类别列表: (keyof Count)[] = ["笔画", "二笔", "字根", "结构", "拼音"];
+
 function categorizeElement(element: 元素): keyof Count {
   if (element instanceof 笔画) return "笔画";
   if (element instanceof 二笔) return "二笔";
@@ -35,39 +37,47 @@ function countElements(elements: 元素[]): Count {
   return count;
 }
 
-const ElementSubCounter = ({
-  title,
-  count,
-}: {
-  title: string;
-  count: Count;
-}) => {
-  return (
-    <>
-      <Typography.Title level={3}>{title}</Typography.Title>
-      <Row gutter={16} className="justify-center">
-        {Object.entries(count).map(([key, value]) =>
-          value ? (
-            <Col key={key}>
-              <Statistic title={key} value={value} />
-            </Col>
-          ) : null,
-        )}
-      </Row>
-    </>
-  );
-};
-
 export default function ElementCounter() {
   const mapping = useAtomValueUnwrapped(强类型决策原子);
   const allElements = [...mapping.keys()];
   const mainElements = allElements.filter(
     (e) => !是强类型归并(mapping.get(e)!),
   );
+  const 主要 = countElements(mainElements);
+  const 全部 = countElements(allElements);
   return (
-    <>
-      <ElementSubCounter title="主要元素" count={countElements(mainElements)} />
-      <ElementSubCounter title="全部元素" count={countElements(allElements)} />
-    </>
+    <Flex vertical gap="small" className="w-full">
+      <Typography.Title level={3} className="m-0!">
+        元素数量
+      </Typography.Title>
+      {/* 一张两列表：原来是「主要元素 / 全部元素」各一张居中的 Statistic 卡，
+           标签在左、数字飘到别处，两段之间还空了大半屏。 */}
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="text-[#8c8c8c]">
+            <th className="pb-1 text-left font-normal">类别</th>
+            <th className="pb-1 text-right font-normal">主要</th>
+            <th className="pb-1 text-right font-normal">全部</th>
+          </tr>
+        </thead>
+        <tbody>
+          {类别列表.map((类别) => (
+            <tr key={类别} className="border-t border-[#f0f0f0]">
+              <td className="py-1">{类别}</td>
+              <td className="py-1 text-right tabular-nums">
+                <span className={主要[类别] ? "" : "text-[#bfbfbf]"}>
+                  {主要[类别]}
+                </span>
+              </td>
+              <td className="py-1 text-right tabular-nums">
+                <span className={全部[类别] ? "" : "text-[#bfbfbf]"}>
+                  {全部[类别]}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Flex>
   );
 }

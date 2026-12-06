@@ -52,9 +52,9 @@ export default function ElementAdder() {
     value = 合并字符串(filteredSlice);
   }
   return (
-    <>
-      <Flex justify="center" align="center" gap="small" wrap>
-        <span>设置键位</span>
+    <Flex vertical gap="small" className="w-full rounded-lg bg-[#fafafa] p-3">
+      <Flex align="center" gap="small" wrap>
+        <span className="w-16 shrink-0 text-[#666]">设置键位</span>
         {keys.slice(0, mapping_type ?? 1).map((key, index) => {
           return (
             <KeySelect
@@ -88,8 +88,8 @@ export default function ElementAdder() {
           </Button>
         )}
       </Flex>
-      <Flex justify="center" align="center" gap="small">
-        <span>设置归并</span>
+      <Flex align="center" gap="small" wrap>
+        <span className="w-16 shrink-0 text-[#666]">设置归并</span>
         <ElementSelect value={main} onChange={setMain} />
         <RootRecommendation value={{ element: main }} />
         {dynamic && (
@@ -106,6 +106,6 @@ export default function ElementAdder() {
           </Button>
         )}
       </Flex>
-    </>
+    </Flex>
   );
 }

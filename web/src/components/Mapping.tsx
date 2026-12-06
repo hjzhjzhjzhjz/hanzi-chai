@@ -486,7 +486,7 @@ const LegacyPUAUpdater = () => {
   };
   if (!hasLegacyPUA) return null;
   return (
-    <Flex justify="center" align="baseline" gap="small">
+    <Flex align="baseline" gap="small">
       <Button
         type="primary"
         onClick={() => {
@@ -531,11 +531,17 @@ const MappingHeader = () => {
   const [显示手柄, 设显示手柄] = useAtom(拖动手柄原子);
   return (
     <>
-      <Typography.Title level={3}>键盘映射</Typography.Title>
-      <SelectionInsightMenu />
-      <Flex justify="center" align="baseline" gap="small" wrap="wrap">
-        编码类型：
+      {/* 透视按钮必须和标题同排：标题栏是 flex column，单摆一个 Button 会被拉成整行宽的横条。 */}
+      <Flex align="center" gap="middle">
+        <Typography.Title level={3} className="m-0!">
+          键盘映射
+        </Typography.Title>
+        <SelectionInsightMenu />
+      </Flex>
+      <Flex align="center" gap="small" wrap="wrap">
+        <span className="text-[#666]">编码类型</span>
         <Select
+          className="w-24"
           value={mappingType}
           onChange={(event) => setMappingType(event)}
           options={[
@@ -545,7 +551,7 @@ const MappingHeader = () => {
             { label: "四编码", value: 4 },
           ]}
         />
-        添加按键：
+        <span className="ml-4 text-[#666]">添加按键</span>
         <Select
           className="w-16"
           value={char}
@@ -588,7 +594,8 @@ const MappingHeader = () => {
           拖动排序
         </Checkbox>
       </Flex>
-      <Flex justify="center" align="baseline" gap="small">
+      {/* 导入导出单独一行且左对齐：和上面的编辑控件挤在一行时，1440 宽会把最后一颗按钮挤到下一行落单。 */}
+      <Flex align="center" gap="small" wrap="wrap">
         <MappingUploader setImportResult={setImportResult} />
         <MappingExporter />
         <PUAExporter />
@@ -710,7 +717,16 @@ function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
 }
 
 const MappingRow = memo(
-  ({ symbol, clusters }: { symbol: string; clusters: 映射项[][] }) => {
+  ({
+    symbol,
+    clusters,
+    zebra,
+  }: {
+    symbol: string;
+    clusters: 映射项[][];
+    /** 隔行浅底：一行动辄几十个字根，跨行扫读时靠底色找齐更省眼。 */
+    zebra: boolean;
+  }) => {
     const [alphabet, setAlphabet] = useAtom(字母表原子);
     const 显示手柄 = useAtomValue(拖动手柄原子);
     const 目标 = { 键: symbol };
@@ -721,24 +737,39 @@ const MappingRow = memo(
     return (
       <Flex
         ref={setNodeRef}
-        align="center"
+        align="stretch"
         data-映射行={symbol}
-        className={`border-t border-[#aaa] min-h-9 ${isOver ? "bg-blue-50" : ""}`}
+        className={`border-t border-[#e5e5e5] min-h-9 hover:bg-[#eef4ff]! ${
+          isOver ? "bg-blue-50" : zebra ? "bg-[#fafafa]" : ""
+        }`}
       >
-        <Button
-          shape="circle"
-          type="text"
-          danger
-          disabled={clusters.length > 0}
-          onClick={() =>
-            setAlphabet([...alphabet].filter((x) => x !== symbol).join(""))
-          }
-          icon={<DeleteOutlined />}
-        />
-        <拖动手柄 目标={目标} 标签={`对换 ${symbol} 行`} 只显示={!显示手柄}>
-          {symbol}
-        </拖动手柄>
-        <Flex align="center" wrap="wrap" gap="small">
+        {/* 键名单独占一列并贴左边界：行与行的首字根因此对得齐，扫读时不会左右漂。 */}
+        <Flex
+          align="center"
+          gap={2}
+          className="w-14 shrink-0 border-r border-[#f0f0f0] pr-1"
+        >
+          <Button
+            shape="circle"
+            size="small"
+            type="text"
+            danger
+            disabled={clusters.length > 0}
+            onClick={() =>
+              setAlphabet([...alphabet].filter((x) => x !== symbol).join(""))
+            }
+            icon={<DeleteOutlined />}
+          />
+          <拖动手柄 目标={目标} 标签={`对换 ${symbol} 行`} 只显示={!显示手柄}>
+            <span className="font-mono text-[13px]">{symbol}</span>
+          </拖动手柄>
+        </Flex>
+        <Flex
+          align="center"
+          wrap="wrap"
+          gap="small"
+          className="flex-1 py-1 pl-2"
+        >
           {clusters.map((簇) => (
             <字根簇 key={簇名(簇)} symbol={symbol} 簇={簇} />
           ))}
@@ -913,8 +944,13 @@ export default function MappingComponent() {
       >
         <List
           dataSource={[...行]}
-          renderItem={([key, clusters]) => (
-            <MappingRow key={key} symbol={key} clusters={clusters} />
+          renderItem={([key, clusters], index) => (
+            <MappingRow
+              key={key}
+              symbol={key}
+              clusters={clusters}
+              zebra={index % 2 === 1}
+            />
           )}
         />
       </DndContext>

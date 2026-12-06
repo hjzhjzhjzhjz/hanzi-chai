@@ -480,3 +480,14 @@ bun run chai compare "$work/baseline" "$work/candidate" --json
 ```
 
 长期指导文档保留方法、规范与可复用经验，不追加具体方案逐批修正、字码清单、准确率战报或发布版本校对记录。方案本身的行为说明留在配置注释；机器可读参考排除清单与必要回归测试继续维护。`output/` 中已有码表、压缩包与历史实验产物保留。
+
+## 性能基准与 Rust 端口（fast-anything）
+
+- 基准入口：`bun scripts/perf-entry.ts [方案名]`，分阶段打印「读取方案项目 / 运行方案 / 编码评估」，不写盘，可反复跑（yustar 约 20 秒）。所有优化都用它前后对比，不靠单次体感。
+- 重排热点：`fast-anything scan -- bun scripts/perf-entry.ts`。排名看 self 时间，不看 inclusive；模块初始化期（如 js-yaml 编译 schema）的采样是噪声。
+- 移植：`fast-anything port <qualname>` 录制真实调用并生成 crate（`.fast/ports/<qualname>/`），`verify` 要求与 JS 逐位一致（含 held-out 与边界用例），`bench` 给单次耗时对比。单次调用小于约 15µs 的函数要慎移植：跨语言传参本身就吃掉收益，这种情况启用后反而更慢。
+- 入参一律用 `#[napi(object)]` 结构体，不要用 `serde_json::Value`：Value 要为每个键建节点，实测比原始 JS 慢 1.3 倍；换成结构体后同一函数从 18.7µs 降到 10.0µs。
+- 已移植 `src.layout.扫描轮廓`（含私有辅助 `骨架线段`）：JS 14.5µs → Rust 10.0µs（1.5×），`verify` 747/747 一致；端到端「运行方案」5.7–6.3s → 5.3–5.6s。
+- 开关在 `src/layout.ts` 末尾，用 `typeof process !== "undefined"` 判断：浏览器、CI 与发布包拿不到 `.fast/lib/*.node`，自动落回 JS 实现，产物里该分支会被摇掉；`FAST_ANYTHING_DISABLE=1` 强制走 JS 对照。函数声明不可重新赋值，所以入口写成 `let 扫描轮廓 = 扫描轮廓JS`。
+- `.fast/` 只提交 `ports/*/src` 与 `Cargo.toml`（见 `.fast/.gitignore`），`target/`、`lib/`、`recordings.jsonl`、profile 都不入库；因此 CI 与发布包始终走 JS。
+- 改完端口照旧要 `bun run build` 再跑 `bun run test:ci`（web 与测试读 `dist/`）。

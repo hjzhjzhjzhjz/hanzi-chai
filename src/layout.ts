@@ -71,7 +71,7 @@ function 骨架线段(笔画列表: 矢量图形数据): 线段[] {
  * 避免只取最大值时，一次偶然的交叉或很短的笔段决定整个部件的大小。
  * 折线连接端点使用半开区间，同坐标交点去重，避免连接点重复计数。
  */
-function 扫描轮廓(笔画列表: 矢量图形数据, axis: 主轴) {
+function 扫描轮廓JS(笔画列表: 矢量图形数据, axis: 主轴) {
   const segments = 骨架线段(笔画列表);
   const other: 主轴 = axis === 0 ? 1 : 0;
   let lo = Infinity,
@@ -127,6 +127,12 @@ function 扫描轮廓(笔画列表: 矢量图形数据, axis: 主轴) {
   };
 }
 
+/**
+ * 可替换入口：默认就是上面的 JS 实现，基准环境会换成验证过的 Rust 端口。
+ * 放在这里而不是直接调用，是因为函数声明不可重新赋值。
+ */
+let 扫描轮廓: typeof 扫描轮廓JS = 扫描轮廓JS;
+
 export function 方向复杂度(笔画列表: 矢量图形数据, axis: 主轴): number {
   return 扫描轮廓(笔画列表, axis).complexity;
 }
@@ -166,3 +172,19 @@ export function 复杂度布局(部分列表: 图形盒子[], axis: 主轴): 区
     return new 区间(Math.round(translate), Math.round(translate + 100 * scale));
   });
 }
+
+// >>> fast-anything: src.layout.扫描轮廓 >>>
+// Uses the verified Rust port. FAST_ANYTHING_DISABLE=1 runs the JavaScript above instead.
+// Undo with:  fast-anything disable src.layout.扫描轮廓
+// 浏览器、CI 与发布包都拿不到 .fast/，这里会自动落回上面的 JS 实现；
+// 只在跑本地基准（bun scripts/perf-entry.ts）时才真正切换到 Rust。
+if (typeof process !== "undefined" && !process.env.FAST_ANYTHING_DISABLE) {
+  try {
+    扫描轮廓 = process
+      .getBuiltinModule("node:module")
+      .createRequire(import.meta.url)(
+      "../.fast/lib/fa_src_layout_____.node",
+    ).扫描轮廓;
+  } catch {}
+}
+// <<< fast-anything: src.layout.扫描轮廓 <<<

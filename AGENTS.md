@@ -56,6 +56,12 @@ Pages 部署由 CI 完成：推送 `main` 触发 `.github/workflows/static.yml`�
 
 ## 共享工程配置
 
+- 依赖版本约定（`bun outdated` 目前为空，`bun audit` 无漏洞，动之前先看这里）：
+  - `typescript` 7 是原生实现，主入口只导出 `version`，没有经典编译器 API。所以 `spec/e2e/example-configs.spec.ts` 直接 `spawn` 仓库自己的 `tsc` 命令行（必须带 `--ignoreConfig`，否则 tsc 7 在存在 tsconfig.json 时会 TS5112 罢工、编译不执行，测试会变成永远通过的假绿），不要再引入 `typescript-api` 之类的别名依赖。
+  - `@ant-design/pro-components` 钉 `3.1.16-0`：v3 只走 `beta` 通道（为 antd 6），`latest` 是 v2 的 2.8.10，退不回去。
+  - `libchai` 0.4.0、`mupdf` 1.28.6 精确钉版本；`bun-types` 跟随 `latest`；`hanzi-chai: file:..` 是 workspace 自引用。
+  - 类型包只装必需的：`js-yaml` 5、`js-md5` 0.11 自带 `.d.ts`，不要再装 `@types/js-yaml` / `@types/js-md5`；`@types/mdx` 仍需要（它提供 `*.mdx` 的环境模块声明），`@types/lodash-es`、`@types/d3-array`、`@types/node`、`@types/react*` 也仍需要。
+
 - `tsconfig.base.json` 维护通用语言目标、严格模式、模块隔离和默认 `noEmit`；各环境自行声明全局类型、文件范围和路径。根 `tsconfig.json` 使用 Bundler 解析与 `customConditions: ["node"]` 统一检查算法、测试与脚本；`tsconfig.build.json` 仅包含算法源码，使用 NodeNext 校验实际 Node 模块路径并输出 JavaScript/声明。
 - `web/tsconfig.json` 与 `api/tsconfig.json` 直接继承基础配置，不继承主包的文件范围或 Bun 全局类型。DOM/JSX、Worker 类型和源码别名只放在对应环境。不同环境的 `noUncheckedIndexedAccess` 等既有检查策略保留在各自配置，不借配置整理改变严格程度。
 - TypeScript 与 Biome 工具依赖只在根 `package.json` 声明，工作区使用同一套版本。平台专属类型依赖仍在对应包维护。

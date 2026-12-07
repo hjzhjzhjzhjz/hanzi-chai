@@ -26,6 +26,12 @@ createRoot(document.getElementById("root")!).render(
   <ConfigProvider
     button={{ autoInsertSpace: false }}
     theme={{
+      token: {
+        // 全站走宋体：这是一款拆字、看字形的工具，界面文字用黑体反而和字根里的
+        // 宋体笔形割裂。码位、键名仍然由 font-mono 覆盖成等宽。
+        fontFamily:
+          '"上元宋体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif',
+      },
       components: {
         Layout: {
           headerHeight: 32,

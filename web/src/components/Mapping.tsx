@@ -232,6 +232,12 @@ export const AdjustableElementGroup = ({
     return { color: isOptional(e) ? 选重淡色(色) : 色 };
   };
   const rest = value.slice(1);
+  /** 卡片宽度按归并子数量分档：0 个 44px、1 个 56px、2–3 个 72px，
+   *  再多就让内容自己撑（占比不到 5%）。分档后同一行的卡片宽度落在三档里，
+   *  纵向看是一列列的格，不再是 40px 与 130px 混排。
+   *  不用固定列宽网格：卡片内容长短差太多，固定列会白白浪费横向空间。 */
+  const 卡宽 = (n: number) =>
+    n === 0 ? "min-w-11" : n === 1 ? "min-w-14" : n <= 3 ? "min-w-[72px]" : "";
   const [openPopover, setOpenPopover] = useState(false);
   const [openAffiliatePopover, setOpenAffiliatePopover] = useState<
     Map<元素, boolean>
@@ -290,7 +296,7 @@ export const AdjustableElementGroup = ({
     <div
       className={
         卡片
-          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f4f6fa] px-1.5 py-1 ring-1 ring-[#eceff5] ring-inset transition-[background-color,box-shadow,border-color] hover:bg-[#eaf1ff] hover:shadow-[0_1px_3px_rgba(35,66,120,0.10)] hover:ring-[#c9dcff]"
+          ? `relative flex min-h-[34px] flex-col items-center justify-center rounded-md ${卡宽(affiliates.length)} bg-[#f4f6fa] px-1.5 py-1 ring-1 ring-[#eceff5] ring-inset transition-[background-color,box-shadow,border-color] hover:bg-[#eaf1ff] hover:shadow-[0_1px_3px_rgba(35,66,120,0.10)] hover:ring-[#c9dcff]`
           : "flex"
       }
     >
@@ -364,13 +370,28 @@ export const AdjustableElementGroup = ({
           )}
           {affiliates.length > 0 && (
             /* 竖线后面的就是归并子：位置本身已经说明「并入主根、不占键位」，
-               不必每个卡片再挂一个 3 角标。说明挪到整组的悬停提示里。 */
+               不必每个卡片再挂一个 3 角标。说明挪到整组的悬停提示里。
+               最多展开 3 个，其余收成 +N：个别卡挂 5–7 个归并子，宽度会撑到
+               130px，同排卡片宽度差两三倍，一行的节奏就散了。 */
             <span
               className="flex items-center gap-1"
-              title="竖线后是整体归并的别名：并入主根，不占键位"
+              title={`竖线后是整体归并的别名（不占键位）：${affiliates.map(({ from }) => from.获取名称()).join("、")}`}
             >
               <span className="h-2 w-px shrink-0 bg-[#ccd4e0]" />
-              {affiliates.map(({ from, to }) => 归并子(from, to, true))}
+              {affiliates
+                .slice(0, 3)
+                .map(({ from, to }) => 归并子(from, to, true))}
+              {affiliates.length > 3 && (
+                <span
+                  className="cursor-help rounded bg-[#e8ecf4] px-1 font-sans text-[10px] leading-[12px] text-[#5b6577]"
+                  title={affiliates
+                    .slice(3)
+                    .map(({ from }) => from.获取名称())
+                    .join("、")}
+                >
+                  +{affiliates.length - 3}
+                </span>
+              )}
             </span>
           )}
         </span>

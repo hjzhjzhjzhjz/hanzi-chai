@@ -268,7 +268,7 @@ export const AdjustableElementGroup = ({
         $shouldHighlight={from === currentElement}
         className={
           小
-            ? "py-0.5! text-[12px] leading-none text-[#4b5158]"
+            ? "py-0.5! text-[12px] leading-none text-[#6b7686]"
             : "text-[0.85em]"
         }
       >
@@ -290,7 +290,7 @@ export const AdjustableElementGroup = ({
     <div
       className={
         卡片
-          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f3f5f8] px-1.5 py-1 ring-1 ring-[#e9ecf1] ring-inset transition-colors hover:bg-[#e7f0ff] hover:ring-[#c3d8ff]"
+          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f4f6fa] px-1.5 py-1 ring-1 ring-[#eceff5] ring-inset transition-[background-color,box-shadow,border-color] hover:bg-[#eaf1ff] hover:shadow-[0_1px_3px_rgba(35,66,120,0.10)] hover:ring-[#c9dcff]"
           : "flex"
       }
     >
@@ -352,7 +352,7 @@ export const AdjustableElementGroup = ({
           归并子跟码位同一行、同样小一号——它们不占键位，和码位一样属于附注，
           既不该跟主根抢上面那行，也不值得为它多开一行（多开一行整表高 50%）。 */}
       {卡片 && (
-        <span className="mt-px flex h-3 items-center gap-1 font-mono text-[10.5px] leading-none tracking-tight text-[#6b6b6b]">
+        <span className="mt-px flex h-3 items-center justify-center gap-1 font-mono text-[10.5px] leading-none tracking-tight text-[#6d7787]">
           {rest.length > 0 ? (
             typeof rest === "string" ? (
               rest
@@ -369,7 +369,7 @@ export const AdjustableElementGroup = ({
               className="flex items-center gap-1"
               title="竖线后是整体归并的别名：并入主根，不占键位"
             >
-              <span className="h-2 w-px shrink-0 bg-[#c9cfd8]" />
+              <span className="h-2 w-px shrink-0 bg-[#ccd4e0]" />
               {affiliates.map(({ from, to }) => 归并子(from, to, true))}
             </span>
           )}
@@ -596,7 +596,7 @@ const MappingHeader = () => {
     <>
       {/* 标题和编辑控件吸顶：映射区有二十多行时，改了编码类型得先滚回顶部，太费事。
           导入导出与 PUA 迁移是一次性操作，留在原位跟着滚，不占常驻高度。 */}
-      <div className="sticky top-0 z-20 flex flex-col gap-2 border-b border-[#f0f0f0] bg-white pb-2">
+      <div className="sticky top-0 z-20 flex flex-col gap-2 border-b border-[#e6ebf2] bg-white pb-2">
         {/* 透视按钮必须和标题同排：标题栏是 flex column，单摆一个 Button 会被拉成整行宽的横条。 */}
         <Flex align="center" gap="middle">
           <Typography.Title level={3} className="m-0!">
@@ -818,8 +818,8 @@ const MappingRow = memo(
         ref={setNodeRef}
         align="stretch"
         data-映射行={symbol}
-        className={`group border-t border-[#e5e5e5] min-h-11 hover:bg-[#eef4ff]! ${
-          isOver ? "bg-blue-50" : zebra ? "bg-[#fafafa]" : ""
+        className={`group border-t border-[#ebeff5] min-h-11 hover:bg-[#eef4ff]! ${
+          isOver ? "bg-blue-50" : zebra ? "bg-[#fbfcfe]" : ""
         }`}
       >
         {/* 键名单独占一列并贴左边界：行与行的首字根因此对得齐，扫读时不会左右漂。
@@ -828,7 +828,7 @@ const MappingRow = memo(
         <Flex
           align="center"
           gap={1}
-          className="w-16 shrink-0 border-r border-[#f0f0f0] pr-1 pl-0.5"
+          className="w-16 shrink-0 border-r border-[#eef1f7] pr-1 pl-0.5"
         >
           {/* 只有空键才可能删（有字根时按钮本来就是禁用态），干脆不渲染：
               一行一颗常驻红点，二十几行就是一排噪声。 */}

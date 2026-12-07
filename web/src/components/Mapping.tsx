@@ -305,7 +305,7 @@ export const AdjustableElementGroup = ({
         /* 第二码及之后的编码：缩一号、调灰、等宽，跟字根拉开层次。
            原来编码和字根同号同色贴在一起，一行几十个时「高𠄎𠄎」读不出边界。 */ rest.length >
           0 && (
-          <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#8c8c8c] tracking-tight">
+          <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#6b6b6b] tracking-tight">
             {typeof rest === "string"
               ? rest
               : rest.map((x, i) => {
@@ -533,69 +533,73 @@ const MappingHeader = () => {
   const [显示手柄, 设显示手柄] = useAtom(拖动手柄原子);
   return (
     <>
-      {/* 透视按钮必须和标题同排：标题栏是 flex column，单摆一个 Button 会被拉成整行宽的横条。 */}
-      <Flex align="center" gap="middle">
-        <Typography.Title level={3} className="m-0!">
-          键盘映射
-        </Typography.Title>
-        <SelectionInsightMenu />
-      </Flex>
-      <Flex align="center" gap="small" wrap="wrap">
-        <span className="text-[#666]">编码类型</span>
-        <Select
-          className="w-24"
-          value={mappingType}
-          onChange={(event) => setMappingType(event)}
-          options={[
-            { label: "单编码", value: 1 },
-            { label: "双编码", value: 2 },
-            { label: "三编码", value: 3 },
-            { label: "四编码", value: 4 },
-          ]}
-        />
-        <span className="ml-4 text-[#666]">添加按键</span>
-        <Select
-          className="w-16"
-          value={char}
-          onChange={setChar}
-          options={可打印字符列表
-            .filter((x) => !alphabet.includes(x))
-            .map((v) => ({
-              label: v,
-              value: v,
-            }))}
-        />
-        <Button
-          type="primary"
-          disabled={char === undefined}
-          onClick={() => setAlphabet(alphabet + char)}
-        >
-          添加
-        </Button>
-        <Popconfirm
-          title="请输入排列顺序"
-          description={
-            <Input
-              value={order}
-              onChange={(event) => setOrder(event.target.value)}
-            />
-          }
-          onConfirm={() =>
-            setAlphabet(
-              sortBy(Array.from(alphabet), (x) => order.indexOf(x)).join(""),
-            )
-          }
-        >
-          <Button>自定义排列顺序</Button>
-        </Popconfirm>
-        <Checkbox
-          checked={显示手柄}
-          onChange={(e) => 设显示手柄(e.target.checked)}
-          style={{ whiteSpace: "nowrap" }}
-        >
-          拖动排序
-        </Checkbox>
-      </Flex>
+      {/* 标题和编辑控件吸顶：映射区有二十多行时，改了编码类型得先滚回顶部，太费事。
+          导入导出与 PUA 迁移是一次性操作，留在原位跟着滚，不占常驻高度。 */}
+      <div className="sticky top-0 z-20 flex flex-col gap-2 border-b border-[#f0f0f0] bg-white pb-2">
+        {/* 透视按钮必须和标题同排：标题栏是 flex column，单摆一个 Button 会被拉成整行宽的横条。 */}
+        <Flex align="center" gap="middle">
+          <Typography.Title level={3} className="m-0!">
+            键盘映射
+          </Typography.Title>
+          <SelectionInsightMenu />
+        </Flex>
+        <Flex align="center" gap="small" wrap="wrap">
+          <span className="text-[#666]">编码类型</span>
+          <Select
+            className="w-24"
+            value={mappingType}
+            onChange={(event) => setMappingType(event)}
+            options={[
+              { label: "单编码", value: 1 },
+              { label: "双编码", value: 2 },
+              { label: "三编码", value: 3 },
+              { label: "四编码", value: 4 },
+            ]}
+          />
+          <span className="ml-4 text-[#666]">添加按键</span>
+          <Select
+            className="w-16"
+            value={char}
+            onChange={setChar}
+            options={可打印字符列表
+              .filter((x) => !alphabet.includes(x))
+              .map((v) => ({
+                label: v,
+                value: v,
+              }))}
+          />
+          <Button
+            type="primary"
+            disabled={char === undefined}
+            onClick={() => setAlphabet(alphabet + char)}
+          >
+            添加
+          </Button>
+          <Popconfirm
+            title="请输入排列顺序"
+            description={
+              <Input
+                value={order}
+                onChange={(event) => setOrder(event.target.value)}
+              />
+            }
+            onConfirm={() =>
+              setAlphabet(
+                sortBy(Array.from(alphabet), (x) => order.indexOf(x)).join(""),
+              )
+            }
+          >
+            <Button>自定义排列顺序</Button>
+          </Popconfirm>
+          <Checkbox
+            checked={显示手柄}
+            onChange={(e) => 设显示手柄(e.target.checked)}
+            style={{ whiteSpace: "nowrap" }}
+          >
+            拖动排序
+          </Checkbox>
+        </Flex>
+      </div>
       {/* 导入导出单独一行且左对齐：和上面的编辑控件挤在一行时，1440 宽会把最后一颗按钮挤到下一行落单。 */}
       <Flex align="center" gap="small" wrap="wrap">
         <MappingUploader setImportResult={setImportResult} />

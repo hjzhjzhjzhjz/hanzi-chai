@@ -210,10 +210,13 @@ export const AdjustableElementGroup = ({
   element,
   value,
   displayMode,
+  /** 左上角的来源标记：2 = 引用首码（只借一段码位），卡片形态下显示成小角标。 */
+  标记,
 }: {
   element: 元素;
   value: 强类型非归并安排;
   displayMode?: boolean;
+  标记?: string;
 }) => {
   const 决策图 = useAtomValueUnwrapped(决策图原子);
   const affiliates = 决策图.获取被归并元素(element);
@@ -238,14 +241,67 @@ export const AdjustableElementGroup = ({
    *  displayMode 是拆分、图示页复用的紧凑形态，仍走原来的单行。 */
   const 卡片 = !displayMode;
 
+  /** 归并子的点击行为：点开它自己的决策编辑，和主根一致。 */
+  const 归并子 = (from: 元素, to: 元素, 小: boolean) => (
+    <Popover
+      key={`${from.获取名称()}-${to.获取名称()}`}
+      title="编辑决策"
+      trigger="click"
+      open={openAffiliatePopover.get(from) ?? false}
+      onOpenChange={(open) =>
+        setOpenAffiliatePopover(
+          new Map([...openAffiliatePopover, [from, open]]),
+        )
+      }
+      content={
+        <ElementDetail
+          element={from}
+          onClose={() =>
+            setOpenAffiliatePopover(
+              new Map([...openAffiliatePopover, [from, false]]),
+            )
+          }
+        />
+      }
+    >
+      <ElementLabelWrapper
+        $shouldHighlight={from === currentElement}
+        className={
+          小
+            ? "py-0.5! text-[12px] leading-none text-[#4b5158]"
+            : "text-[0.85em]"
+        }
+      >
+        {/* 拆分/图示页还是原来的内联形态，那里保留 3 上标 */}
+        {!displayMode && !小 && <sup title="整体归并">3</sup>}
+        <ElementDisplay
+          key={from.获取名称()}
+          hideTypeNames={displayMode}
+          element={from}
+          className={
+            !displayMode && isOptional(from) ? "text-[#9d9d9d]" : "text-black"
+          }
+        />
+      </ElementLabelWrapper>
+    </Popover>
+  );
+
   return (
     <div
       className={
         卡片
-          ? "flex h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f3f5f8] px-1.5 ring-1 ring-[#e9ecf1] ring-inset transition-colors hover:bg-[#e7f0ff] hover:ring-[#c3d8ff]"
+          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f3f5f8] px-1.5 py-1 ring-1 ring-[#e9ecf1] ring-inset transition-colors hover:bg-[#e7f0ff] hover:ring-[#c3d8ff]"
           : "flex"
       }
     >
+      {卡片 && 标记 && (
+        <span
+          title="引用首码：只借一段码位，其余码位是自己的"
+          className="absolute left-0.5 top-0.5 rounded bg-[#e5e9f0] px-1 text-[9px] leading-[12px] text-[#77808f]"
+        >
+          {标记}
+        </span>
+      )}
       <Flex align="center" gap={2} className={卡片 ? "text-[15px]" : undefined}>
         <Popover
           title="编辑决策"
@@ -275,46 +331,8 @@ export const AdjustableElementGroup = ({
             />
           </ElementLabelWrapper>
         </Popover>
-        {affiliates.map(({ from, to }) => (
-          <Popover
-            key={`${from.获取名称()}-${to.获取名称()}`}
-            title="编辑决策"
-            trigger="click"
-            open={openAffiliatePopover.get(from) ?? false}
-            onOpenChange={(open) =>
-              setOpenAffiliatePopover(
-                new Map([...openAffiliatePopover, [from, open]]),
-              )
-            }
-            content={
-              <ElementDetail
-                element={from}
-                onClose={() =>
-                  setOpenAffiliatePopover(
-                    new Map([...openAffiliatePopover, [from, false]]),
-                  )
-                }
-              />
-            }
-          >
-            <ElementLabelWrapper
-              $shouldHighlight={from === currentElement}
-              className={`text-[0.85em] ${卡片 ? "py-0.5!" : ""}`}
-            >
-              {!displayMode && <sup title="整体归并">3</sup>}
-              <ElementDisplay
-                key={from.获取名称()}
-                hideTypeNames={displayMode}
-                element={from}
-                className={
-                  !displayMode && isOptional(from)
-                    ? "text-[#9d9d9d]"
-                    : "text-black"
-                }
-              />
-            </ElementLabelWrapper>
-          </Popover>
-        ))}
+        {/* displayMode 下没有卡片，归并子只能跟在主根后面 */}
+        {!卡片 && affiliates.map(({ from, to }) => 归并子(from, to, false))}
         {
           /* 第二码及之后的编码：缩一号、调灰、等宽，跟字根拉开层次。
            原来编码和字根同号同色贴在一起，一行几十个字根时「高𠄎𠄎」读不出边界。
@@ -330,9 +348,11 @@ export const AdjustableElementGroup = ({
           )
         }
       </Flex>
-      {/* 码位固定占一行：有没有第二码的卡片一样高，横向才排得齐 */}
+      {/* 码位固定占一行：有没有第二码的卡片一样高，横向才排得齐。
+          归并子跟码位同一行、同样小一号——它们不占键位，和码位一样属于附注，
+          既不该跟主根抢上面那行，也不值得为它多开一行（多开一行整表高 50%）。 */}
       {卡片 && (
-        <span className="mt-px flex h-3 items-center font-mono text-[10.5px] leading-none tracking-tight text-[#6b6b6b]">
+        <span className="mt-px flex h-3 items-center gap-1 font-mono text-[10.5px] leading-none tracking-tight text-[#6b6b6b]">
           {rest.length > 0 ? (
             typeof rest === "string" ? (
               rest
@@ -341,6 +361,18 @@ export const AdjustableElementGroup = ({
             )
           ) : (
             <span className="text-transparent">·</span>
+          )}
+          {affiliates.length > 0 && (
+            <>
+              <span className="h-2 w-px shrink-0 bg-[#d5dae2]" />
+              <span
+                title="整体归并：完全并入主根，不占键位"
+                className="shrink-0 rounded bg-[#e5e9f0] px-1 font-sans text-[9px] leading-[12px] text-[#77808f]"
+              >
+                3
+              </span>
+              {affiliates.map(({ from, to }) => 归并子(from, to, true))}
+            </>
           )}
         </span>
       )}
@@ -745,10 +777,16 @@ function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
       className={`relative rounded ${isOver ? "outline outline-2 outline-blue-400" : ""}`}
     >
       {簇.map(({ 元素, 安排 }, i) => {
-        const 内容 = <AdjustableElementGroup element={元素} value={安排} />;
+        const 内容 = (
+          <AdjustableElementGroup
+            element={元素}
+            value={安排}
+            // 引用首码的标记进了卡片角标，不再是一个悬在卡片外面的上标
+            标记={typeof 安排[0] !== "string" ? "2" : undefined}
+          />
+        );
         return (
           <Flex key={元素.获取名称()} align="center">
-            {typeof 安排[0] !== "string" && <sup title="引用首码">2</sup>}
             {/* 只给首键那一颗挂拖拽：归并子跟父走，单独拖它会拆散归并关系 */}
             {i === 0 && 可拖 ? <可拖标签 目标={目标}>{内容}</可拖标签> : 内容}
           </Flex>

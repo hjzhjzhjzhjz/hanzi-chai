@@ -1,5 +1,5 @@
 import DeleteOutlined from "@ant-design/icons/DeleteOutlined";
-import MenuOutlined from "@ant-design/icons/MenuOutlined";
+import MoreOutlined from "@ant-design/icons/MoreOutlined";
 import {
   type CollisionDetection,
   closestCenter,
@@ -234,87 +234,117 @@ export const AdjustableElementGroup = ({
     Map<元素, boolean>
   >(new Map());
 
+  /** 映射区里每个字根是一张卡片：上面字形、下面码位，边界靠底色而不是靠猜间距。
+   *  displayMode 是拆分、图示页复用的紧凑形态，仍走原来的单行。 */
+  const 卡片 = !displayMode;
+
   return (
-    <Flex align="center">
-      <Popover
-        title="编辑决策"
-        trigger="click"
-        open={openPopover}
-        onOpenChange={setOpenPopover}
-        content={
-          <ElementDetail
-            element={element}
-            onClose={() => setOpenPopover(false)}
-          />
-        }
-      >
-        <ElementLabelWrapper $shouldHighlight={element === currentElement}>
-          <ElementDisplay
-            element={element}
-            hideTypeNames={displayMode}
-            className={
-              !displayMode && isOptional(element)
-                ? "text-[#9d9d9d]"
-                : "text-black"
-            }
-            style={displayMode ? undefined : 透视样式(element)}
-          />
-        </ElementLabelWrapper>
-      </Popover>
-      {affiliates.map(({ from, to }) => (
+    <div
+      className={
+        卡片
+          ? "flex h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f3f5f8] px-1.5 ring-1 ring-[#e9ecf1] ring-inset transition-colors hover:bg-[#e7f0ff] hover:ring-[#c3d8ff]"
+          : "flex"
+      }
+    >
+      <Flex align="center" gap={2} className={卡片 ? "text-[15px]" : undefined}>
         <Popover
-          key={`${from.获取名称()}-${to.获取名称()}`}
           title="编辑决策"
           trigger="click"
-          open={openAffiliatePopover.get(from) ?? false}
-          onOpenChange={(open) =>
-            setOpenAffiliatePopover(
-              new Map([...openAffiliatePopover, [from, open]]),
-            )
-          }
+          open={openPopover}
+          onOpenChange={setOpenPopover}
           content={
             <ElementDetail
-              element={from}
-              onClose={() =>
-                setOpenAffiliatePopover(
-                  new Map([...openAffiliatePopover, [from, false]]),
-                )
-              }
+              element={element}
+              onClose={() => setOpenPopover(false)}
             />
           }
         >
           <ElementLabelWrapper
-            $shouldHighlight={from === currentElement}
-            className="text-[0.85em]"
+            $shouldHighlight={element === currentElement}
+            className={卡片 ? "py-0.5!" : undefined}
           >
-            {!displayMode && <sup title="整体归并">3</sup>}
             <ElementDisplay
-              key={from.获取名称()}
+              element={element}
               hideTypeNames={displayMode}
-              element={from}
               className={
-                !displayMode && isOptional(from)
+                !displayMode && isOptional(element)
                   ? "text-[#9d9d9d]"
                   : "text-black"
               }
+              style={displayMode ? undefined : 透视样式(element)}
             />
           </ElementLabelWrapper>
         </Popover>
-      ))}
-      {
-        /* 第二码及之后的编码：缩一号、调灰、等宽，跟字根拉开层次。
-           原来编码和字根同号同色贴在一起，一行几十个时「高𠄎𠄎」读不出边界。 */ rest.length >
-          0 && (
-          <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#6b6b6b] tracking-tight">
-            {typeof rest === "string"
-              ? rest
-              : rest.map((x, i) => {
-                  return <CodePositionDisplay key={i} element={x} />;
-                })}
-          </span>
-        )
-      }
-    </Flex>
+        {affiliates.map(({ from, to }) => (
+          <Popover
+            key={`${from.获取名称()}-${to.获取名称()}`}
+            title="编辑决策"
+            trigger="click"
+            open={openAffiliatePopover.get(from) ?? false}
+            onOpenChange={(open) =>
+              setOpenAffiliatePopover(
+                new Map([...openAffiliatePopover, [from, open]]),
+              )
+            }
+            content={
+              <ElementDetail
+                element={from}
+                onClose={() =>
+                  setOpenAffiliatePopover(
+                    new Map([...openAffiliatePopover, [from, false]]),
+                  )
+                }
+              />
+            }
+          >
+            <ElementLabelWrapper
+              $shouldHighlight={from === currentElement}
+              className={`text-[0.85em] ${卡片 ? "py-0.5!" : ""}`}
+            >
+              {!displayMode && <sup title="整体归并">3</sup>}
+              <ElementDisplay
+                key={from.获取名称()}
+                hideTypeNames={displayMode}
+                element={from}
+                className={
+                  !displayMode && isOptional(from)
+                    ? "text-[#9d9d9d]"
+                    : "text-black"
+                }
+              />
+            </ElementLabelWrapper>
+          </Popover>
+        ))}
+        {
+          /* 第二码及之后的编码：缩一号、调灰、等宽，跟字根拉开层次。
+           原来编码和字根同号同色贴在一起，一行几十个字根时「高𠄎𠄎」读不出边界。
+           卡片形态下码位单独占一行，这里就不再内联。 */
+          !卡片 && rest.length > 0 && (
+            <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#6b6b6b] tracking-tight">
+              {typeof rest === "string"
+                ? rest
+                : rest.map((x, i) => {
+                    return <CodePositionDisplay key={i} element={x} />;
+                  })}
+            </span>
+          )
+        }
+      </Flex>
+      {/* 码位固定占一行：有没有第二码的卡片一样高，横向才排得齐 */}
+      {卡片 && (
+        <span className="mt-px flex h-3 items-center font-mono text-[10.5px] leading-none tracking-tight text-[#6b6b6b]">
+          {rest.length > 0 ? (
+            typeof rest === "string" ? (
+              rest
+            ) : (
+              rest.map((x, i) => <CodePositionDisplay key={i} element={x} />)
+            )
+          ) : (
+            <span className="text-transparent">·</span>
+          )}
+        </span>
+      )}
+    </div>
   );
 };
 
@@ -542,6 +572,23 @@ const MappingHeader = () => {
             键盘映射
           </Typography.Title>
           <SelectionInsightMenu />
+          {/* 导入导出是一次性操作，原来单占一整行 32px；收进菜单把高度还给列表 */}
+          <div className="flex-1" />
+          <Popover
+            trigger="click"
+            placement="bottomRight"
+            content={
+              <Flex vertical gap="small" className="w-40">
+                <MappingUploader setImportResult={setImportResult} />
+                <MappingExporter />
+                <PUAExporter />
+              </Flex>
+            }
+          >
+            <Button icon={<MoreOutlined />} aria-label="导入导出">
+              导入导出
+            </Button>
+          </Popover>
         </Flex>
         <Flex align="center" gap="small" wrap="wrap">
           <span className="text-[#666]">编码类型</span>
@@ -600,12 +647,6 @@ const MappingHeader = () => {
           </Checkbox>
         </Flex>
       </div>
-      {/* 导入导出单独一行且左对齐：和上面的编辑控件挤在一行时，1440 宽会把最后一颗按钮挤到下一行落单。 */}
-      <Flex align="center" gap="small" wrap="wrap">
-        <MappingUploader setImportResult={setImportResult} />
-        <MappingExporter />
-        <PUAExporter />
-      </Flex>
       <LegacyPUAUpdater />
       {importResult && <ImportResultAlert {...importResult} />}
     </>
@@ -682,7 +723,7 @@ function 可拖标签({
   return (
     <span
       ref={setNodeRef}
-      className="inline-flex touch-none"
+      className="inline-flex touch-none cursor-grab active:cursor-grabbing"
       {...attributes}
       {...listeners}
     >
@@ -692,7 +733,6 @@ function 可拖标签({
 }
 
 function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
-  const 显示手柄 = useAtomValue(拖动手柄原子);
   const 目标 = { 键: symbol, 根: 簇名(簇) };
   const { setNodeRef, isOver } = useDroppable({ id: 拖动ID(目标), data: 目标 });
   const 可拖 = 可搬运(簇[0]!);
@@ -700,14 +740,10 @@ function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
     <Flex
       ref={setNodeRef}
       align="center"
-      gap={4}
-      className={`rounded px-0.5 ${isOver ? "outline outline-blue-400" : "hover:bg-[#e8f0fe]"}`}
+      gap={1}
+      data-根簇=""
+      className={`relative rounded ${isOver ? "outline outline-2 outline-blue-400" : ""}`}
     >
-      {可拖 && 显示手柄 && (
-        <拖动手柄 目标={目标} 标签={`拖动 ${目标.根}`}>
-          <MenuOutlined />
-        </拖动手柄>
-      )}
       {簇.map(({ 元素, 安排 }, i) => {
         const 内容 = <AdjustableElementGroup element={元素} value={安排} />;
         return (
@@ -745,37 +781,45 @@ const MappingRow = memo(
         ref={setNodeRef}
         align="stretch"
         data-映射行={symbol}
-        className={`border-t border-[#e5e5e5] min-h-9 hover:bg-[#eef4ff]! ${
+        className={`group border-t border-[#e5e5e5] min-h-11 hover:bg-[#eef4ff]! ${
           isOver ? "bg-blue-50" : zebra ? "bg-[#fafafa]" : ""
         }`}
       >
-        {/* 键名单独占一列并贴左边界：行与行的首字根因此对得齐，扫读时不会左右漂。 */}
+        {/* 键名单独占一列并贴左边界：行与行的首字根因此对得齐，扫读时不会左右漂。
+            键名给了浅底圆角块、字号提到 15px——原来 13px 的字形对着右边二十来个字根，
+            分量完全不匹配，扫读时眼睛抓不住行。 */}
         <Flex
           align="center"
-          gap={2}
-          className="w-14 shrink-0 border-r border-[#f0f0f0] pr-1"
+          gap={1}
+          className="w-16 shrink-0 border-r border-[#f0f0f0] pr-1 pl-0.5"
         >
-          <Button
-            shape="circle"
-            size="small"
-            type="text"
-            danger
-            disabled={clusters.length > 0}
-            onClick={() =>
-              setAlphabet([...alphabet].filter((x) => x !== symbol).join(""))
-            }
-            icon={<DeleteOutlined />}
-          />
+          {/* 只有空键才可能删（有字根时按钮本来就是禁用态），干脆不渲染：
+              一行一颗常驻红点，二十几行就是一排噪声。 */}
+          {clusters.length === 0 && (
+            <Button
+              shape="circle"
+              size="small"
+              type="text"
+              danger
+              onClick={() =>
+                setAlphabet([...alphabet].filter((x) => x !== symbol).join(""))
+              }
+              icon={<DeleteOutlined />}
+              aria-label={`删除键 ${symbol}`}
+            />
+          )}
           <拖动手柄 目标={目标} 标签={`对换 ${symbol} 行`} 只显示={!显示手柄}>
-            <span className="font-mono text-[13px]">{symbol}</span>
+            <span className="rounded bg-[#eef2fb] px-1 py-0.5 font-mono text-[15px] font-semibold leading-none text-[#2f4f7f]">
+              {symbol}
+            </span>
           </拖动手柄>
         </Flex>
         {/* 列间距比行内间距大一号：一行里几十个「字根+编码」靠这条缝分组，
             不用再靠数字符形状去猜哪儿是一个字根。 */}
         <Flex
-          align="center"
+          align="flex-start"
           wrap="wrap"
-          className="flex-1 gap-x-3 gap-y-0.5 py-1 pl-2"
+          className="flex-1 content-start gap-x-2 gap-y-1 px-2 py-1.5"
         >
           {clusters.map((簇) => (
             <字根簇 key={簇名(簇)} symbol={symbol} 簇={簇} />

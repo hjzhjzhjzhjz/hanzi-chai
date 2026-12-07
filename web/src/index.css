@@ -24,6 +24,31 @@
   font-display: swap;
   unicode-range: U+20000-323AF;
 }
+/* 上元宋体只有 400 一档，正文加粗会走浏览器合成（笔画糊、字面撑大）。
+   500 以上改用更纱黑体 Sarasa Gothic SC 的对应字重，仍挂同一个 family 名，
+   这样 font-weight: 600 的文字自动落到真·黑体，400 的正文仍是宋体——
+   宋体正文 + 黑体标题的排法，和纸面上一致。
+   两份文件都按 GB2312 全字集 + 拉丁 + 标点裁过，各约 0.96MB；生僻字仍回落到 400。 */
+@font-face {
+  font-family: "上元宋体";
+  src: url("./assets/fonts/sarasa-gothic-sc-semibold.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+2F800-2FA1F, U+0000-00FF,
+    U+2000-206F, U+3000-303F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "上元宋体";
+  src: url("./assets/fonts/sarasa-gothic-sc-bold.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+2F800-2FA1F, U+0000-00FF,
+    U+2000-206F, U+3000-303F, U+FF00-FFEF;
+}
 @font-face {
   font-family: "上元宋体 异体字卷";
   src: url("./assets/fonts/shangyuan-song-ivs.woff2") format("woff2");

@@ -363,16 +363,15 @@ export const AdjustableElementGroup = ({
             <span className="text-transparent">·</span>
           )}
           {affiliates.length > 0 && (
-            <>
-              <span className="h-2 w-px shrink-0 bg-[#d5dae2]" />
-              <span
-                title="整体归并：完全并入主根，不占键位"
-                className="shrink-0 rounded bg-[#e5e9f0] px-1 font-sans text-[9px] leading-[12px] text-[#77808f]"
-              >
-                3
-              </span>
+            /* 竖线后面的就是归并子：位置本身已经说明「并入主根、不占键位」，
+               不必每个卡片再挂一个 3 角标。说明挪到整组的悬停提示里。 */
+            <span
+              className="flex items-center gap-1"
+              title="竖线后是整体归并的别名：并入主根，不占键位"
+            >
+              <span className="h-2 w-px shrink-0 bg-[#c9cfd8]" />
               {affiliates.map(({ from, to }) => 归并子(from, to, true))}
-            </>
+            </span>
           )}
         </span>
       )}

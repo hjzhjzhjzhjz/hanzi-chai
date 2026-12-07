@@ -31,3 +31,4 @@ data/
 .env
 .dev.vars
 output/
+src/__example_contract__.ts

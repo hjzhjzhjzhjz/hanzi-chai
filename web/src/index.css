@@ -49,6 +49,17 @@
     U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+2F800-2FA1F, U+0000-00FF,
     U+2000-206F, U+3000-303F, U+FF00-FFEF;
 }
+/* Yuniversus：414 个部件字形，码位全在私用区 U+F400–F8E4。
+   它不含任何拉丁字母或汉字，所以只当 PUA 的兜底——stacks 里排在
+   上元宋体之后，只有宋体没有的私用区码位才会落到它身上。 */
+@font-face {
+  font-family: "Yuniversus";
+  src: url("./assets/fonts/yuniversus.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+F400-F8E4;
+}
 @font-face {
   font-family: "上元宋体 异体字卷";
   src: url("./assets/fonts/shangyuan-song-ivs.woff2") format("woff2");
@@ -64,8 +75,8 @@
   body {
     margin: 0;
     font-family:
-      "上元宋体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+      "上元宋体", "Yuniversus", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   }
   html,
   body,

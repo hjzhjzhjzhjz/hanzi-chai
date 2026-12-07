@@ -338,7 +338,7 @@ export const AdjustableElementGroup = ({
            原来编码和字根同号同色贴在一起，一行几十个字根时「高𠄎𠄎」读不出边界。
            卡片形态下码位单独占一行，这里就不再内联。 */
           !卡片 && rest.length > 0 && (
-            <span className="flex items-baseline pl-1 font-mono text-[0.78em] leading-none text-[#6b6b6b] tracking-tight">
+            <span className="flex items-baseline pl-1 text-[0.78em] leading-none text-[#6b6b6b] tracking-tight">
               {typeof rest === "string"
                 ? rest
                 : rest.map((x, i) => {
@@ -352,7 +352,7 @@ export const AdjustableElementGroup = ({
           归并子跟码位同一行、同样小一号——它们不占键位，和码位一样属于附注，
           既不该跟主根抢上面那行，也不值得为它多开一行（多开一行整表高 50%）。 */}
       {卡片 && (
-        <span className="mt-px flex h-3 items-center justify-center gap-1 font-mono text-[10.5px] leading-none tracking-tight text-[#6d7787]">
+        <span className="mt-px flex h-3 items-center justify-center gap-1 text-[10.5px] leading-none tracking-tight text-[#6d7787]">
           {rest.length > 0 ? (
             typeof rest === "string" ? (
               rest
@@ -846,7 +846,7 @@ const MappingRow = memo(
             />
           )}
           <拖动手柄 目标={目标} 标签={`对换 ${symbol} 行`} 只显示={!显示手柄}>
-            <span className="rounded bg-[#eef2fb] px-1 py-0.5 font-mono text-[15px] font-semibold leading-none text-[#2f4f7f]">
+            <span className="rounded bg-[#eef2fb] px-1 py-0.5 text-[15px] leading-none text-[#25457a]">
               {symbol}
             </span>
           </拖动手柄>

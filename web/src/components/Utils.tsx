@@ -210,8 +210,11 @@ const 字体画不出 = (文本: string): boolean => {
 };
 
 /**
- * 私用区字符一定没有对应字体，直接画第一个字形；
- * 其余字符先用文字显示，只有本机字体画不出来（显示成方框）时才退回字形。
+ * 先用文字显示，字体画不出来（显示成方框）时才退回字形。
+ * 私用区原来一律直接画字形——那时私用区确实没有字体；现在栈里挂了
+ * Yuniversus（U+F400–F8E4 的部件字形），这些码位能直接画出字来，
+ * 用字体比用图形清晰、能缩放、能选中，所以让覆盖情况统一决定：
+ * 画得出就用字，画不出再退回字形。
  */
 export const CharacterDisplay = ({
   character,
@@ -222,8 +225,7 @@ export const CharacterDisplay = ({
   const 字库 = useAtomValue(字库原子);
   const 图形 = 字库.查询字符的字形(character)?.[0]?.图形盒子;
   const 名称 = character.获取名称();
-  const 用字形 =
-    图形 !== undefined && (character.是私用区() || 字体画不出(名称));
+  const 用字形 = 图形 !== undefined && 字体画不出(名称);
   if (!用字形) {
     return (
       <span {...rest} className={`whitespace-nowrap ${rest.className ?? ""}`}>

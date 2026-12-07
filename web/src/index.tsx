@@ -10,7 +10,9 @@ import AutoRoute from "~react-pages";
 import ErrorResult from "./components/Error";
 import { useHashRouter } from "./utils";
 import { 提示挂载 } from "./提示";
-import "jotai-devtools/styles.css";
+/* 原来这里 import 了 jotai-devtools/styles.css，但 <DevTools /> 早已注释掉；
+   那个样式表把 Inter 四个字重、JetBrains Mono 三个字重 base64 内嵌进来，
+   让 index.css 从 130KB 涨到 1MB，每页白下 0.9MB。真要开 DevTools 时再把这行加回来。 */
 import "./index.css";
 
 const idpath = AutoRoute.find((v) => v.path === ":id");

@@ -376,7 +376,7 @@ export const AdjustableElementGroup = ({
               className="flex items-center gap-1"
               title="竖线后是整体归并的别名：并入主根，不占键位"
             >
-              <span className="h-2.5 w-px shrink-0 bg-[#b9c4d4]" />
+              <span className="h-[10px] w-px shrink-0 bg-[#b9c4d4]" />
               {affiliates.map(({ from, to }) => 归并子(from, to, true))}
             </span>
           )}

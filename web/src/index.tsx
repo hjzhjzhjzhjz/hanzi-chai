@@ -33,6 +33,10 @@ createRoot(document.getElementById("root")!).render(
         // 宋体笔形割裂。码位、键名也用同一套宋体，不再切等宽。
         fontFamily:
           '"上元宋体", "Yuniversus", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif',
+        // 字重分三层：正文 400（宋体）、表头与小标题 500（更纱黑体 UI Regular）、
+        // 面板大标题 600（UI SemiBold，在 index.css 里对 h1–h3 单独压住）。
+        // antd 默认的 fontWeightStrong 是 600，会把表头抬到和小标题同重，层级糊掉。
+        fontWeightStrong: 500,
       },
       components: {
         Layout: {

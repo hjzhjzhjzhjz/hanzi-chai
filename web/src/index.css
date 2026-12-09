@@ -81,6 +81,15 @@
   font-display: swap;
 }
 
+/* 字重三层：正文 400（宋体）、表头与小标题 500（antd fontWeightStrong）、
+   面板大标题 600。antd 的 h1–h3 走 fontWeightStrong，这里把大标题单独提回 600，
+   让「元素数量 / 键盘映射 / 决策空间」这类标题仍站得住。 */
+h1.ant-typography,
+h2.ant-typography,
+h3.ant-typography {
+  font-weight: 600;
+}
+
 @layer base {
   html {
     font-size: 14px;

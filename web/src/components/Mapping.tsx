@@ -479,16 +479,80 @@ const MappingUploader = ({
   );
 };
 
+/**
+ * 导出时第一列该写什么。
+ *
+ * 卡片上元素是画出来的：字符写字，部件和复合体画 SVG。可导出的是纯文本，
+ * 这两类原来只能写内部编号（字形-f0107），拿去用的人根本不知道是哪个字形。
+ * 所以先按字库反查「共用这个字形的字」，查不到再退到字形自带的名字（春字头、
+ * 鼠字底这类），都没有才保留编号。
+ */
+const 是私用区字符 = (文本: string): boolean => {
+  const 码位列表 = [...文本];
+  if (码位列表.length !== 1) return false;
+  const 码位 = 码位列表[0]!.codePointAt(0)!;
+  return (
+    (码位 >= 0xe000 && 码位 <= 0xf8ff) ||
+    (码位 >= 0xf0000 && 码位 <= 0xffffd) ||
+    (码位 >= 0x100000 && 码位 <= 0x10fffd)
+  );
+};
+
+const 取导出文本 = (
+  元素: 元素,
+  反查: () => Map<string, string>,
+): string => {
+  const 编号 = 元素.获取名称();
+  /* 普通字符、拼音元素、笔画、结构符本来就写得出字，直接用；剩下带编号的
+     （部件、复合体、以及建模为私用区的字形）才需要找它的字。 */
+  if (!编号.startsWith("字形-")) {
+    return 元素 instanceof 字符
+      ? String.fromCodePoint(元素.toNumber())
+      : 编号;
+  }
+  const 反向 = 反查().get(编号);
+  if (反向 !== undefined && !是私用区字符(反向)) return 反向;
+  const 名字 = (元素 as { name?: string }).name;
+  if (名字 && !是私用区字符(名字)) return 名字;
+  return 编号;
+};
+
 const MappingExporter = () => {
   const flatMapping = useAtomValueUnwrapped(强类型线性化决策原子);
+  const 字库 = useAtomValue(字库原子);
   return (
     <Button
-      onClick={() =>
+      onClick={() => {
+        /* 反查表按需构建：只记导出里真正用到的编号，凑齐就停，125k 个字不用扫完 */
+        let 表: Map<string, string> | undefined;
+        const 反查 = () => {
+          if (表) return 表;
+          表 = new Map<string, string>();
+          const 待查 = new Map<number, string>();
+          for (const k of flatMapping.keys()) {
+            const 编号 = k.获取名称();
+            if (编号.startsWith("字形-")) {
+              待查.set(Number.parseInt(编号.slice(3), 16), 编号);
+            }
+          }
+          for (const [码位, 数据] of 字库) {
+            if (待查.size === 0) break;
+            if (码位 >= 0xe000 && 码位 <= 0xf8ff) continue;
+            if (码位 >= 0xf0000 && 码位 <= 0xffffd) continue;
+            for (const { id } of 数据.final_glyphs ?? []) {
+              const 编号 = 待查.get(id);
+              if (编号 === undefined) continue;
+              待查.delete(id);
+              表.set(编号, String.fromCodePoint(码位));
+            }
+          }
+          return 表;
+        };
         exportTSV(
-          [...flatMapping].map(([k, v]) => [k.获取名称(), v]),
+          [...flatMapping].map(([k, v]) => [取导出文本(k, 反查), v]),
           "键盘映射.txt",
-        )
-      }
+        );
+      }}
     >
       导出键盘映射
     </Button>

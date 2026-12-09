@@ -294,6 +294,13 @@ export const AdjustableElementGroup = ({
           : "flex"
       }
     >
+      {/* 主根与码位之间的极淡分隔：绝对定位不占高度，12.5px 归并子也不会被这条线压到顶 */}
+      {卡片 && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-1.5 bottom-[17px] h-px bg-[#eef1f6]"
+        />
+      )}
       {卡片 && 标记 && (
         <span
           title="引用首码：只借一段码位，其余码位是自己的"
@@ -369,7 +376,7 @@ export const AdjustableElementGroup = ({
               className="flex items-center gap-1"
               title="竖线后是整体归并的别名：并入主根，不占键位"
             >
-              <span className="h-2 w-px shrink-0 bg-[#ccd4e0]" />
+              <span className="h-2.5 w-px shrink-0 bg-[#b9c4d4]" />
               {affiliates.map(({ from, to }) => 归并子(from, to, true))}
             </span>
           )}

@@ -268,7 +268,7 @@ export const AdjustableElementGroup = ({
         $shouldHighlight={from === currentElement}
         className={
           小
-            ? "py-0.5! text-[12px] leading-none text-[#6b7686]"
+            ? "py-0.5! text-[12.5px] leading-none text-[#4f5b6b]"
             : "text-[0.85em]"
         }
       >
@@ -290,7 +290,7 @@ export const AdjustableElementGroup = ({
     <div
       className={
         卡片
-          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f4f6fa] px-1.5 py-1 ring-1 ring-[#eceff5] ring-inset transition-[background-color,box-shadow,border-color] hover:bg-[#eaf1ff] hover:shadow-[0_1px_3px_rgba(35,66,120,0.10)] hover:ring-[#c9dcff]"
+          ? "relative flex min-h-[34px] min-w-11 flex-col items-center justify-center rounded-md bg-[#f7f9fc] px-1.5 py-1 ring-1 ring-[#e6eaf2] ring-inset transition-[background-color,box-shadow,border-color] hover:bg-[#eaf1ff] hover:shadow-[0_1px_3px_rgba(35,66,120,0.10)] hover:ring-[#c9dcff]"
           : "flex"
       }
     >
@@ -352,7 +352,7 @@ export const AdjustableElementGroup = ({
           归并子跟码位同一行、同样小一号——它们不占键位，和码位一样属于附注，
           既不该跟主根抢上面那行，也不值得为它多开一行（多开一行整表高 50%）。 */}
       {卡片 && (
-        <span className="mt-px flex h-3 items-center justify-center gap-1 text-[10.5px] leading-none tracking-tight text-[#6d7787]">
+        <span className="mt-px flex h-3 items-center justify-center gap-1 text-[11.5px] leading-none text-[#59677a]">
           {rest.length > 0 ? (
             typeof rest === "string" ? (
               rest

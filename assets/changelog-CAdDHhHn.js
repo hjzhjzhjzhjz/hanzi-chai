@@ -1,0 +1,52 @@
+import{n as e}from"./react-B54yNWMS.js";var t=e();function n(e){let n={h2:`h2`,li:`li`,ol:`ol`,p:`p`,...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h2,{children:`v0.3.0`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`引入「决策空间」功能系统描述元素的可行安排方式，取代原有的「约束」和「正则化」`}),`
+`,(0,t.jsx)(n.li,{children:`在 libchai 中实现了自定义决策类型及相关算法`}),`
+`,(0,t.jsx)(n.li,{children:`引入「可选字根」和「动态拆分」功能，不过目前只能导出为 YAML 然后使用定制算法来处理`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.2.6`}),`
+`,(0,t.jsx)(n.p,{children:`修复了若干 libchai 统计和生成编码时的问题，添加了示例方案「龙码（双拼部分）」「星空键道」「天码」`}),`
+`,(0,t.jsx)(n.h2,{children:`v0.2.3`}),`
+`,(0,t.jsx)(n.p,{children:`修复了若干前端和后端不一致导致的问题
+注意：若在 v0.2.0 之前添加过 PUA 字形（即 0xF000 ~ 0xF8FF 区域），需要将方案文件导出，将其中的 "gb2312: false" 替换为 "gb2312: 0" ，否则有可能会有后端识别的问题。对已有的 Unicode 码位自定义字形不受影响。`}),`
+`,(0,t.jsx)(n.h2,{children:`v0.2.0`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`将二次分词和多音字处理功能移动到前端，导出的元素序列表中第三列从多音字占比改为频率（需要配合 v0.2.0 的命令行程序才能使用）`}),`
+`,(0,t.jsx)(n.li,{children:`重构 libchai，使其可以被作为依赖安装到其他 Rust 项目中，用户可以方便地定制算法。提供了 libchai-smdc 作为四码定长类方案的示例（见置顶公告）`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.15`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`元素图示渲染功能，字根的渲染质量已经初步可用`}),`
+`,(0,t.jsx)(n.li,{children:`元素界面的元素数量统计`}),`
+`,(0,t.jsx)(n.li,{children:`加入「拼接部件」这一字形类别，方便自定义字形数据`}),`
+`,(0,t.jsx)(n.li,{children:`根据分部标准重新整理了数据库，大大提高了分部的一致性`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.14`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`优化算法速度，相比 0.1.13 提高 4 倍，相比 0.1.7 提高 2 倍（米十五笔基准）`}),`
+`,(0,t.jsx)(n.li,{children:`由于算法限制，暂时移除了词间当量的计算，待后面加回来
+注意：由于算法内部更改较多，可能存在部分指标计算不准确的现象，欢迎测试反馈`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.13`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`支持加载三键、四键当量模型`}),`
+`,(0,t.jsx)(n.li,{children:`支持差指法的分级数量统计`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.12`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`所有计算操作自动化，减少人机交互`}),`
+`,(0,t.jsx)(n.li,{children:`在编码页面实时计算基本的测评数据`}),`
+`,(0,t.jsx)(n.li,{children:`增加码表层面的统计功能（序列表层面的为「统计一」，码表层面的为「统计二」）`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.11`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`修复 libchai 不支持固定键位的 bug`}),`
+`,(0,t.jsx)(n.li,{children:`修复 libchai 在网页上计算 7 码以上方案的溢出问题`}),`
+`,(0,t.jsx)(n.li,{children:`增强了序列表层面的分析功能`}),`
+`,(0,t.jsx)(n.li,{children:`用户体验优化`}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{children:`v0.1.10`}),`
+`,(0,t.jsxs)(n.ol,{children:[`
+`,(0,t.jsx)(n.li,{children:`支持设置词间速度当量和差指法的权重`}),`
+`,(0,t.jsx)(n.li,{children:`支持自定义字音`}),`
+`]})]})}function r(e={}){let{wrapper:r}=e.components||{};return r?(0,t.jsx)(r,{...e,children:(0,t.jsx)(n,{...e})}):n(e)}export{r as default};

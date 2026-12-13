@@ -2379,11 +2379,11 @@ function 智能选根面板() {
           收尾();
           // 同一份材料下所有规则挖出的榜完全相同：worker 只算一次、只回传一次，
           // 这里按签名共享同一个数组，避免每条规则各存一份带字列表的大表。
-          if (data.结果 && data.签名) 挖结果池.current.set(data.签名, data.结果);
-          const 挖结果 =
-            (data.结果 ??
-              (data.签名 ? 挖结果池.current.get(data.签名) : undefined) ??
-              null) as 挖掘结果项[] | null;
+          if (data.结果 && data.签名)
+            挖结果池.current.set(data.签名, data.结果);
+          const 挖结果 = (data.结果 ??
+            (data.签名 ? 挖结果池.current.get(data.签名) : undefined) ??
+            null) as 挖掘结果项[] | null;
           更新挖掘(子键 as "复" | "叶", {
             进行中: false,
             阶段: "",
@@ -2396,7 +2396,8 @@ function 智能选根面板() {
           收尾();
           // 同一份基态下组/根榜对所有规则完全相同：worker 只算一次、只回传一次，
           // 这里按签名复用同一个对象，几百条规则挂在 state 上其实只占一份内存。
-          if (data.结果 && data.签名) 组结果池.current.set(data.签名, data.结果);
+          if (data.结果 && data.签名)
+            组结果池.current.set(data.签名, data.结果);
           const 组结果 =
             data.结果 ??
             (data.签名 ? 组结果池.current.get(data.签名) : undefined) ??

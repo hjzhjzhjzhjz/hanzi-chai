@@ -7,23 +7,20 @@ import { Button, Dropdown, Flex } from "antd";
 import {
   type IDVariable,
   type OperatorVariable,
-  格式化字形ID,
-  type 字符,
   type 字形拼写运算,
+  type 字符,
+  格式化字形ID,
   type 模式,
 } from "hanzi-chai";
 import { useAtom, useAtomValue } from "jotai";
 import { type ReactNode, useRef } from "react";
-import { 字形拼写运算列表原子, 字形字符映射原子 } from "~/atoms";
+import { 字形字符映射原子, 字形拼写运算列表原子 } from "~/atoms";
 import GlyphSelect from "./GlyphSelect";
 import OperatorSelect from "./OperatorSelect";
 import ProFormListMovable from "./ProFormListMovable";
 import { CharacterDisplay, MinusButton, PlusButton } from "./Utils";
 
-function serialize(
-  模式: 模式,
-  映射: Map<number, Set<字符>>,
-): ReactNode {
+function serialize(模式: 模式, 映射: Map<number, Set<字符>>): ReactNode {
   if (typeof 模式 === "number") {
     const 字符 = 映射.get(模式)?.values().next().value;
     return 字符 ? (
@@ -53,14 +50,20 @@ const 示例列表: 字形拼写运算[] = [
   {
     from: {
       operator: "⿰",
-      references: [946, { operator: "⿱", references: [1393, { variable: 1 }] }],
+      references: [
+        946,
+        { operator: "⿱", references: [1393, { variable: 1 }] },
+      ],
     },
     to: { operator: "⿸", references: [304508, { variable: 1 }] },
   },
   {
     from: {
       operator: "⿰",
-      references: [33038, { operator: "⿱", references: [308, { variable: 1 }] }],
+      references: [
+        33038,
+        { operator: "⿱", references: [308, { variable: 1 }] },
+      ],
     },
     to: { operator: "⿸", references: [286981, { variable: 1 }] },
   },

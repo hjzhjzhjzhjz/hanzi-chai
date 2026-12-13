@@ -23,9 +23,9 @@ import {
   type 字根元素,
   字符字形过滤器,
   格式化字形ID,
+  笔画,
   获取注册表,
   type 过滤器参数,
-  笔画,
   部件,
   部件字根,
   默认分类器,
@@ -160,7 +160,8 @@ const AnalysisResults = ({ filter }: { filter: 过滤器参数 }) => {
   const 是必要字根 = (e: 字根元素 | 字根) => {
     const 元素 = e instanceof 部件字根 ? e.元素 : e;
     return (
-      决策.get(元素) && (决策空间.get(元素) ?? []).every((x) => x.value !== null)
+      决策.get(元素) &&
+      (决策空间.get(元素) ?? []).every((x) => x.value !== null)
     );
   };
   const 部件分析内容: (NonNullable<CollapseProps["items"]>[number] & {

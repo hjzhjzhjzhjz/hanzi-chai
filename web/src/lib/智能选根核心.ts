@@ -484,8 +484,7 @@ export function 挖掘切片候选(
         if (同根.length < 2) continue;
         同根.sort(
           (a, b) =>
-            根优先度(a.名, 频率表) - 根优先度(b.名, 频率表) ||
-            b.次数 - a.次数,
+            根优先度(a.名, 频率表) - 根优先度(b.名, 频率表) || b.次数 - a.次数,
         );
         for (const x of 同根.slice(1)) {
           if (强制独立.has(x.名)) continue;

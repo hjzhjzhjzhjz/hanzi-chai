@@ -498,17 +498,12 @@ const 是私用区字符 = (文本: string): boolean => {
   );
 };
 
-const 取导出文本 = (
-  元素: 元素,
-  反查: () => Map<string, string>,
-): string => {
+const 取导出文本 = (元素: 元素, 反查: () => Map<string, string>): string => {
   const 编号 = 元素.获取名称();
   /* 普通字符、拼音元素、笔画、结构符本来就写得出字，直接用；剩下带编号的
      （部件、复合体、以及建模为私用区的字形）才需要找它的字。 */
   if (!编号.startsWith("字形-")) {
-    return 元素 instanceof 字符
-      ? String.fromCodePoint(元素.toNumber())
-      : 编号;
+    return 元素 instanceof 字符 ? String.fromCodePoint(元素.toNumber()) : 编号;
   }
   const 反向 = 反查().get(编号);
   if (反向 !== undefined && !是私用区字符(反向)) return 反向;

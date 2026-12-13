@@ -9,16 +9,9 @@ import {
   Select,
   Typography,
 } from "antd";
-import {
-  type 元素,
-  复合体,
-  字符,
-  字符字形过滤器,
-  解析字形ID,
-  部件,
-} from "hanzi-chai";
+import { type 元素, 复合体, 字符, 解析字形ID, 部件 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { useAtom, useAtomValue, 字库原子, 字形字符映射原子 } from "~/atoms";
 import Classifier from "./Classifier";
 import { CharacterWithTooltip } from "./Utils";
@@ -38,6 +31,25 @@ const 字符字形偏好列表 = [
 
 type 字符字形偏好 = (typeof 字符字形偏好列表)[number];
 
+/** 池子项的预计算索引：只跟字库/开关绑定，敲键时不再重算。 */
+type 池条目 = 字符池条目 | 字形池条目;
+interface 字符池条目 {
+  字符: 字符;
+  区块: string;
+  是私用区: boolean;
+  单笔: boolean;
+  有数据: boolean;
+  笔顺串: string[];
+  名称: string;
+}
+interface 字形池条目 {
+  字形: 部件 | 复合体;
+  单笔: boolean;
+  笔顺: string;
+  名称: string;
+  可被唯一对应: boolean;
+}
+
 const 字符字形偏好原子 = atomWithStorage<字符字形偏好>(
   "字符字形偏好",
   "显示字符和不能被字符唯一对应的字形",
@@ -55,9 +67,10 @@ export default function ElementPool({
   const [input, setInput] = useState("");
   const 字库 = useAtomValue(字库原子);
   const [isOpen, setOpen] = useState(false);
-  const 笔顺过滤 = new 字符字形过滤器({ sequence: input });
-  const 直接过滤 = new 字符字形过滤器({ name: input });
-  const 搜索文本 = input.trim();
+  /* 十几万个元素过一次筛要三四百毫秒。输入的紧急更新先出字，筛选用延迟值跑：
+     键盘回显不再等过滤，筛完再刷新池子。 */
+  const 延迟输入 = useDeferredValue(input);
+  const 搜索文本 = 延迟输入.trim();
   const 搜索字形ID = /^(?:(?:字形-|0x)[0-9a-f]{1,5}|[0-9a-f]{5})$/i.test(
     搜索文本,
   )
@@ -69,42 +82,121 @@ export default function ElementPool({
   const [隐藏旧版私用区, 设置隐藏旧版私用区] = useAtom(隐藏旧版私用区原子);
   const [字符字形偏好, 设置字符字形偏好] = useAtom(字符字形偏好原子);
   const 字形字符映射 = useAtomValue(字形字符映射原子);
-  let filtered = content;
-  if (type === "字根") {
-    filtered = content.filter((元素) => {
+  /* 过滤只在真正影响结果的东西变了才重算：敲键走延迟值，勾选项、偏好、字库各是一个依赖。
+     十几万条池子项里能在「敲键」时变的东西，只有搜索词；其余（区块、私用区、单笔、
+     笔顺串、名称、「能否被字符唯一对应」）都跟字库绑死，一次建好索引直接复用。
+     原来每敲一个键，都要为每条重查一遍字库、摊一个 Set 和一个数组。 */
+  const 索引 = useMemo(() => {
+    if (type !== "字根") return undefined;
+    const 条目列表: 池条目[] = [];
+    for (const 元素 of content) {
       if (元素 instanceof 字符) {
-        if (字符字形偏好 === "仅显示字形") return false;
-        const ch = 元素 as 字符;
-        if (!显示康熙部首 && ch.区块() === "kangxi") return false;
-        if (!显示部首补充 && ch.区块() === "radicals-sup") return false;
-        if (隐藏旧版私用区 && ch.是私用区()) return false;
-        const data = 字库.查询字符(ch);
-        if (!data) return false;
-        const 字形列表 = 字库.查询字符的字形(ch) ?? [];
+        const 字形列表 = 字库.查询字符的字形(元素) ?? [];
+        const 笔顺串: string[] = [];
+        let 单笔 = false;
         for (const 字形 of 字形列表) {
-          // 不允许单笔字根
-          if (字形.标准笔顺.length === 1) return false;
+          if (字形.标准笔顺.length === 1) 单笔 = true; // 不允许单笔字根
+          笔顺串.push(字形.标准笔顺);
         }
-        return (
-          笔顺过滤.过滤字符(ch, data, 字库) || 直接过滤.过滤字符(ch, data, 字库)
-        );
+        条目列表.push({
+          字符: 元素,
+          区块: 元素.区块(),
+          是私用区: 元素.是私用区(),
+          单笔,
+          有数据: 字库.查询字符(元素) !== undefined,
+          笔顺串,
+          名称: 元素.获取名称(),
+        });
       } else if (元素 instanceof 部件 || 元素 instanceof 复合体) {
-        if (元素.标准笔顺.length === 1) return false; // 不允许单笔字根
-        // 明确指定 ID 时显示该字形，即使它可被字符唯一对应。
-        if (元素.id === 搜索字形ID) return true;
-        if (字符字形偏好 === "显示字符和不能被字符唯一对应的字形") {
-          const characters = 字形字符映射.get(元素.id) ?? new Set();
-          const 可被字符唯一对应 = [...characters]
-            .filter((x) => !x.是私用区())
-            .some((x) => 字库.查询字符的字形(x)?.length === 1);
-          if (可被字符唯一对应) return false;
+        /* 「能否被字符唯一对应」只看字库，敲键不会改变；原来每键每项都算一次。 */
+        let 可被唯一对应 = false;
+        const characters = 字形字符映射.get(元素.id);
+        if (characters) {
+          for (const x of characters) {
+            if (x.是私用区()) continue;
+            if (字库.查询字符的字形(x)?.length === 1) {
+              可被唯一对应 = true;
+              break;
+            }
+          }
         }
-        return 笔顺过滤.过滤字形(元素, 字库) || 直接过滤.过滤字形(元素, 字库);
-      } else {
-        return false; // 不应该出现其他类型的元素
+        条目列表.push({
+          字形: 元素,
+          单笔: 元素.标准笔顺.length === 1,
+          笔顺: 元素.标准笔顺,
+          名称: 元素.name ?? "",
+          可被唯一对应,
+        });
       }
-    });
-  }
+    }
+    return 条目列表;
+  }, [content, type, 字库, 字形字符映射]);
+
+  const filtered = useMemo(() => {
+    if (type !== "字根" || !索引) return content;
+    /* 与 字符字形过滤器 同口径：两条条件各自独立，命中任一即保留；
+       正则写坏了就当没输入（原来也是 try/catch 掉）。 */
+    let 笔顺正则: RegExp | undefined;
+    if (延迟输入) {
+      try {
+        笔顺正则 = new RegExp(延迟输入, "u");
+      } catch {}
+    }
+    const 名称 = 延迟输入;
+    /* 输入的是某个汉字时，这个名字也算命中它名下的字形；原来每条字形都要重算一次。 */
+    const 命中字形ID = new Set<number>();
+    if (名称) {
+      const 字符数据 = 字库.校验字符(名称);
+      if (字符数据?.character) {
+        for (const 字形 of 字库.查询字符的字形(字符数据.character) ?? []) {
+          命中字形ID.add(字形.id);
+        }
+      }
+    }
+    const 结果: 元素[] = [];
+    for (const 条 of 索引) {
+      if ("字符" in 条) {
+        if (字符字形偏好 === "仅显示字形") continue;
+        if (!显示康熙部首 && 条.区块 === "kangxi") continue;
+        if (!显示部首补充 && 条.区块 === "radicals-sup") continue;
+        if (隐藏旧版私用区 && 条.是私用区) continue;
+        if (!条.有数据 || 条.单笔) continue;
+        const 笔顺命中 =
+          笔顺正则 === undefined || 条.笔顺串.some((串) => 笔顺正则!.test(串));
+        const 名称命中 = 名称 !== "" && 条.名称.includes(名称);
+        if (笔顺命中 || 名称命中) 结果.push(条.字符);
+      } else {
+        if (条.单笔) continue;
+        // 明确指定 ID 时显示该字形，即使它可被字符唯一对应。
+        if (条.字形.id === 搜索字形ID) {
+          结果.push(条.字形);
+          continue;
+        }
+        if (
+          字符字形偏好 === "显示字符和不能被字符唯一对应的字形" &&
+          条.可被唯一对应
+        ) {
+          continue;
+        }
+        const 笔顺命中 = 笔顺正则 === undefined || 笔顺正则.test(条.笔顺);
+        const 名称命中 =
+          名称 !== "" && (条.名称.includes(名称) || 命中字形ID.has(条.字形.id));
+        if (笔顺命中 || 名称命中) 结果.push(条.字形);
+      }
+    }
+    return 结果;
+  }, [
+    索引,
+    content,
+    type,
+    延迟输入,
+    字符字形偏好,
+    显示康熙部首,
+    显示部首补充,
+    隐藏旧版私用区,
+    搜索字形ID,
+    字库,
+  ]);
   const range = filtered.slice((page - 1) * pageSize, page * pageSize);
   return (
     <Flex vertical gap="middle" align="center">

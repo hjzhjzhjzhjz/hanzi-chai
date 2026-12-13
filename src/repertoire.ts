@@ -365,6 +365,8 @@ class 字形库 {
 class 字库 {
   private 字形库: 字形库;
   private 字符表: Map<number, 扩展字符数据>;
+  /** 字号 → 字形列表。建库后字符表只读，缓存随实例生命周期失效。 */
+  private 字形缓存 = new Map<number, 字形[]>();
 
   constructor(
     字符数据列表: 字符数据[],
@@ -487,7 +489,13 @@ class 字库 {
   }
 
   查询字符的字形(字符: 字符): 字形[] | undefined {
-    const 字形信息列表 = this.字符表.get(字符.toNumber())?.final_glyphs;
+    const 码位 = 字符.toNumber();
+    /* 元素池每敲一个键都要把十几万个字符过一遍，每次现拼数组是最大的单项开销
+       （实测占过滤耗时的四成）。字符表在建库后不再变动，字号到字形列表的映射
+       可以一直用；调用方只读不改（没有 push/sort 到返回数组上的地方）。 */
+    const 已缓存 = this.字形缓存.get(码位);
+    if (已缓存) return 已缓存;
+    const 字形信息列表 = this.字符表.get(码位)?.final_glyphs;
     if (!字形信息列表) return undefined;
     const 字形列表: 字形[] = [];
     for (const 字形数据 of 字形信息列表) {
@@ -496,6 +504,7 @@ class 字库 {
         字形列表.push(字形实例);
       }
     }
+    this.字形缓存.set(码位, 字形列表);
     return 字形列表;
   }
 

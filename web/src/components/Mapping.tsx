@@ -610,12 +610,14 @@ const MappingHTMLExporter = () => {
           const 名称 = 取导出文本(k, () => 反查);
           const 盒子 = 取盒子(k);
           let 图形: string;
+          let 是笔画图 = false;
           let 注 = "";
           if (k instanceof 字符 && !k.是私用区() && 是基本区(k)) {
             /* 基本区的字写字最清楚；扩展区和私用区没人保证打开者装了字体，一律画图。 */
             图形 = `<span class="t">${转义HTML(名称)}</span>`;
           } else if (盒子) {
             图形 = 字形SVG(盒子);
+            是笔画图 = true;
           } else {
             图形 = `<span class="t">${转义HTML(名称)}</span>`;
           }
@@ -633,7 +635,7 @@ const MappingHTMLExporter = () => {
             注 = 名称.replace(/^字形-[0-9a-f]+的?/, "");
           }
           const 键 = [...码][0] ?? "·";
-          const 格 = `<figure class="c" title="${转义HTML(名称)} ${转义HTML(码)}">${图形}<b>${转义HTML(码) || "·"}</b>${注 ? `<i>${转义HTML(注)}</i>` : ""}</figure>`;
+          const 格 = `<figure class="c${是笔画图 ? " p" : ""}" title="${转义HTML(名称)} ${转义HTML(码)}${是笔画图 ? "（笔画合成）" : ""}">${图形}<b>${转义HTML(码) || "·"}</b>${注 ? `<i>${转义HTML(注)}</i>` : ""}</figure>`;
           const 组 = 分组.get(键);
           if (组) 组.push(格);
           else 分组.set(键, [格]);
@@ -661,6 +663,10 @@ h2{font-size:14px;margin:20px 0 8px;color:#41506b;border-bottom:1px solid #eef1f
 h2 small{color:#8a94a6;font-weight:400;margin-left:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
 .c{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:3px 2px;border-radius:6px;background:#f7f9fc;box-shadow:inset 0 0 0 1px #e6eaf2}
+.c.p{position:relative;background:#f4f8ff;box-shadow:inset 0 0 0 1px #dbe5f5}
+/* 笔画合成图的记号：右上角一枚「画」小标。图上没有任何字符信息可以核对，
+   这一枚标就是告诉读者「这是拼出来的形状，不是字库里的字」。 */
+.c.p::after{content:"画";position:absolute;top:1px;right:2px;font-size:8.5px;line-height:1;color:#6a83ae;background:#e6eefc;border-radius:2px;padding:1px 1.5px}
 .c svg{display:block;color:#111}
 .c .t{font-size:20px;line-height:30px;height:30px}
 .c b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;font-weight:400;color:#59677a;line-height:1.3}
@@ -669,7 +675,7 @@ h2 small{color:#8a94a6;font-weight:400;margin-left:6px}
 </style></head><body>
 <h1>${转义HTML(标题)}</h1>
 <div class="meta">共 ${flatMapping.size} 条 · 生成于 ${日期}</div>
-<div class="note">每个格子上是字形、下面是码。私用区字符（${私用区数} 条）与「字形-」编号（${编号数} 条）在普通字体里画不出来，这里直接嵌了笔画合成图；其余是字体本身画得出的字。</div>
+<div class="note">每个格子上是字形、下面是码。<b>右上角带「画」的格子是笔画合成图</b>：私用区字符（${私用区数} 条）、「字形-」编号（${编号数} 条）以及基本区外的扩展字，普通字体画不出来，这里改用字库里现成的笔画拼合。没有标的格子是字体直接写出来的字。</div>
 ${正文}
 </body></html>`;
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });

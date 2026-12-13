@@ -31,6 +31,9 @@ import {
 import {
   type 元素,
   可打印字符列表,
+  type 图形盒子,
+  type 字库,
+  type 字形,
   字符,
   type 强类型安排描述,
   type 强类型广义安排,
@@ -39,6 +42,7 @@ import {
   拼音元素,
   是强类型归并,
   是部件,
+  生成笔画路径,
   读取表格,
   默认分类器,
 } from "hanzi-chai";
@@ -54,6 +58,7 @@ import {
   useSetAtom,
   全部合法元素原子,
   决策图原子,
+  基本信息原子,
   字库原子,
   字根显示顺序原子,
   字母表原子,
@@ -498,6 +503,12 @@ const 是私用区字符 = (文本: string): boolean => {
   );
 };
 
+/** 基本区 U+4E00–U+9FFF：这些字随便哪台机器都画得出；扩展 A/B 与私用区不保证。 */
+const 是基本区 = (字符: 字符) => {
+  const 码位 = 字符.toNumber();
+  return 码位 >= 0x4e00 && 码位 <= 0x9fff;
+};
+
 const 取导出文本 = (元素: 元素, 反查: () => Map<string, string>): string => {
   const 编号 = 元素.获取名称();
   /* 普通字符、拼音元素、笔画、结构符本来就写得出字，直接用；剩下带编号的
@@ -518,31 +529,7 @@ const MappingExporter = () => {
   return (
     <Button
       onClick={() => {
-        /* 反查表按需构建：只记导出里真正用到的编号，凑齐就停，125k 个字不用扫完 */
-        let 表: Map<string, string> | undefined;
-        const 反查 = () => {
-          if (表) return 表;
-          表 = new Map<string, string>();
-          const 待查 = new Map<number, string>();
-          for (const k of flatMapping.keys()) {
-            const 编号 = k.获取名称();
-            if (编号.startsWith("字形-")) {
-              待查.set(Number.parseInt(编号.slice(3), 16), 编号);
-            }
-          }
-          for (const [码位, 数据] of 字库) {
-            if (待查.size === 0) break;
-            if (码位 >= 0xe000 && 码位 <= 0xf8ff) continue;
-            if (码位 >= 0xf0000 && 码位 <= 0xffffd) continue;
-            for (const { id } of 数据.final_glyphs ?? []) {
-              const 编号 = 待查.get(id);
-              if (编号 === undefined) continue;
-              待查.delete(id);
-              表.set(编号, String.fromCodePoint(码位));
-            }
-          }
-          return 表;
-        };
+        const 反查 = () => 构建反查表([...flatMapping.keys()], 字库);
         exportTSV(
           [...flatMapping].map(([k, v]) => [取导出文本(k, 反查), v]),
           "键盘映射.txt",
@@ -550,6 +537,151 @@ const MappingExporter = () => {
       }}
     >
       导出键盘映射
+    </Button>
+  );
+};
+
+/** 反查表按需构建：只记导出里真正用到的编号，凑齐就停，125k 个字不用扫完。 */
+const 构建反查表 = (码表: 元素[], 字库: 字库): Map<string, string> => {
+  const 表 = new Map<string, string>();
+  const 待查 = new Map<number, string>();
+  for (const k of 码表) {
+    const 编号 = k.获取名称();
+    if (编号.startsWith("字形-")) {
+      待查.set(Number.parseInt(编号.slice(3), 16), 编号);
+    }
+  }
+  for (const [码位, 数据] of 字库) {
+    if (待查.size === 0) break;
+    if (码位 >= 0xe000 && 码位 <= 0xf8ff) continue;
+    if (码位 >= 0xf0000 && 码位 <= 0xffffd) continue;
+    for (const { id } of 数据.final_glyphs ?? []) {
+      const 编号 = 待查.get(id);
+      if (编号 === undefined) continue;
+      待查.delete(id);
+      表.set(编号, String.fromCodePoint(码位));
+    }
+  }
+  return 表;
+};
+
+const 转义HTML = (文本: string) =>
+  文本
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+/** 一个字形的内联 SVG：和 GlyphView 同一套笔画路径与视窗，只是吐字符串。 */
+const 字形SVG = (盒子: 图形盒子, 尺寸 = 30) => {
+  const { strokeWidth, viewBox } = 盒子.确定笔画粗细和视窗(false);
+  const 路径 = 生成笔画路径(盒子.获取笔画列表());
+  return `<svg viewBox="${viewBox}" width="${尺寸}" height="${尺寸}"><g fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="square">${路径
+    .map((d) => `<path d="${d}"/>`)
+    .join("")}</g></svg>`;
+};
+
+/**
+ * 可读版码表。屏幕上的映射区本来就是可读的：字符写字，部件和复合体画笔画图。
+ * 但「导出键盘映射」是纯文本，私用区码点和「字形-f0107」这类编号一落进 txt
+ * 就又变回方框与黑话。所以另出这份 HTML：同一份映射、同一个顺序，画不出来的
+ * 那些直接嵌笔画 SVG，打印、贴文档、发给人都不会丢字。
+ */
+const MappingHTMLExporter = () => {
+  const flatMapping = useAtomValueUnwrapped(强类型线性化决策原子);
+  const 字库 = useAtomValue(字库原子);
+  const 基本信息 = useAtomValue(基本信息原子);
+  const 取盒子 = (元素: 元素) => {
+    if (元素 instanceof 字符) {
+      return 字库.查询字符的字形(元素)?.[0]?.图形盒子;
+    }
+    /* 只有部件和复合体带笔画盒子；拼音、笔画、结构符这类本来就能写成字。 */
+    return "图形盒子" in 元素 ? (元素 as 字形).图形盒子 : undefined;
+  };
+  return (
+    <Button
+      onClick={() => {
+        const 反查 = 构建反查表([...flatMapping.keys()], 字库);
+        let 私用区数 = 0;
+        let 编号数 = 0;
+        const 分组 = new Map<string, string[]>();
+        for (const [k, v] of flatMapping) {
+          const 码 = typeof v === "string" ? v : "";
+          const 名称 = 取导出文本(k, () => 反查);
+          const 盒子 = 取盒子(k);
+          let 图形: string;
+          let 注 = "";
+          if (k instanceof 字符 && !k.是私用区() && 是基本区(k)) {
+            /* 基本区的字写字最清楚；扩展区和私用区没人保证打开者装了字体，一律画图。 */
+            图形 = `<span class="t">${转义HTML(名称)}</span>`;
+          } else if (盒子) {
+            图形 = 字形SVG(盒子);
+          } else {
+            图形 = `<span class="t">${转义HTML(名称)}</span>`;
+          }
+          /* 「字形-56922的黑形」是字形自带的真名，只有纯十六进制的才算没名字的编号。 */
+          const 是纯编号 = /^字形-[0-9a-f]+$/.test(名称);
+          if (是纯编号) {
+            编号数++;
+            const 名字 = (k as { name?: string }).name;
+            注 = 名字 && !是私用区字符(名字) ? 名字 : "";
+          } else if (k instanceof 字符 && k.是私用区()) {
+            私用区数++;
+            注 = `U+${k.十六进制()}`;
+          } else if (!(k instanceof 字符)) {
+            /* 部件名前面带「字形-xxx的」只是生成时的前缀，小字里只留「黑形」这种有用的部分。 */
+            注 = 名称.replace(/^字形-[0-9a-f]+的?/, "");
+          }
+          const 键 = [...码][0] ?? "·";
+          const 格 = `<figure class="c" title="${转义HTML(名称)} ${转义HTML(码)}">${图形}<b>${转义HTML(码) || "·"}</b>${注 ? `<i>${转义HTML(注)}</i>` : ""}</figure>`;
+          const 组 = 分组.get(键);
+          if (组) 组.push(格);
+          else 分组.set(键, [格]);
+        }
+        const 信息 = 基本信息 as { name?: string; version?: string };
+        const 标题 =
+          `${信息.name ?? "方案"} ${信息.version ?? ""} 键盘映射`.trim();
+        const 日期 = new Date().toLocaleDateString("zh-CN");
+        const 正文 = [...分组]
+          .map(
+            ([键, 格们]) =>
+              `<h2>${转义HTML(键)}<small>${格们.length}</small></h2><div class="grid">${格们.join("")}</div>`,
+          )
+          .join("");
+        const html = `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${转义HTML(标题)}</title>
+<style>
+body{margin:24px;font:14px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#1f2733;background:#fff}
+h1{font-size:20px;margin:0 0 4px}
+.meta{color:#6b7688;font-size:12px;margin-bottom:14px}
+.note{background:#f7f9fc;border:1px solid #e6eaf2;border-radius:6px;padding:8px 10px;font-size:12px;color:#4f5b6b;margin-bottom:18px}
+h2{font-size:14px;margin:20px 0 8px;color:#41506b;border-bottom:1px solid #eef1f6;padding-bottom:4px}
+h2 small{color:#8a94a6;font-weight:400;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.c{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:3px 2px;border-radius:6px;background:#f7f9fc;box-shadow:inset 0 0 0 1px #e6eaf2}
+.c svg{display:block;color:#111}
+.c .t{font-size:20px;line-height:30px;height:30px}
+.c b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;font-weight:400;color:#59677a;line-height:1.3}
+.c i{font-style:normal;font-size:9px;color:#8a94a6;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media print{body{margin:8mm}.c{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body>
+<h1>${转义HTML(标题)}</h1>
+<div class="meta">共 ${flatMapping.size} 条 · 生成于 ${日期}</div>
+<div class="note">每个格子上是字形、下面是码。私用区字符（${私用区数} 条）与「字形-」编号（${编号数} 条）在普通字体里画不出来，这里直接嵌了笔画合成图；其余是字体本身画得出的字。</div>
+${正文}
+</body></html>`;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.download = "键盘映射-可读版.html";
+        const url = window.URL.createObjectURL(blob);
+        a.href = url;
+        a.click();
+        window.URL.revokeObjectURL(url);
+      }}
+    >
+      导出码表（可读版）
     </Button>
   );
 };
@@ -678,6 +810,7 @@ const MappingHeader = () => {
               <Flex vertical gap="small" className="w-40">
                 <MappingUploader setImportResult={setImportResult} />
                 <MappingExporter />
+                <MappingHTMLExporter />
                 <PUAExporter />
               </Flex>
             }

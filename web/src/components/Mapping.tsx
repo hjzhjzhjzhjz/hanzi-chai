@@ -835,9 +835,12 @@ function 可拖标签({
 }
 
 function 字根簇({ symbol, 簇 }: { symbol: string; 簇: 映射项[] }) {
+  // 上游给字根簇加了一个 MenuOutlined 手柄；这里卡片本身就是拖拽把手，
+  // 再加一颗按钮会多出 24px 把卡片挤歪，所以「拖动排序」只用来开关能不能拖。
+  const 显示手柄 = useAtomValue(拖动手柄原子);
   const 目标 = { 键: symbol, 根: 簇名(簇) };
   const { setNodeRef, isOver } = useDroppable({ id: 拖动ID(目标), data: 目标 });
-  const 可拖 = 可搬运(簇[0]!);
+  const 可拖 = 可搬运(簇[0]!) && 显示手柄;
   return (
     <Flex
       ref={setNodeRef}

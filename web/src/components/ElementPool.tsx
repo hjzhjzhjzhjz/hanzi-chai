@@ -9,7 +9,7 @@ import {
   Select,
   Typography,
 } from "antd";
-import { type 元素, 复合体, 字符, 解析字形ID, 部件 } from "hanzi-chai";
+import { type 元素, 复合体, 字符, 笔画, 解析字形ID, 部件 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
 import { useDeferredValue, useMemo, useState } from "react";
 import {
@@ -38,7 +38,7 @@ const 字符字形偏好列表 = [
 type 字符字形偏好 = (typeof 字符字形偏好列表)[number];
 
 /** 池子项的预计算索引：只跟字库/开关绑定，敲键时不再重算。 */
-type 池条目 = 字符池条目 | 字形池条目;
+type 池条目 = 字符池条目 | 字形池条目 | 笔画池条目;
 interface 字符池条目 {
   字符: 字符;
   区块: string;
@@ -48,6 +48,11 @@ interface 字符池条目 {
   /** 在方案 mapping 里占着键：单笔字根用它替代，像 1–6 这种没有字形数据的数字键也要留在池子里。 */
   是映射键: boolean;
   笔顺串: string[];
+  名称: string;
+}
+/** 单笔：1–6 这六个「笔画」元素，卡片上画那一笔的形状，不显示数字。 */
+interface 笔画池条目 {
+  笔画: 笔画;
   名称: string;
 }
 interface 字形池条目 {
@@ -124,6 +129,8 @@ export default function ElementPool({
           笔顺串,
           名称,
         });
+      } else if (元素 instanceof 笔画) {
+        条目列表.push({ 笔画: 元素, 名称: 元素.获取名称() });
       } else if (元素 instanceof 部件 || 元素 instanceof 复合体) {
         /* 「能否被字符唯一对应」只看字库，敲键不会改变；原来每键每项都算一次。 */
         let 可被唯一对应 = false;
@@ -172,6 +179,11 @@ export default function ElementPool({
     }
     const 结果: 元素[] = [];
     for (const 条 of 索引) {
+      if ("笔画" in 条) {
+        /* 单笔没有名字可搜，只按数字键或笔画名匹配；它们本来就该常驻池子。 */
+        if (名称 === "" || 条.名称.includes(名称)) 结果.push(条.笔画);
+        continue;
+      }
       if ("字符" in 条) {
         if (字符字形偏好 === "仅显示字形") continue;
         if (!显示康熙部首 && 条.区块 === "kangxi") continue;

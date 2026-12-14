@@ -140,6 +140,16 @@ export const DeleteButton = ({ onClick, disabled }: Click) => {
   );
 };
 
+/** 笔画类别 → 用来显示的笔画字。1 横、2 竖、3 撇、4 点、5 折（乙）、6 复杂折（竖提 ㇙）。 */
+const 单笔代表字: Record<string, string> = {
+  "1": "一",
+  "2": "丨",
+  "3": "丿",
+  "4": "丶",
+  "5": "乙",
+  "6": "㇙",
+};
+
 export const ElementDisplay = ({
   element,
   hideTypeNames,
@@ -152,7 +162,19 @@ export const ElementDisplay = ({
     const text = hideTypeNames ? element.元素 : element.获取名称();
     return <span {...rest}>{text}</span>;
   }
-  if (element instanceof 笔画 || element instanceof 二笔) {
+  if (element instanceof 笔画) {
+    /* 单笔在方案里用 1–6 表示，但画出来应该是那一笔本身：1 横、2 竖、3 撇、4 点、
+       5 折（乙）、6 复杂折（竖提）。取一个有单笔字形的字来渲染，缺字时自动走字形视图。 */
+    const 代表字 = 单笔代表字[element.获取名称()];
+    const 字符结果 = 代表字
+      ? 字符.从码位创建(代表字.codePointAt(0)!)
+      : undefined;
+    if (字符结果?.ok) {
+      return <CharacterDisplay {...rest} character={字符结果.value} />;
+    }
+    return <span {...rest}>{element.获取名称()}</span>;
+  }
+  if (element instanceof 二笔) {
     const name = element.获取名称();
     return <span {...rest}>{name}</span>;
   }
@@ -309,6 +331,10 @@ export const CharacterWithTooltip = ({
     title = element.是私用区()
       ? `${element.获取名称()} ${element.十六进制()}`
       : element.十六进制();
+  } else if (element instanceof 笔画) {
+    /* 池子里的单笔卡片：1–6 是方案内部的笔画编号，显示成那一笔的形状。 */
+    text = <ElementDisplay element={element} />;
+    title = `笔画 ${element.获取名称()}`;
   } else if (element instanceof 部件 || element instanceof 复合体) {
     text = (
       <span>

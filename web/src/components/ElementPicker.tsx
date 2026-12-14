@@ -1,6 +1,6 @@
 import QuestionCircleOutlined from "@ant-design/icons/QuestionCircleOutlined";
 import { Button, Cascader, Flex, Popover, Typography } from "antd";
-import { type 元素, 字符 } from "hanzi-chai";
+import { type 元素, 字符, 笔画 } from "hanzi-chai";
 import { sortBy } from "lodash-es";
 import { useMemo, useState } from "react";
 import {
@@ -83,16 +83,15 @@ export default function ElementPicker() {
   ]);
   const 字库 = useAtomValue(字库原子);
   const 配置 = useAtomValue(配置原子);
-  /* 1–6 是方案里给单笔留的键位，字符库却没有这几个数字（U+0031 查不到字形数据），
-     原来池子里既看不到单笔字根、也看不到这六个键。这里直接把 mapping 上的数字键
-     造成字符元素注入池子：单笔字根由 1–6 顶替，点选、拖拽、映射高亮都照常走。 */
-  const 数字键元素 = useMemo(
+  /* 1–6 是方案给单笔留的键位。它们是「笔画」元素，不是字符——字符库里根本没有 U+0031，
+     所以原来池子里既看不见单笔、也看不见这六个键。这里按 mapping 上的数字键把笔画元素
+     造出来注入池子：卡片上画的是那一笔的形状，点选、拖拽、映射高亮照常走。 */
+  const 单笔元素 = useMemo(
     () =>
       Object.keys(配置?.form?.mapping ?? {})
         .filter((k) => /^[1-9]$/.test(k))
         .sort()
-        .map((k) => 字符.从码位创建(k.codePointAt(0)!))
-        .flatMap((r) => (r.ok ? [r.value] : [])),
+        .map((k) => 笔画.创建(Number(k))),
     [配置],
   );
   const elements = useAtomValueUnwrapped(全部合法元素原子);
@@ -109,9 +108,11 @@ export default function ElementPicker() {
   let 当前元素列表: 元素[];
   if (一级类型 === "字形") {
     if (二级类型 === "字根") {
-      当前元素列表 = sortBy([...数字键元素, ...字符列表, ...字形列表], (e) => {
+      当前元素列表 = sortBy([...单笔元素, ...字符列表, ...字形列表], (e) => {
         if (e instanceof 字符) {
           return 字库.查询字符的字形(e)?.[0]?.标准笔顺.length ?? 0;
+        } else if (e instanceof 笔画) {
+          return 1;
         } else {
           return e.标准笔顺.length;
         }

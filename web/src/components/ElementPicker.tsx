@@ -2,7 +2,7 @@ import QuestionCircleOutlined from "@ant-design/icons/QuestionCircleOutlined";
 import { Button, Cascader, Flex, Popover, Typography } from "antd";
 import { type 元素, 字符 } from "hanzi-chai";
 import { sortBy } from "lodash-es";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   useAtomValue,
   useAtomValueUnwrapped,
@@ -10,6 +10,7 @@ import {
   全部合法元素原子,
   字库原子,
   拼写运算自定义原子,
+  配置原子,
 } from "~/atoms";
 import ElementAdder from "./ElementAdder";
 import ElementCounter from "./ElementCounter";
@@ -81,6 +82,19 @@ export default function ElementPicker() {
     "字根",
   ]);
   const 字库 = useAtomValue(字库原子);
+  const 配置 = useAtomValue(配置原子);
+  /* 1–6 是方案里给单笔留的键位，字符库却没有这几个数字（U+0031 查不到字形数据），
+     原来池子里既看不到单笔字根、也看不到这六个键。这里直接把 mapping 上的数字键
+     造成字符元素注入池子：单笔字根由 1–6 顶替，点选、拖拽、映射高亮都照常走。 */
+  const 数字键元素 = useMemo(
+    () =>
+      Object.keys(配置?.form?.mapping ?? {})
+        .filter((k) => /^[1-9]$/.test(k))
+        .sort()
+        .map((k) => 字符.从码位创建(k.codePointAt(0)!))
+        .flatMap((r) => (r.ok ? [r.value] : [])),
+    [配置],
+  );
   const elements = useAtomValueUnwrapped(全部合法元素原子);
   const {
     字符列表,
@@ -95,7 +109,7 @@ export default function ElementPicker() {
   let 当前元素列表: 元素[];
   if (一级类型 === "字形") {
     if (二级类型 === "字根") {
-      当前元素列表 = sortBy([...字符列表, ...字形列表], (e) => {
+      当前元素列表 = sortBy([...数字键元素, ...字符列表, ...字形列表], (e) => {
         if (e instanceof 字符) {
           return 字库.查询字符的字形(e)?.[0]?.标准笔顺.length ?? 0;
         } else {

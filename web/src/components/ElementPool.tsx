@@ -12,7 +12,13 @@ import {
 import { type 元素, 复合体, 字符, 解析字形ID, 部件 } from "hanzi-chai";
 import { atomWithStorage } from "jotai/utils";
 import { useDeferredValue, useMemo, useState } from "react";
-import { useAtom, useAtomValue, 字库原子, 字形字符映射原子 } from "~/atoms";
+import {
+  useAtom,
+  useAtomValue,
+  字库原子,
+  字形字符映射原子,
+  配置原子,
+} from "~/atoms";
 import Classifier from "./Classifier";
 import { CharacterWithTooltip } from "./Utils";
 
@@ -39,6 +45,8 @@ interface 字符池条目 {
   是私用区: boolean;
   单笔: boolean;
   有数据: boolean;
+  /** 在方案 mapping 里占着键：单笔字根用它替代，像 1–6 这种没有字形数据的数字键也要留在池子里。 */
+  是映射键: boolean;
   笔顺串: string[];
   名称: string;
 }
@@ -82,6 +90,13 @@ export default function ElementPool({
   const [隐藏旧版私用区, 设置隐藏旧版私用区] = useAtom(隐藏旧版私用区原子);
   const [字符字形偏好, 设置字符字形偏好] = useAtom(字符字形偏好原子);
   const 字形字符映射 = useAtomValue(字形字符映射原子);
+  const 配置 = useAtomValue(配置原子);
+  /* mapping 的键就是方案真正用到的元素。1–6（fi/us/gp/kd/yi/ei）是数字字符，字库里没有
+     字形数据，原来和单笔字根一起被过滤掉，键盘上那六个键在池子里根本没有对应的牌。 */
+  const 映射键集合 = useMemo(
+    () => new Set(Object.keys(配置?.form?.mapping ?? {})),
+    [配置],
+  );
   /* 过滤只在真正影响结果的东西变了才重算：敲键走延迟值，勾选项、偏好、字库各是一个依赖。
      十几万条池子项里能在「敲键」时变的东西，只有搜索词；其余（区块、私用区、单笔、
      笔顺串、名称、「能否被字符唯一对应」）都跟字库绑死，一次建好索引直接复用。
@@ -98,14 +113,16 @@ export default function ElementPool({
           if (字形.标准笔顺.length === 1) 单笔 = true; // 不允许单笔字根
           笔顺串.push(字形.标准笔顺);
         }
+        const 名称 = 元素.获取名称();
         条目列表.push({
           字符: 元素,
           区块: 元素.区块(),
           是私用区: 元素.是私用区(),
           单笔,
           有数据: 字库.查询字符(元素) !== undefined,
+          是映射键: 映射键集合.has(名称),
           笔顺串,
-          名称: 元素.获取名称(),
+          名称,
         });
       } else if (元素 instanceof 部件 || 元素 instanceof 复合体) {
         /* 「能否被字符唯一对应」只看字库，敲键不会改变；原来每键每项都算一次。 */
@@ -130,7 +147,7 @@ export default function ElementPool({
       }
     }
     return 条目列表;
-  }, [content, type, 字库, 字形字符映射]);
+  }, [content, type, 字库, 字形字符映射, 映射键集合]);
 
   const filtered = useMemo(() => {
     if (type !== "字根" || !索引) return content;
@@ -160,7 +177,10 @@ export default function ElementPool({
         if (!显示康熙部首 && 条.区块 === "kangxi") continue;
         if (!显示部首补充 && 条.区块 === "radicals-sup") continue;
         if (隐藏旧版私用区 && 条.是私用区) continue;
-        if (!条.有数据 || 条.单笔) continue;
+        /* 单笔字根不再进池子，由 mapping 上占键的 1–6 顶替；
+           占键的元素即使没有字形数据（数字键）也要留下。 */
+        if (条.单笔 && !条.是映射键) continue;
+        if (!条.有数据 && !条.是映射键) continue;
         const 笔顺命中 =
           笔顺正则 === undefined || 条.笔顺串.some((串) => 笔顺正则!.test(串));
         const 名称命中 = 名称 !== "" && 条.名称.includes(名称);

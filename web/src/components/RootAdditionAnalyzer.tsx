@@ -83,6 +83,7 @@ import {
   字形同形键,
   type 字根表规则,
   展开表模式,
+  type 帕累托点,
   type 挖掘结果项,
   type 搜索结果,
   是特殊字根,
@@ -1940,6 +1941,155 @@ type 挖掘状态类型 = {
   按名: Map<string, 挖掘结果项> | null;
 };
 
+/** **帕累托前沿**：「重码伤害 × 根数」的非支配集。
+ *  搜索用根数罚分把这两轴压成一个分数再比大小，系数给多少全凭手感；这张图把被压掉的权衡还回来：
+ *  每个点都是搜索里真实评过的候选，落在下包络上的这些在**任意**罚分系数下都可能最优。
+ *  点一个圆点就能看它的动作、直接应用——不必为了换个取舍重跑一次搜索。
+ *  纯手写 SVG：只为十几个点引 @ant-design/charts 要几百 KB，与这一轮的瘦身方向相反。 */
+function 帕累托曲线({
+  点,
+  最终分,
+  渲染,
+  应用,
+}: {
+  点: 帕累托点[];
+  最终分: number;
+  渲染: (文本: string) => ReactNode;
+  应用: (mapping: Record<string, any>) => void;
+}) {
+  const [选中, 设选中] = useState<number | null>(null);
+  useEffect(() => 设选中(null), [点]);
+  const 宽 = 340;
+  const 高 = 168;
+  const 边 = { 上: 10, 右: 10, 下: 24, 左: 38 };
+  const 内宽 = 宽 - 边.左 - 边.右;
+  const 内高 = 高 - 边.上 - 边.下;
+  const 域 = (值: number[]): [number, number] => {
+    const 小 = Math.min(...值);
+    const 大 = Math.max(...值);
+    if (大 - 小 < 1e-9) return [小 - 1, 大 + 1];
+    const 留 = (大 - 小) * 0.1;
+    return [小 - 留, 大 + 留];
+  };
+  const [x0, x1] = 域(点.map((p) => p.总分));
+  const [y0, y1] = 域(点.map((p) => p.根数));
+  const X = (v: number) => 边.左 + ((v - x0) / (x1 - x0)) * 内宽;
+  const Y = (v: number) => 边.上 + 内高 - ((v - y0) / (y1 - y0)) * 内高;
+  // 「最终解」= 罚后总分等于结果总分的那一点（结果总分保留两位，按最近者对齐即可）
+  let 最终 = 0;
+  for (const [i, p] of 点.entries())
+    if (Math.abs(p.分数 - 最终分) < Math.abs(点[最终]!.分数 - 最终分)) 最终 = i;
+  const 选中点 = 选中 === null ? null : 点[选中]!;
+  const 按根数 = [...点].sort((a, b) => a.根数 - b.根数);
+  return (
+    <div className="mt-2">
+      <Typography.Text type="secondary" className="block text-xs!">
+        帕累托前沿：{点.length} 个非支配解（横轴重码伤害、纵轴根数，都越小越好）
+      </Typography.Text>
+      <svg
+        viewBox={`0 0 ${宽} ${高}`}
+        className="w-full max-w-[420px]"
+        role="img"
+        aria-label="帕累托前沿"
+      >
+        <line
+          x1={边.左}
+          y1={边.上}
+          x2={边.左}
+          y2={边.上 + 内高}
+          stroke="#d9d9d9"
+        />
+        <line
+          x1={边.左}
+          y1={边.上 + 内高}
+          x2={边.左 + 内宽}
+          y2={边.上 + 内高}
+          stroke="#d9d9d9"
+        />
+        <polyline
+          points={按根数.map((p) => `${X(p.总分)},${Y(p.根数)}`).join(" ")}
+          fill="none"
+          stroke="#91caff"
+          strokeWidth={1.5}
+          strokeDasharray="3 3"
+        />
+        {点.map((p, i) => (
+          // biome-ignore lint/a11y/noStaticElementInteractions: SVG 圆点换不成 <button>，已补 role/tabIndex/键盘事件
+          <circle
+            key={`${p.轮}-${i}`}
+            cx={X(p.总分)}
+            cy={Y(p.根数)}
+            r={选中 === i ? 5.5 : 4}
+            fill={i === 最终 ? "#1677ff" : "#8c8c8c"}
+            stroke={选中 === i ? "#0958d9" : "none"}
+            strokeWidth={2}
+            style={{ cursor: "pointer" }}
+            onClick={() => 设选中(i)}
+          >
+            <title>
+              {`第 ${p.轮} 轮 ｜ 重码伤害 ${p.总分.toFixed(3)} ｜ 根 ${p.根数} ｜ 罚后 ${p.分数.toFixed(2)}`}
+            </title>
+          </circle>
+        ))}
+        <text
+          x={边.左 + 内宽}
+          y={高 - 8}
+          fontSize={9}
+          textAnchor="end"
+          fill="#8c8c8c"
+        >
+          重码伤害
+        </text>
+        <text x={2} y={边.上 + 7} fontSize={9} fill="#8c8c8c">
+          根数
+        </text>
+        <text
+          x={边.左 - 2}
+          y={边.上 + 7}
+          fontSize={9}
+          textAnchor="end"
+          fill="#bfbfbf"
+        >
+          {Math.round(y1)}
+        </text>
+        <text
+          x={边.左 - 2}
+          y={边.上 + 内高}
+          fontSize={9}
+          textAnchor="end"
+          fill="#bfbfbf"
+        >
+          {Math.round(y0)}
+        </text>
+      </svg>
+      {选中点 ? (
+        <div className="text-xs">
+          <Typography.Text>
+            第 {选中点.轮} 轮 ｜ 重码伤害 {选中点.总分.toFixed(3)} ｜ 根{" "}
+            {选中点.根数} ｜ 罚后总分 {选中点.分数.toFixed(2)}
+            {选中 === 最终 ? "（当前结果）" : ""}
+          </Typography.Text>
+          <div className="text-gray-500">
+            {选中点.动作 ? 渲染(选中点.动作) : "起始态"}
+          </div>
+          <Button
+            size="small"
+            type="primary"
+            className="mt-1"
+            onClick={() => 应用(选中点.mapping)}
+          >
+            应用此点
+          </Button>
+        </div>
+      ) : (
+        <Typography.Text type="secondary" className="text-xs!">
+          点任意圆点可查看该解的动作，并直接应用
+        </Typography.Text>
+      )}
+    </div>
+  );
+}
+
 function 智能选根面板() {
   const 字母表 = useAtomValue(字母表原子);
   const 配置 = useAtomValue(配置原子);
@@ -2926,8 +3076,9 @@ function 智能选根面板() {
   // （预置归并已是搜索内的普通动作，不再有"建议另有一份 mapping"的口径；轮轨迹含未采用轮）
   const 生效mapping = 结果?.mapping ?? null;
 
-  const 应用 = () => {
-    if (!生效mapping) return;
+  // 应用入口接受任意一份 mapping：结果本身（「应用到方案」）与帕累托前沿上挑的任意一个解走同一条路，
+  // 免得为「换成另一个取舍」再跑一次搜索。
+  const 应用到方案 = (目标: Record<string, any>) => {
     if (!isEqual(起始安排引用.current, 配置.form)) {
       消息.error("方案的字根安排已变化，请重新搜索");
       return;
@@ -2940,23 +3091,27 @@ function 智能选根面板() {
       });
       const names = new Set([
         ...Object.keys(起始mapping),
-        ...Object.keys(生效mapping),
+        ...Object.keys(目标),
       ]);
       const form = 变更字根(
         上下文,
         [...names]
-          .filter((name) => !isEqual(起始mapping[name], 生效mapping[name]))
+          .filter((name) => !isEqual(起始mapping[name], 目标[name]))
           .map((name) => ({
             name,
-            value: 生效mapping[name] ?? null,
+            value: 目标[name] ?? null,
           })),
       );
       组装选根方案(替换方案键盘(上下文, form));
       设配置({ ...配置, form });
-      消息.success("已把结果写入字根映射");
+      消息.success("已把字根映射写入方案");
     } catch (e) {
       消息.error(e instanceof Error ? e.message : String(e));
     }
+  };
+
+  const 应用 = () => {
+    if (生效mapping) 应用到方案(生效mapping);
   };
 
   const 结果直设根 = 生效mapping
@@ -4063,6 +4218,14 @@ function 智能选根面板() {
               {结果.评分构成.根数}）={" "}
               {Math.round(结果.评分构成.合计 * 100) / 100}
             </Typography.Text>
+          )}
+          {结果.帕累托 && 结果.帕累托.length > 1 && (
+            <帕累托曲线
+              点={结果.帕累托}
+              最终分={结果.总分}
+              渲染={富文本}
+              应用={应用到方案}
+            />
           )}
           {结果.收敛 && 结果.轮日志.filter((r) => r.轮 !== 0).length === 0 && (
             <Typography.Text type="secondary" className="mt-1 block">

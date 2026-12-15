@@ -1,6 +1,5 @@
 import { 编码评估 } from "hanzi-chai/evaluation";
 import init, { Web } from "libchai";
-import { 调试 } from "~/lib/日志";
 
 export interface WorkerInput {
   type: "sync" | "encode" | "evaluate" | "optimize";
@@ -32,94 +31,22 @@ export type WorkerOutput =
 
 await init();
 
-let currentPort: MessagePort | null = null;
-
-// 优化状态响应类型
-type OptimizationStatus =
-  | { status: "idle" }
-  | { status: "running"; message: any }
-  | { status: "completed"; final_message?: any }
-  | { status: "failed"; error: string };
-
-// 通过 SSE 监听优化进度
-async function updateStatus(onProgress?: (data: any) => void): Promise<any> {
-  return new Promise((resolve, reject) => {
-    const sseUrl = `/sse/status`;
-    let eventSource: EventSource;
-    try {
-      eventSource = new EventSource(sseUrl);
-
-      eventSource.onopen = () => {
-        调试("✅ SSE 已连接:", sseUrl);
-      };
-
-      eventSource.onmessage = (event) => {
-        try {
-          const response: OptimizationStatus = JSON.parse(event.data);
-          调试("📩 SSE 消息:", response);
-          switch (response.status) {
-            case "idle":
-              // 空闲状态，无需处理
-              break;
-            case "running":
-              onProgress?.(response.message);
-              break;
-            case "completed":
-              eventSource.close();
-              resolve(response.final_message);
-              break;
-            case "failed":
-              eventSource.close();
-              reject(new Error(response.error));
-              break;
-          }
-        } catch (error) {
-          console.error("❌ SSE 消息解析失败:", error);
-        }
-      };
-
-      eventSource.onerror = (event) => {
-        console.error("❌ SSE 连接错误:", event);
-      };
-    } catch (error) {
-      console.error("❌ SSE 连接失败:", error);
-    }
-  });
-}
-
+// 本 fork 只做纯静态部署：编码与优化全部走本地 wasm。
+// 原 CLIENT 模式经 /api 转发到本地进程并用 SSE 监听进度的路径已删除。
 self.onmessage = async (event: MessageEvent<WorkerInput>) => {
   const port = event.ports[0]!;
   const data = event.data.data;
-  currentPort = port; // 保存当前端口引用
   const webInterface = Web.new(port.postMessage.bind(port));
   let result: any;
   try {
     switch (event.data.type) {
       case "encode":
-        if (import.meta.env.MODE === "CLIENT") {
-          await apiCall("sync", data[0]);
-          result = await apiCall("encode", data[1]);
-        } else {
-          result = 编码评估(webInterface, data[0], data[1]);
-        }
+        result = 编码评估(webInterface, data[0], data[1]);
         port.postMessage({ type: "success", result });
         break;
       case "optimize":
-        if (import.meta.env.MODE === "CLIENT") {
-          // 同步配置
-          await apiCall("sync", data[0]);
-          // 启动优化
-          await apiCall("optimize", {});
-          // 发送进度消息到主线程
-          result = await updateStatus((progressData) => {
-            if (currentPort) {
-              currentPort.postMessage(progressData);
-            }
-          });
-        } else {
-          webInterface.sync(data[0]);
-          result = webInterface.optimize();
-        }
+        webInterface.sync(data[0]);
+        result = webInterface.optimize();
         port.postMessage({ type: "success", result });
         break;
     }
@@ -128,41 +55,5 @@ self.onmessage = async (event: MessageEvent<WorkerInput>) => {
     port.postMessage({ type: "error", error });
   } finally {
     webInterface.free();
-    currentPort = null; // 清理端口引用
   }
 };
-
-type ApiResponse = {
-  type: "success" | "error";
-  result: any;
-  error?: string;
-};
-
-async function apiCall(endpoint: any, data: any) {
-  // console.log(`📡 ${endpoint} 请求:`, data);
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 60000);
-  try {
-    const resp = await fetch(`/api/${endpoint}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-      signal: controller.signal,
-    });
-    const respData: ApiResponse = await resp.json();
-    // console.log(`✅ ${endpoint} 响应:`, respData);
-    if (respData.type === "success") {
-      return respData.result;
-    }
-    if (respData.type === "error") {
-      console.error(`❌ ${endpoint}:`, respData.error);
-      throw new Error(respData.error);
-    }
-    return {};
-  } catch (error) {
-    console.error(`❌ ${endpoint}:`, error);
-    throw error;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}

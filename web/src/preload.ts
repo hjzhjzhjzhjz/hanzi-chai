@@ -25,7 +25,10 @@ interface 预加载结果 {
 let _数据: 预加载结果 | null = null;
 
 async function 拉取资源(文件名: string): Promise<string> {
-  const 响应 = await fetch(getDataPath(文件名), { cache: "no-store" });
+  // no-cache：允许存储但每次用 ETag/Last-Modified 协商（未变则 304，零传输）。
+  // 不能用 no-store——那会让 24MB 的字形/字符/词典数据每次打开全部重下；
+  // 也不按版本号强缓存——数据路径是热更新设计，同版本重建后仍须拿到新数据。
+  const 响应 = await fetch(getDataPath(文件名), { cache: "no-cache" });
   if (!响应.ok)
     throw new Error(`获取资源失败: ${文件名}, 状态码: ${响应.status}`);
   return 响应.text();

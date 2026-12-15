@@ -45,11 +45,10 @@ bun run build:CLIENT
 使用 `vite-plugin-pages`（基于文件的路由）结合 `react-router` v7。主要路由：
 
 - `/` — 方案管理（列表、示例、上传）
-- `/admin` — 管理后台（字库数据的远程 CRUD）
-- `/algorithm` — 算法文档页
-- `/:id/` — 方案编辑器，包含子页面：`element`、`analysis`、`assembly`、`statistics`、`statistics2`、`optimization`、`diagram`、`debug`、`repertoire`
+- `/:id/` — 方案编辑器，包含子页面：`element`、`analysis`、`assembly`、`statistics2`、`optimization`、`diagram`、`debug`、`repertoire`
 - `/repertoire` — 字集浏览
-- `/equivalence` — 当量测试
+
+本 fork 已删除上游的 `/admin`（远程字库 CRUD）、`/algorithm`（算法文档）、`/equivalence`（当量测试）三页：纯静态部署下它们既无入口，又会在打开时向下游 `api.chaifen.app` 现拉 `characters.json`（8.5MB）与 `glyphs.json`（13MB）。需要时可从 Git 历史取回。原 `/statistics` 现只做一次重定向到 `statistics2`。
 
 路由模式由构建模式决定：`CF` 使用 Browser 路由，其他模式使用 Hash 路由（见 `src/utils.ts` 中的 `useHashRouter`）。
 
@@ -59,7 +58,7 @@ bun run build:CLIENT
 
 `hanzi-chai` 提供 TypeScript 字形分析和组装逻辑。`libchai`（Rust 编译的 WASM 库）除在 `src/utils.ts` 中提供配置校验（`validate`）外，还在 Worker 中通过 `Web.sync`、`Web.encode_evaluate` 和 `Web.optimize` 承担编码评估与优化。
 
-`CLIENT` 模式将任务转发到同源 `/api/sync`、`/api/encode`、`/api/optimize`，并通过 `/sse/status` 接收优化进度；该构建需要配套本地服务。
+Worker 只跑本地 wasm：本 fork 为纯静态部署，上游的 `CLIENT` 模式（经同源 `/api/sync`、`/api/encode`、`/api/optimize` 转发、并用 `/sse/status` 收进度）已于 2026-12 删除。
 
 Worker 通过 `Thread` 类（`src/utils.ts`）管理，使用 `MessageChannel` 进行双向通信。
 

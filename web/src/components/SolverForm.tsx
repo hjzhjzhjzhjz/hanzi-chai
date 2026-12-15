@@ -4,7 +4,6 @@ import {
   ProFormDependency,
   ProFormDigit,
   ProFormGroup,
-  ProFormSelect,
 } from "@ant-design/pro-components";
 import { Form, Switch } from "antd";
 import type { 求解器配置 } from "hanzi-chai";
@@ -25,24 +24,21 @@ export default function SolverForm() {
     random_swap: 0.09,
     random_full_key_swap: 0.01,
   };
+  /** 表单不再放「算法」下拉（只有退火一种，放了也换不了），
+   *  但 `求解器配置.algorithm` 是必填字段，提交时补回去。 */
+  const 提交 = (values: 求解器配置) =>
+    setMetaheuristic({ ...values, algorithm: "SimulatedAnnealing" });
   return (
     <ProForm<求解器配置>
       title="求解算法"
       formRef={formRef}
       initialValues={metaheuristic}
-      onFinish={async (values) => setMetaheuristic(values)}
+      onFinish={async (values) => 提交(values)}
       layout="horizontal"
-      onValuesChange={(_, values) => setMetaheuristic(values)}
+      onValuesChange={(_, values) => 提交(values)}
       submitter={false}
     >
       <ProFormGroup>
-        <ProFormSelect
-          name="algorithm"
-          label="算法"
-          options={[{ label: "退火算法", value: "SimulatedAnnealing" }]}
-          rules={[{ required: true }]}
-          allowClear={false}
-        />
         <ProFormDigit label="保存进度" name="report_after" width="xs" />
         <ProFormDigit label="更新间隔" name="update_interval" width="xs" />
         <ProFormDependency name={["parameters"]}>

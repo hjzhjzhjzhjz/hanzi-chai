@@ -11,6 +11,7 @@ import {
 import {
   Button,
   Checkbox,
+  Collapse,
   Flex,
   Input,
   Radio,
@@ -59,6 +60,7 @@ import "~/components/charts.css";
 import type { ColumnsType } from "antd/es/table";
 import { CodePositionDisplay } from "~/components/Utils";
 import { 用多重排序, 默认排序表, 默认起始方向 } from "~/components/多重排序";
+import 离散性分析 from "~/components/离散性分析";
 import { 全角无色空格 } from "~/components/组间分隔";
 import { 码表范围 } from "~/encoding-insights";
 import {
@@ -1067,6 +1069,21 @@ export default function Statistics() {
         <FingeringDistribution />
         <DuplicationDistribution />
       </Suspense>
+      {/* 原「统计一」整块：三个分析都要遍历全库，和图谱类分节不是同一种代价，
+          所以放进默认收起的折叠面板——不展开就不挂载、不计算，首屏不受影响。 */}
+      <Collapse
+        items={[
+          {
+            key: "离散性分析",
+            label: "离散性分析（元素视角）",
+            children: (
+              <Suspense fallback={<Skeleton active />}>
+                <离散性分析 />
+              </Suspense>
+            ),
+          },
+        ]}
+      />
     </Flex>
   );
 }

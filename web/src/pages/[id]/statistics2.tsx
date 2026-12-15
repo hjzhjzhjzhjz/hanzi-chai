@@ -60,6 +60,7 @@ import "~/components/charts.css";
 import type { ColumnsType } from "antd/es/table";
 import { CodePositionDisplay } from "~/components/Utils";
 import { 用多重排序, 默认排序表, 默认起始方向 } from "~/components/多重排序";
+import 打印键位图 from "~/components/打印键位图";
 import 离散性分析 from "~/components/离散性分析";
 import { 全角无色空格 } from "~/components/组间分隔";
 import { 码表范围 } from "~/encoding-insights";
@@ -1063,6 +1064,10 @@ export default function Statistics() {
   useChaifenTitle("统计");
   return (
     <Flex vertical gap="middle">
+      {/* 原「图示」页只剩这一件事：按 A4 横版印键位图。 */}
+      <Flex justify="flex-end">
+        <打印键位图 />
+      </Flex>
       <Suspense fallback={<Skeleton active />}>
         <UnaryDistribution />
         <BinaryDistribution />

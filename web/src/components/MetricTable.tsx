@@ -308,7 +308,6 @@ function 指标分区({
   当量映射,
   配置摘要,
   方案,
-  分组,
   数值,
   历史,
   记历史,
@@ -330,7 +329,6 @@ function 指标分区({
   当量映射: Parameters<typeof 创建详情查询>[0]["当量映射"];
   配置摘要: Parameters<typeof 记录数值>[3];
   方案: string;
-  分组: 分组[];
   数值: Record<string, number | null>;
   历史: 指标快照[];
   记历史: (类型: 部分目标类型, 历史: 指标快照[]) => void;
@@ -378,7 +376,7 @@ function 指标分区({
       width: 宽("层级"),
     },
     ...分组选项
-      .filter((组) => 分组.includes(组) && 内容[组].length > 0)
+      .filter((组) => 内容[组].length > 0)
       .map((组, 组序) => {
         const 列键 = `组-${组}`;
         return {
@@ -626,7 +624,6 @@ export default function MetricTable() {
     写指标表顺序(新);
   };
 
-  const [分组, 设分组] = useState<分组[]>([...分组选项]);
   const [冻结首组, 设冻结首组] = useState(false);
   const [只看变动, 设只看变动] = useState(false);
   const [并排, 设并排] = useState(读对照并排);
@@ -688,7 +685,6 @@ export default function MetricTable() {
       if (指标 == null) continue;
       const 内容 = 取列(指标);
       for (const 组 of 分组选项) {
-        if (!分组.includes(组)) continue;
         for (const 列 of 内容[组] ?? []) {
           const 键 = `${组}|${列.子列}`;
           if (见过.has(键)) continue;
@@ -769,14 +765,6 @@ export default function MetricTable() {
           }))}
           style={{ minWidth: 260 }}
         />
-        <Select
-          mode="multiple"
-          aria-label="显示指标"
-          value={分组}
-          onChange={设分组}
-          options={分组选项.map((value) => ({ value, label: value }))}
-          style={{ minWidth: 200 }}
-        />
         <Checkbox
           checked={冻结首组}
           onChange={(e) => 设冻结首组(e.target.checked)}
@@ -844,7 +832,6 @@ export default function MetricTable() {
             当量映射={当量映射}
             配置摘要={配置摘要}
             方案={方案}
-            分组={分组}
             数值={数值表[类型] ?? {}}
             历史={对照表[类型] ?? []}
             记历史={记历史}

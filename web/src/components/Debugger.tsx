@@ -42,12 +42,42 @@ import { 拼词名 } from "~/lib/元素名";
 import BorderItem from "./BorderItem";
 import { 全角无色空格连接 } from "./组间分隔";
 
-const 码表格式选项: { label: string; value: 码表格式 }[] = [
-  { label: "单字 ⇥ 编码", value: "char_tab_code" },
-  { label: "单字 ␣ 编码", value: "char_space_code" },
-  { label: "编码 ⇥ 单字", value: "code_tab_char" },
-  { label: "编码 ␣ 单字", value: "code_space_char" },
-];
+const 码表格式名称: Record<码表格式, string> = {
+  char_tab_code: "单字 ⇥ 编码",
+  char_space_code: "单字 ␣ 编码",
+  code_tab_char: "编码 ⇥ 单字",
+  code_space_char: "编码 ␣ 单字",
+};
+
+/**
+ * 嗅探码表格式。
+ *
+ * 原来上传码表后要手动在四个选项里挑一个（制表符/空格 × 单字在前/在后），
+ * 挑错就是整表逐条比对失败，而且四个选项对用户是纯粹的格式黑话。其实前几行
+ * 就是够判：行里带不带制表符决定分隔符，哪一列是单个非字母数字字符决定顺序。
+ */
+const 嗅探码表格式 = (内容: string): 码表格式 => {
+  const 行 = 内容
+    .trim()
+    .split(/\r?\n/)
+    .filter((行) => 行.trim())
+    .slice(0, 30);
+  const 带制表符 = 行.filter((行) => 行.includes("\t")).length;
+  const 分隔 = 带制表符 * 2 >= 行.length ? "tab" : "space";
+  const 像单字 = (片段: string) =>
+    片段 !== undefined && [...片段].length === 1 && !/[0-9A-Za-z]/.test(片段);
+  let 字在前 = 0;
+  let 字在后 = 0;
+  for (const 一行 of 行) {
+    const 列 = 一行.split(分隔 === "tab" ? "\t" : /\s+/);
+    if (列.length < 2) continue;
+    if (像单字(列[0]!)) 字在前++;
+    else if (像单字(列[1]!)) 字在后++;
+  }
+  return (
+    字在前 >= 字在后 ? `char_${分隔}_code` : `code_${分隔}_char`
+  ) as 码表格式;
+};
 
 const 校对范围原子 = atomWithStorage<校对范围>(
   "debug-filter-option",
@@ -167,20 +197,17 @@ export default function Debugger() {
           type=".txt,.yaml,.tsv"
           text="导入码表"
           action={(content) => {
-            const 码表 = 按格式解析码表(content, 码表格式);
-            设置外部码表(码表);
+            const 格式 = 嗅探码表格式(content);
+            设置码表格式(格式);
+            设置外部码表(按格式解析码表(content, 格式));
           }}
         />
-        <Select
-          value={码表格式}
-          onChange={设置码表格式}
-          options={码表格式选项}
-        />
-        {外部码表 !== undefined && `已加载码表，条数：${外部码表.length}`}
+        {外部码表 !== undefined &&
+          `已加载码表，条数：${外部码表.length}（识别为 ${码表格式名称[码表格式]}）`}
       </Flex>
       <Typography.Text type="secondary">
-        码表格式：每行一个条目，包含「单字」和「编码」两列，按所选格式分隔。文件可以为
-        .txt 或 .yaml 后缀。
+        码表格式自动识别：每行一个条目，包含「单字」和「编码」两列，用制表符或空格分隔，
+        两种先后顺序都可以。文件可以为 .txt、.tsv 或 .yaml 后缀。
       </Typography.Text>
       <Flex justify="space-between" align="center" className="self-stretch">
         <Form.Item label="校对范围" className="m-0!">

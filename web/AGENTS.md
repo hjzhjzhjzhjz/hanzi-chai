@@ -45,10 +45,11 @@ bun run build:CLIENT
 使用 `vite-plugin-pages`（基于文件的路由）结合 `react-router` v7。主要路由：
 
 - `/` — 方案管理（列表、示例、上传）
-- `/:id/` — 方案编辑器，包含子页面：`element`、`analysis`、`assembly`、`statistics2`、`optimization`、`diagram`、`debug`、`repertoire`
-- `/repertoire` — 字集浏览
+- `/:id/` — 方案编辑器，包含子页面：`element`、`analysis`、`assembly`、`statistics2`、`optimization`、`debug`、`repertoire`
 
 本 fork 已删除上游的 `/admin`（远程字库 CRUD）、`/algorithm`（算法文档）、`/equivalence`（当量测试）三页：纯静态部署下它们既无入口，又会在打开时向下游 `api.chaifen.app` 现拉 `characters.json`（8.5MB）与 `glyphs.json`（13MB）。需要时可从 Git 历史取回。原 `/statistics` 现只做一次重定向到 `statistics2`。
+
+另外删掉两处：`/repertoire`（「自动拆分系统收字情况」，站内无任何入口）与 `/:id/diagram`（「图示」排版编辑器）——12 个内置方案里只有 `mswb` 配了 `diagram`，其余打开就是空页。打印键位图降级为统计页右上角一个按钮（`components/打印键位图.tsx`）：有 `diagram` 配置就按配置印，没有就用标准键盘 + 键名/元素兜底，A4 横版一页。`diagram` 配置字段本身保留，YAML 兼容不变。
 
 路由模式由构建模式决定：`CF` 使用 Browser 路由，其他模式使用 Hash 路由（见 `src/utils.ts` 中的 `useHashRouter`）。
 

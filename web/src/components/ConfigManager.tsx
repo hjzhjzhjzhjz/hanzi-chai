@@ -1,6 +1,6 @@
-import { Button, Flex } from "antd";
+import { Button, Dropdown, Flex } from "antd";
 import { 生成, type 配置 } from "hanzi-chai";
-import { REDO, RESET, UNDO } from "jotai-history";
+import { REDO, UNDO } from "jotai-history";
 import { load } from "js-yaml";
 import { useAtom, 配置历史原子, 配置原子 } from "~/atoms";
 import { type Example, examples } from "~/templates";
@@ -18,11 +18,37 @@ export default function ConfigManager() {
   const filename = `${name}_${author}_${version}`;
   return (
     <Flex wrap="wrap" gap="small" justify="center">
-      <Button onClick={() => validateConfig(config)}>校验</Button>
-      <Button onClick={() => roundTestConfig(config)}>环行</Button>
+      {/* 原来「校验」和「环行」是两个按钮：前者只问配置能不能用，后者在能用的前提下
+          再比对 libchai 里的语义是否一致。后者是前者的超集，合成一个入口——先校验，
+          通过了再环行，语义不一致时才额外导出 diff 配置。 */}
+      <Button
+        onClick={async () => {
+          if (await validateConfig(config)) await roundTestConfig(config);
+        }}
+      >
+        校验
+      </Button>
       <Uploader text="替换" action={(s) => setConfig(load(s) as 配置)} />
-      <Button onClick={() => exportYAML(config, filename)}>导出</Button>
-      <Button onClick={() => exportYAML(生成(config), filename)}>生成</Button>
+      {/* 原来「导出」和「生成」并排两个按钮，产出同名文件、界面不解释区别：一个是当前
+          配置原样存盘，一个是经 生成() 规范化后再存盘。收进一个下拉，把话说清楚。 */}
+      <Dropdown
+        menu={{
+          items: [
+            {
+              key: "raw",
+              label: "导出当前配置",
+              onClick: () => exportYAML(config, filename),
+            },
+            {
+              key: "normalized",
+              label: "导出规范化配置（经 libchai 生成）",
+              onClick: () => exportYAML(生成(config), filename),
+            },
+          ],
+        }}
+      >
+        <Button>导出</Button>
+      </Dropdown>
       {source && (
         <Button onClick={() => setConfig(examples[source as Example])}>
           重置
@@ -46,16 +72,8 @@ export default function ConfigManager() {
       >
         重做
       </Button>
-      <Button
-        disabled={!history.canUndo && !history.canRedo}
-        title="丢掉撤销/重做记录，当前配置保持不变"
-        onClick={() => {
-          setHistory(RESET);
-          通知.success({ title: "已清空撤销历史" });
-        }}
-      >
-        清空历史
-      </Button>
+      {/* 「清空历史」只做一件事：丢掉撤销栈、配置保持不动，属于 jotai-history 的
+          内部操作，用户没有需要它的场合，撤销栈自己会按容量淘汰。按钮删掉。 */}
     </Flex>
   );
 }

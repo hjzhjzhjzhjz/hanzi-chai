@@ -39,6 +39,21 @@
   font-display: swap;
   unicode-range: U+20000-323AF;
 }
+/* 方案字根快路径：整套方案的单字字根里，只有 22 个落在扩展区（星陈 2 个、
+   天马 24 个，其余方案没有），却足以让元素页、统计页、优化页为了显示一个字根
+   把 11MB 的扩展卷整卷拉下来。把这 22 个码位从扩展卷裁成 4KB 单独挂一卷，
+   声明在扩展卷之后——命中这几个码位时取它，扩展卷就不会被请求。
+   注意必须精确枚举，多列一个码位就会让那个字从扩展卷退回这张缺字的子集。 */
+@font-face {
+  font-family: "上元宋体";
+  src: url("./assets/fonts/shangyuan-song-ext-roots.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2000D, U+2007C, U+20087, U+20674, U+20695, U+2123C,
+    U+21FE6, U+23386, U+23AEC, U+244F0, U+2456A, U+24570, U+25AD7, U+268DE,
+    U+27C27, U+28CC8, U+2CEB7, U+2CEB9, U+2CEBB, U+2CEDE, U+2E34C, U+2E665;
+}
 /* 上元宋体只有 400 一档，正文加粗会走浏览器合成（笔画糊、字面撑大）。
    500 以上改用更纱黑体 UI SC（Sarasa UI SC）的对应字重，仍挂同一个 family 名，
    三档：500 = Regular、600 = SemiBold、700–900 = Bold（UI 版没有 Medium，最轻可用档就是 Regular），
@@ -165,7 +180,7 @@ h3.ant-typography {
   display: none;
 }
 /* 深色侧边栏的滚动条：Sider 的 collapse trigger 悬浮在底部 48px，菜单滚到底时
-   最后一项「图示」会被它盖住，所以矮窗口下 Sider 必须可滚；但默认那条又白又粗的
+   最后一项「优化」会被它盖住，所以矮窗口下 Sider 必须可滚；但默认那条又白又粗的
    滚动条横在深底上非常扎眼。做成窄的深色滑块，融入侧边栏底色。 */
 .深色侧边栏 {
   scrollbar-width: thin;
@@ -183,4 +198,27 @@ h3.ant-typography {
 }
 .深色侧边栏::-webkit-scrollbar-thumb:hover {
   background: #4a5160;
+}
+
+/* 打印键位图：屏幕上只显示按钮，打印时只留 .键位图打印区。
+   用 visibility 而不是 display 隐藏，是因为 antd 的弹层、侧边栏、表头都挂在
+   不同层级，逐个挑出来 display:none 容易漏；把整棵树 visibility:hidden 再
+   单独放开目标区域，剩下的空白不会占位。 */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .键位图打印区,
+  .键位图打印区 * {
+    visibility: visible;
+  }
+  .键位图打印区 {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+  }
 }

@@ -5,7 +5,6 @@ import MailOutlined from "@ant-design/icons/MailOutlined";
 import NumberOutlined from "@ant-design/icons/NumberOutlined";
 import OrderedListOutlined from "@ant-design/icons/OrderedListOutlined";
 import PlusCircleOutlined from "@ant-design/icons/PlusCircleOutlined";
-import ProfileOutlined from "@ant-design/icons/ProfileOutlined";
 import RiseOutlined from "@ant-design/icons/RiseOutlined";
 import SettingOutlined from "@ant-design/icons/SettingOutlined";
 import type { MenuProps } from "antd";
@@ -38,7 +37,6 @@ const items: MenuProps["items"] = [
   { label: "统计", key: "statistics2", icon: <NumberOutlined /> },
   { label: "智能选根", key: "root-analyzer", icon: <PlusCircleOutlined /> },
   { label: "优化", key: "optimization", icon: <RiseOutlined /> },
-  { label: "图示", key: "diagram", icon: <ProfileOutlined /> },
 ];
 
 const Header = ({ isCollapsed: _ }: { isCollapsed: boolean }) => {

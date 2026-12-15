@@ -928,6 +928,9 @@ export interface 搜索结果 {
     采用?: boolean;
   }[];
 
+  /** ② 阶段计时（毫秒）与 ③ 候选去重命中数。 */
+  计时?: { 建池: number; 评分: number; 重建: number; 去重命中: number };
+
   /** **起始分对账**：每张表的「权重 × 值」+ 根数罚分 + 合计。
    *  合计 = 第 0 轮的前分；界面上把这一行列出来，就是为了能一眼看出"这个总分是怎么来的"，
    *  而不是只给一个孤零零的数（用户 2026-11-13 报"初态的分数都不是当前分数、不知道哪来的"）。*/
@@ -973,7 +976,17 @@ export class 智能选根核心 {
   private 评分;
   private 组装试算?: ReturnType<typeof 创建静态选根组装>;
   private 基态条目: 组装条目[] = [];
-  private 覆盖 = new Set<string>();
+  private 覆盖 = new Map<number, Set<number>>();
+  /** 词/拼音 → 数字 id 驻留表：基态覆盖只存数字（词id→拼音id集），不再为六万词
+   *  各存一条 JSON.stringify 长字符串（词版爆内存的主因之一）。字符串仅首次驻留拼一次。 */
+  private 词驻留 = new Map<string, number>();
+  private 拼音驻留 = new Map<string, number>();
+  /** ③ 安全剪枝：候选映射指纹去重缓存。多起点分叉/同轮重复安排会造出完全相同的
+   *  mapping，全量评分一次几秒~几十秒，相同指纹直接复用上次结果，不重复评。
+   *  基态一变（设置基态）即清空，保证口径一致。 */
+  private 评变体缓存 = new Map<string, 变体评分 | { 失败: string }>();
+  /** ② 阶段计时（毫秒）与剪枝命中数，随结果返回供界面展示。 */
+  计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0 };
   /** 基态条目数。词版（六万词）下每评一个候选就重建「读音覆盖」要几万条字符串，
    *  条目数没变说明没有字词被拆丢，直接沿用基态覆盖即可，不必重建。 */
   private 基态条目数 = 0;
@@ -1042,6 +1055,48 @@ export class 智能选根核心 {
     return 构建变体mapping(基, 加, 删, 占位);
   }
 
+  private 词id(词: 组装条目["词"]): number {
+    const s = 词.map((字) => 字.获取名称()).join("\0");
+    let id = this.词驻留.get(s);
+    if (id === undefined) {
+      id = this.词驻留.size;
+      this.词驻留.set(s, id);
+    }
+    return id;
+  }
+  private 拼音id(拼音: string[]): number {
+    const s = 拼音.join("\0");
+    let id = this.拼音驻留.get(s);
+    if (id === undefined) {
+      id = this.拼音驻留.size;
+      this.拼音驻留.set(s, id);
+    }
+    return id;
+  }
+  /** 数字键覆盖集：词id → 拼音id集。 */
+  private 建覆盖(条目: 组装条目[]): Map<number, Set<number>> {
+    const m = new Map<number, Set<number>>();
+    for (const { 词, 拼音来源列表 } of 条目) {
+      const w = this.词id(词);
+      let s = m.get(w);
+      if (!s) {
+        s = new Set();
+        m.set(w, s);
+      }
+      for (const p of 拼音来源列表) s.add(this.拼音id(p));
+    }
+    return m;
+  }
+  /** 基态里是否有 (词,拼音) 在候选覆盖里消失。覆盖===基态 时恒 false。 */
+  private 有丢失(覆盖: Map<number, Set<number>>): boolean {
+    for (const [w, ps] of this.覆盖) {
+      const c = 覆盖.get(w);
+      if (!c) return true;
+      for (const p of ps) if (!c.has(p)) return true;
+    }
+    return false;
+  }
+
   private 计分(mapping: 配置["form"]["mapping"], 采用 = false) {
     const 原mapping = this.配置0.form.mapping;
     const 改动 = [
@@ -1070,15 +1125,9 @@ export class 智能选根核心 {
     // 数目不变时沿用基态那份，免得每个候选都把六万词重新拼一遍字符串（词版爆内存的主因）。
     const 覆盖 =
       全量条目 && 全量条目.length !== this.基态条目数
-        ? new Set(
-            全量条目.flatMap(({ 词, 拼音来源列表 }) =>
-              拼音来源列表.map((拼音) =>
-                JSON.stringify([词.map((字) => 字.获取名称()), 拼音]),
-              ),
-            ),
-          )
+        ? this.建覆盖(全量条目)
         : this.覆盖;
-    if (全量条目 && [...this.覆盖].some((key) => !覆盖.has(key))) {
+    if (全量条目 && this.有丢失(覆盖)) {
       throw new Error("此变体会使部分条目失去编码");
     }
     const 评分 = this.评分(取条目, 采用, 组装?.变动);
@@ -1110,12 +1159,24 @@ export class 智能选根核心 {
     this.基态条目数 = score.条目数;
     this.表组 = score.表;
     this.总分基 = score.总分;
+    this.评变体缓存.clear(); // 基态变了，旧候选评分口径失效
   }
 
   评变体(mapping: 配置["form"]["mapping"]): 变体评分 | { 失败: string } {
+    const 指纹 = JSON.stringify(
+      Object.keys(mapping)
+        .sort()
+        .map((k) => [k, mapping[k]]),
+    );
+    const 缓存 = this.评变体缓存.get(指纹);
+    if (缓存) {
+      this.计时.去重命中++;
+      return 缓存;
+    }
+    let 结果: 变体评分 | { 失败: string };
     try {
       const score = this.计分(mapping);
-      return {
+      结果 = {
         总分: score.总分,
         表: Object.fromEntries(
           score.表.map(({ 值 }, i) => [this.表配置[i]!.名, 值]),
@@ -1123,8 +1184,10 @@ export class 智能选根核心 {
         字数: score.条目数,
       };
     } catch (e) {
-      return { 失败: e instanceof Error ? e.message : String(e) };
+      结果 = { 失败: e instanceof Error ? e.message : String(e) };
     }
+    this.评变体缓存.set(指纹, 结果);
+    return 结果;
   }
 
   根数罚分(mapping: 配置["form"]["mapping"]): number {
@@ -1503,6 +1566,7 @@ export class 智能选根核心 {
     const 形状签名 = (字形: any) => 字形同形键(字形);
     let 池: string[] = [];
     const 建池 = (重算挖掘: boolean) => {
+      const t池 = Date.now();
       const 已有根 = new Set(Object.keys(mapping)); // 当前映射（含本轮已加入的根）；起点建池时等于起始映射
       池Set.clear();
       在册挡下.clear();
@@ -1635,6 +1699,7 @@ export class 智能选根核心 {
             : "字根表挖到的候选都已在方案里，或被保护根、同形、加根范围挡掉，没有可加的新根，加根轮次会被跳过。可尝试更换字根表类型或扩大范围。",
         );
       }
+      this.计时.建池 += Date.now() - t池;
     };
     建池(false); // 初次：名单刚由上面的规则循环算出，重码组挖掘无需再跑一遍
     if (手动指定问题.length)
@@ -2146,6 +2211,7 @@ export class 智能选根核心 {
     // 预置归并处理已改写 mapping（别名/键位引用安排/被踢回滚）；以其结果重设基态，
     // 否则 总分基 仍停留在未归并的初态，导致 当前分 与轨迹「初态」分数显示错误
     this.设置基态(mapping);
+    this.计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0 };
     let 当前分 = this.总分基 + this.根数罚分(mapping);
     // 帕累托前沿：罚分系数把「重码伤害」和「根数」压成一个标量后，权衡信息就丢了。
     // 这里把每个真实评分过的候选留一份非支配点（只留不占优的，十几份 mapping 量级），
@@ -2819,6 +2885,7 @@ export class 智能选根核心 {
           best === -1 ? null : best分 - 当前分,
         );
       }
+      this.计时.评分 += Date.now() - t0;
       if (已停止) break;
       // ③ 多起点分叉：首轮取前 N 个「根集互异」的有限分动作各起一条路线，同一核心内串行跑完取最优。
       // 单步贪心只走一条路：首轮排第二的动作若能引出更好的后续，不分叉就永远发现不了。
@@ -2969,6 +3036,7 @@ export class 智能选根核心 {
                 (x, y) => x.根数 - y.根数 || x.总分 - y.总分,
               ),
               路线,
+              计时: this.计时,
             };
           }
           // 一条路线都没跑完就被停止：落回普通单步路径，把已评出的最优动作照常应用
@@ -3260,6 +3328,7 @@ export class 智能选根核心 {
       备注: 备注段 || undefined,
       评分构成,
       帕累托: [...帕累托].sort((a, b) => a.根数 - b.根数 || a.总分 - b.总分),
+      计时: this.计时,
     };
   }
 }

@@ -15,7 +15,6 @@ import { atomFamily } from "jotai-family";
 import { withHistory } from "jotai-history";
 import { atomWithLocation } from "jotai-location";
 import { focusAtom } from "jotai-optics";
-import { defaultConfig, type Example, examples } from "~/templates";
 
 export const 位置原子 = atomWithLocation();
 
@@ -26,8 +25,23 @@ export const 方案序列号原子 = atom((get) => {
   return get(位置原子).hash?.split("/")[1] ?? "";
 });
 
+// 初始值只用零开销的占位方案：内置示例的首访水合在 [id].tsx 里异步完成
+// （加载示例配置 → 设配置），避免把 ~536KB 示例 YAML 拉进公共 chunk。
+// 已存盘的自定义方案不受影响（atomWithStorage 优先读 storage）。
+const 占位配置 = {
+  version: "0.4",
+  source: null,
+  info: { name: "" },
+  data: { character_set: "general", glyph_sources: ["G"] },
+  form: { alphabet: "abcde", mapping: {} },
+  encoder: {
+    max_length: 4,
+    sources: { s0: { object: null, next: null } },
+    conditions: {},
+  },
+} as 配置;
 const 配置存储 = atomFamily((id: string) =>
-  atomWithStorage<配置>(id, examples[id as Example] ?? defaultConfig),
+  atomWithStorage<配置>(id, 占位配置),
 );
 
 export const 配置原子 = atom(

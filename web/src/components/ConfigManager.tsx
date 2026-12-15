@@ -3,7 +3,7 @@ import { 生成, type 配置 } from "hanzi-chai";
 import { REDO, UNDO } from "jotai-history";
 import { load } from "js-yaml";
 import { useAtom, 配置历史原子, 配置原子 } from "~/atoms";
-import { type Example, examples } from "~/templates";
+import { type Example, 加载示例配置 } from "~/templates";
 import { exportYAML, roundTestConfig, validateConfig } from "~/utils";
 import { 通知 } from "~/提示";
 import { Uploader } from "./Utils";
@@ -50,7 +50,12 @@ export default function ConfigManager() {
         <Button>导出</Button>
       </Dropdown>
       {source && (
-        <Button onClick={() => setConfig(examples[source as Example])}>
+        <Button
+          onClick={async () => {
+            const c = await 加载示例配置(source as Example);
+            if (c) setConfig(c);
+          }}
+        >
           重置
         </Button>
       )}

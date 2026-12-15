@@ -18,12 +18,12 @@ import {
   Tooltip,
   Typography,
 } from "antd";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import { useAtomValue, 基本信息原子 } from "~/atoms";
+import { useAtomValue, useSetAtom, 基本信息原子, 配置原子 } from "~/atoms";
 import ConfigManager from "~/components/ConfigManager";
 import { isDataReady, 预加载 } from "~/preload";
-import { examples } from "~/templates";
+import { type Example, 加载示例配置, 示例名单 } from "~/templates";
 import { getCurrentId } from "~/utils";
 
 const items: MenuProps["items"] = [
@@ -69,9 +69,30 @@ export default function EditorLayout() {
   const { pathname } = useLocation();
   const relativePath = pathname.split("/").slice(2).join("/");
   const [isCollapsed, setCollapsed] = useState(false);
+  // 内置示例首访水合：storage 没有该 id 时异步拉单个 YAML chunk 再写入配置原子。
+  // 占位期间显示骨架，避免把示例 YAML 拉进公共 chunk（见 templates.ts / atoms/config.ts）。
+  const 设配置 = useSetAtom(配置原子);
+  const 是示例 = 示例名单.includes(id as Example);
+  const [水合完成, 设水合完成] = useState(() => id in localStorage || !是示例);
+  useEffect(() => {
+    if (水合完成) return;
+    let 存活 = true;
+    加载示例配置(id).then((cfg) => {
+      if (存活 && cfg) {
+        设配置(cfg);
+        设水合完成(true);
+      }
+    });
+    return () => {
+      存活 = false;
+    };
+  }, [id, 水合完成, 设配置]);
 
-  if (!(id in localStorage || id in examples)) {
+  if (!(id in localStorage || 是示例)) {
     return <Empty description="无方案数据" />;
+  }
+  if (!水合完成) {
+    return <Skeleton active className="p-8" />;
   }
 
   return (

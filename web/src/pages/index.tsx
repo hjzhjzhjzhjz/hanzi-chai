@@ -19,7 +19,7 @@ import Changelog from "~/components/changelog/ChangelogDrawer";
 import Starter from "~/components/Starter";
 import User from "~/components/User";
 import { DeleteButton, Uploader } from "~/components/Utils";
-import { type Example, examples } from "~/templates";
+import { type Example, 加载示例 } from "~/templates";
 import { useChaifenTitle, validateConfig } from "~/utils";
 
 const ListItem = ({
@@ -66,6 +66,11 @@ export default function HomeLayout() {
     ),
   );
 
+  const [示例, 设示例] = useState<Record<Example, 示例配置> | null>(null);
+  useEffect(() => {
+    加载示例().then(设示例);
+  }, []);
+  const examples = 示例 ?? ({} as Record<Example, 示例配置>);
   const { snow4, jdh, shouyou, xkjd, cqkm, longma, bxm, mswb, ziyuan } =
     examples;
   const {
@@ -86,40 +91,42 @@ export default function HomeLayout() {
     label: x.info.name,
   });
 
-  const items: MenuProps["items"] = [
-    {
-      key: "1",
-      label: "音码",
-      children: [snow4, longma].map(prepare),
-    },
-    {
-      key: "2",
-      label: "音形",
-      children: [jdh, shouyou, xkjd, cqkm].map(prepare),
-    },
-    {
-      key: "3",
-      label: "形音",
-      children: [bxm, mswb, ziyuan].map(prepare),
-    },
-    {
-      key: "4",
-      label: "形码",
-      children: [
-        easy,
-        huma,
-        sapphire,
-        tianma,
-        xuma,
-        yustar,
-        yujoy,
-        yuling,
-        zhangma,
-        zhengma,
-        zhenma,
-      ].map(prepare),
-    },
-  ];
+  const items: MenuProps["items"] = !示例
+    ? []
+    : [
+        {
+          key: "1",
+          label: "音码",
+          children: [snow4, longma].map(prepare),
+        },
+        {
+          key: "2",
+          label: "音形",
+          children: [jdh, shouyou, xkjd, cqkm].map(prepare),
+        },
+        {
+          key: "3",
+          label: "形音",
+          children: [bxm, mswb, ziyuan].map(prepare),
+        },
+        {
+          key: "4",
+          label: "形码",
+          children: [
+            easy,
+            huma,
+            sapphire,
+            tianma,
+            xuma,
+            yustar,
+            yujoy,
+            yuling,
+            zhangma,
+            zhengma,
+            zhenma,
+          ].map(prepare),
+        },
+      ];
 
   useEffect(() => {
     Object.entries(configs).forEach(([id, config]) => {

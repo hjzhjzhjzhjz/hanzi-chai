@@ -793,6 +793,8 @@ export interface 搜索参数 {
    *  取最终总分最优的一条作为结果，全部路线进 搜索结果.路线 摘要。
    *  单步贪心只走一条路：首轮排第二的动作若能引出更好的后续，不分叉就永远发现不了。 */
   分叉数?: number;
+  /** 关闭下界剪枝（仅用于对照验证/排查；缺省开）。 */
+  不剪枝?: boolean;
   /** 根数惩罚：以 n（根数，可删根口径：string 键位安排 ∪ 数组逐位安排）为自变量的
    *  表达式，如 "max(0, n-150)*50000"；空=不惩罚 */
   根数惩罚?: string;
@@ -929,7 +931,13 @@ export interface 搜索结果 {
   }[];
 
   /** ② 阶段计时（毫秒）与 ③ 候选去重命中数。 */
-  计时?: { 建池: number; 评分: number; 重建: number; 去重命中: number };
+  计时?: {
+    建池: number;
+    评分: number;
+    重建: number;
+    去重命中: number;
+    剪枝跳过: number;
+  };
 
   /** **起始分对账**：每张表的「权重 × 值」+ 根数罚分 + 合计。
    *  合计 = 第 0 轮的前分；界面上把这一行列出来，就是为了能一眼看出"这个总分是怎么来的"，
@@ -986,7 +994,7 @@ export class 智能选根核心 {
    *  基态一变（设置基态）即清空，保证口径一致。 */
   private 评变体缓存 = new Map<string, 变体评分 | { 失败: string }>();
   /** ② 阶段计时（毫秒）与剪枝命中数，随结果返回供界面展示。 */
-  计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0 };
+  计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0, 剪枝跳过: 0 };
   /** 基态条目数。词版（六万词）下每评一个候选就重建「读音覆盖」要几万条字符串，
    *  条目数没变说明没有字词被拆丢，直接沿用基态覆盖即可，不必重建。 */
   private 基态条目数 = 0;
@@ -1097,7 +1105,11 @@ export class 智能选根核心 {
     return false;
   }
 
-  private 计分(mapping: 配置["form"]["mapping"], 采用 = false) {
+  private 计分(
+    mapping: 配置["form"]["mapping"],
+    采用 = false,
+    剪枝?: (下界: number) => boolean,
+  ) {
     const 原mapping = this.配置0.form.mapping;
     const 改动 = [
       ...new Set([...Object.keys(原mapping), ...Object.keys(mapping)]),
@@ -1130,7 +1142,8 @@ export class 智能选根核心 {
     if (全量条目 && this.有丢失(覆盖)) {
       throw new Error("此变体会使部分条目失去编码");
     }
-    const 评分 = this.评分(取条目, 采用, 组装?.变动);
+    const 评分 = this.评分(取条目, 采用, 组装?.变动, 剪枝);
+    if (评分.剪枝) return { 剪枝: true as const, 下界: 评分.下界 ?? 0 };
     const { 表 } = 评分;
     const 总分 = 表.reduce(
       (sum, { 值 }, i) => sum + 值 * this.表配置[i]!.权重,
@@ -1153,6 +1166,7 @@ export class 智能选根核心 {
 
   设置基态(mapping: 配置["form"]["mapping"]) {
     const score = this.计分(mapping, true);
+    if ("剪枝" in score) throw new Error("基态评分不应被剪枝");
     this.基态条目 = score.取条目();
     score.采用();
     this.覆盖 = score.覆盖;
@@ -1162,7 +1176,15 @@ export class 智能选根核心 {
     this.评变体缓存.clear(); // 基态变了，旧候选评分口径失效
   }
 
-  评变体(mapping: 配置["form"]["mapping"]): 变体评分 | { 失败: string } {
+  评变体(mapping: 配置["form"]["mapping"]): 变体评分 | { 失败: string };
+  评变体(
+    mapping: 配置["form"]["mapping"],
+    剪枝: (下界: number) => boolean,
+  ): 变体评分 | { 失败: string } | { 剪枝: true };
+  评变体(
+    mapping: 配置["form"]["mapping"],
+    剪枝?: (下界: number) => boolean,
+  ): 变体评分 | { 失败: string } | { 剪枝: true } {
     const 指纹 = JSON.stringify(
       Object.keys(mapping)
         .sort()
@@ -1175,7 +1197,8 @@ export class 智能选根核心 {
     }
     let 结果: 变体评分 | { 失败: string };
     try {
-      const score = this.计分(mapping);
+      const score = this.计分(mapping, false, 剪枝);
+      if ("剪枝" in score) return { 剪枝: true };
       结果 = {
         总分: score.总分,
         表: Object.fromEntries(
@@ -2211,7 +2234,7 @@ export class 智能选根核心 {
     // 预置归并处理已改写 mapping（别名/键位引用安排/被踢回滚）；以其结果重设基态，
     // 否则 总分基 仍停留在未归并的初态，导致 当前分 与轨迹「初态」分数显示错误
     this.设置基态(mapping);
-    this.计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0 };
+    this.计时 = { 建池: 0, 评分: 0, 重建: 0, 去重命中: 0, 剪枝跳过: 0 };
     let 当前分 = this.总分基 + this.根数罚分(mapping);
     // 帕累托前沿：罚分系数把「重码伤害」和「根数」压成一个标量后，权衡信息就丢了。
     // 这里把每个真实评分过的候选留一份非支配点（只留不占优的，十几份 mapping 量级），
@@ -2850,18 +2873,70 @@ export class 智能选根核心 {
       }
       // 动作生成完再换一句：评分阶段可能持续几十秒，蓝框得写着第几轮、评多少个
       cb.on阶段?.(`第 ${轮} 轮：评分 ${动作.length} 个候选动作……`);
+      const 分叉数 = Math.max(1, Math.min(4, Math.floor(参数.分叉数 ?? 1)));
+      const 加根数 = Math.max(1, Math.floor(参数.加根数 ?? 1));
+      const 减根数 = Math.max(1, Math.floor(参数.减根数 ?? 1));
+      // 1+3 剪枝：下界严格大于当前第 K 名（K=单轮最多要用的动作数）才跳过全量计分；
+      // 用严格 > 且保留原序为平手次序，最终选中的动作与不剪枝时完全一致。
+      // 分叉首轮需要按分数取前 N 条互异路线，且路线内还要复用各动作分，不做剪枝/重排。
+      const 可剪枝 = !参数.不剪枝 && !(分叉数 > 1 && 轮 === 1);
+      const 需评名次 = 可剪枝
+        ? Math.max(1, 允许加根总开关 ? 加根数 : 1, 允许减根 ? 减根数 : 1)
+        : Number.POSITIVE_INFINITY;
+      // 3 候选预排序：便宜地按「根数罚分 + 入池榜单名次」排一下，优先评罚分低/榜单靠前的候选，
+      // 让 best（和剪枝阈值）更快降下来；排序只改评估次序，不改平手时的原始动作次序。
+      const 预备键 = (a: 动作项) => {
+        const m = 造m(a);
+        let 键 = this.根数罚分(m);
+        for (const r of a.加) {
+          const 位 = 入池来源.get(r)?.位;
+          if (位 != null) 键 += 位 * 1e-4;
+        }
+        return 键;
+      };
+      const 评估序 = 可剪枝
+        ? 动作
+            .map((a, i) => ({ i, 键: 预备键(a) }))
+            .sort((x, y) => x.键 - y.键 || x.i - y.i)
+            .map((x) => x.i)
+        : 动作.map((_, i) => i);
       const t0 = Date.now();
       let best = -1,
         best分 = Infinity;
-      const 各动作分: number[] = [];
-      for (let i = 0; i < 动作.length; i++) {
+      const 各动作分: number[] = Array.from(
+        { length: 动作.length },
+        () => Infinity,
+      );
+      const 前K: number[] = [];
+      let 已评数 = 0;
+      for (const i of 评估序) {
         if (cb.应停止?.()) {
           已停止 = true;
           break;
         }
         const 候选m = 造m(动作[i]!);
-        const r = this.评变体(候选m);
-        const 分 = "失败" in r ? Infinity : r.总分 + this.根数罚分(候选m);
+        const 罚 = this.根数罚分(候选m);
+        const 阈值 =
+          Number.isFinite(需评名次) && 前K.length >= 需评名次
+            ? 前K[需评名次 - 1]!
+            : Infinity;
+        const r =
+          阈值 === Infinity
+            ? this.评变体(候选m)
+            : this.评变体(候选m, (下界) => 下界 + 罚 > 阈值 + 1e-9);
+        if ("剪枝" in r) {
+          this.计时.剪枝跳过++;
+          已评数++;
+          cb.on轮进度?.(
+            已评数,
+            动作.length,
+            best === -1 ? "—" : 动作[best]!.描述,
+            best分,
+            best === -1 ? null : best分 - 当前分,
+          );
+          continue;
+        }
+        const 分 = "失败" in r ? Infinity : r.总分 + 罚;
         if (!("失败" in r))
           并入帕累托(帕累托, {
             总分: r.总分,
@@ -2871,14 +2946,21 @@ export class 智能选根核心 {
             动作: 动作[i]!.描述,
             mapping: 候选m,
           });
-        各动作分.push(分);
-        if (分 < best分) {
+        各动作分[i] = 分;
+        if (Number.isFinite(分)) {
+          let 插 = 前K.length;
+          while (插 > 0 && 前K[插 - 1]! > 分) 插--;
+          前K.splice(插, 0, 分);
+          if (前K.length > 需评名次) 前K.pop();
+        }
+        if (分 < best分 || (分 === best分 && (best === -1 || i < best))) {
           best分 = 分;
           best = i;
         }
+        已评数++;
         // 每个动作都报进度：大词库下单动作可达十几秒，每 10 个才报会在轮首造成长时间静默
         cb.on轮进度?.(
-          i + 1,
+          已评数,
           动作.length,
           best === -1 ? "—" : 动作[best]!.描述,
           best分,
@@ -2890,7 +2972,6 @@ export class 智能选根核心 {
       // ③ 多起点分叉：首轮取前 N 个「根集互异」的有限分动作各起一条路线，同一核心内串行跑完取最优。
       // 单步贪心只走一条路：首轮排第二的动作若能引出更好的后续，不分叉就永远发现不了。
       // 串行是硬约束——核心常驻约 575MB，多开 worker 必炸内存。
-      const 分叉数 = Math.max(1, Math.min(4, Math.floor(参数.分叉数 ?? 1)));
       if (分叉数 > 1 && 轮 === 1) {
         const 见过 = new Set<string>();
         const 分叉: number[] = [];
@@ -3042,7 +3123,6 @@ export class 智能选根核心 {
           // 一条路线都没跑完就被停止：落回普通单步路径，把已评出的最优动作照常应用
         }
       }
-      const 加根数 = Math.max(1, Math.floor(参数.加根数 ?? 1));
       if (加根数 > 1) {
         // 单轮多根：取改善最多的前 K 个「加根」动作同时应用（按各自单加收益降序选，
         // 组合后整体合评——根间相互作用使合评分 ≠ 各自单加之和，以合评为准）。
@@ -3127,7 +3207,6 @@ export class 智能选根核心 {
           }
         }
       }
-      const 减根数 = Math.max(1, Math.floor(参数.减根数 ?? 1));
       if (允许减根 && 减根数 > 1) {
         // 单轮多删：候选 = **不亏**的减根动作（Δ ≤ 0），不是"只以改善的"。
         // 减根的大头恰恰是那些"删了分数一点不动"的根（没用到的、光占根数的）——它们单独看收益是 0，

@@ -9,6 +9,8 @@ interface 表配置 {
   类型: "all" | "single" | "multi";
   top: number;
   模式: number[][];
+  /** 评分表权重（核心的外层总分按这个加权；下界剪枝需要按同一权重折算）。 */
+  权重?: number;
 }
 
 interface 模式基态 {
@@ -26,6 +28,22 @@ interface 表基态 {
   模式: 模式基态[];
 }
 
+interface 表准备 {
+  原表?: 表基态;
+  序列数?: Map<string, number>;
+  排名?: 组装条目[];
+  差值: Map<string, number>;
+  序列差: [unknown[], number][];
+}
+
+export interface 评分结果 {
+  表: { 值: number }[];
+  采用: () => void;
+  /** 剪枝命中：表值未算，只给出加权总分的严格下界。 */
+  剪枝?: true;
+  下界?: number;
+}
+
 /** 基态保留各表切片的序列和投影分组。频率或条目数改变时仍按变体重新取前 N。 */
 export function 创建选根评分(表配置: 表配置[], 码长: number, 键数: number) {
   const 表模式 = 表配置.map((表) =>
@@ -40,6 +58,8 @@ export function 创建选根评分(表配置: 表配置[], 码长: number, 键�
       };
     }),
   );
+  // 权重为负时「组数变大伤害也变大」不成立，下界剪枝直接禁用（仍可正常评分）。
+  const 可剪枝 = 表配置.every((表) => (表.权重 ?? 1) >= 0);
   let 基态: 表基态[] | undefined;
   const 序列缓存 = new WeakMap<组装条目, string>();
   const 取序列键 = (条目: 组装条目) => {
@@ -57,14 +77,23 @@ export function 创建选根评分(表配置: 表配置[], 码长: number, 键�
     return 键;
   };
 
-  return (取条目: () => 组装条目[], 采用 = false, 变动?: 组装变动) => {
+  return (
+    取条目: () => 组装条目[],
+    采用 = false,
+    变动?: 组装变动,
+    剪枝?: (下界: number) => boolean,
+  ): 评分结果 => {
     const 增量 = 采用 ? undefined : 变动;
     const 已移除 = 增量 && new Set(增量.移除);
     const 新条目可排序 = 增量?.加入.every(({ 频率 }) => Number.isFinite(频率));
     const 排名缓存 = new Map<表配置["类型"], 组装条目[]>();
     const 评分域 = new Map<string, Map<string, number>>();
     const 新基态: 表基态[] = [];
-    const 表 = 表配置.map((表, ti) => {
+
+    // 第一遍：只算每张表的「序列差值」（增量或基态对比），不展开到模式分组。
+    // 这样可以在真正计分前用基态组算出严格下界，剪掉不可能更优的候选。
+    const 准备: 表准备[] = [];
+    for (const [ti, 表] of 表配置.entries()) {
       const 域键 = `${表.类型}:${表.top}`;
       const 截取 = 表.top > 0;
       const 原表 = 基态?.[ti];
@@ -127,7 +156,47 @@ export function 创建选根评分(表配置: 表配置[], 码长: number, 键�
       for (const [键, 差] of 差值) {
         if (差) 序列差.push([JSON.parse(键), 差]);
       }
+      准备.push({ 原表, 序列数, 排名, 差值, 序列差 });
+    }
 
+    // 剪枝：基态里「序列没变」的组，在变体里成员只可能不变或变多（组伤害单调不减），
+    // 因此它们的基态加权贡献就是总分的严格下界。变了序列的组按 0 计（保守丢整组）。
+    if (!采用 && 剪枝 && 可剪枝 && 基态) {
+      let 下界 = 0;
+      let 有效 = true;
+      for (const [ti, 表] of 表配置.entries()) {
+        const 原表 = 基态[ti];
+        if (!原表) {
+          有效 = false;
+          break;
+        }
+        const 受影响 = 表模式[ti]!.map(() => new Set<string>());
+        for (const [序列] of 准备[ti]!.序列差) {
+          for (const [mi, 统计] of 表模式[ti]!.entries()) {
+            受影响[mi]!.add(统计.投影(序列));
+          }
+        }
+        const 权重 = 表.权重 ?? 1;
+        for (const [mi, 统计] of 表模式[ti]!.entries()) {
+          const 组数 = 原表.模式[mi]?.组数;
+          if (!组数) {
+            有效 = false;
+            break;
+          }
+          for (const [键, n] of 组数) {
+            if (受影响[mi]!.has(键)) continue;
+            下界 += (权重 * 统计.分子(n)) / 统计.除数;
+          }
+        }
+        if (!有效) break;
+      }
+      if (有效 && 剪枝(下界))
+        return { 表: [], 采用: () => {}, 剪枝: true, 下界 };
+    }
+
+    // 第二遍：把序列差展开到各表的模式分组，得到最终表值与新基态。
+    const 表 = 表配置.map((_表, ti) => {
+      const { 原表, 序列数, 排名, 序列差 } = 准备[ti]!;
       let 值 = 0;
       const 模式: 模式基态[] = [];
       for (const [mi, 统计] of 表模式[ti]!.entries()) {

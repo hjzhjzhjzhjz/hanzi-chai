@@ -532,28 +532,41 @@ const 预处理条目 = (条目列表: 组装条目[], maxLength: number, 含词
       };
     });
 
+/** 取分组范围：统计范围 = 「该类型的条目」按频率降序取前 top 条（0=全部），两条判定都在切片前做，
+ *  与统计一的 阶重filterRelevant 完全同序。入参用 预处理条目 的结果（同一列表分多个
+ *  模式/类型时排序与下转换不重复做）。
+ *  单独提出来是因为同一张表下所有空位模式共用同一份（类型, top）范围：以前每个模式都在
+ *  分组按模式 里对全量条目 filter 一遍，带词库时一张 15 模式的表就是 15 × 7.8 万次类型判定。 */
+const 取分组范围 = (
+  预处理: { 词: string; 码: string[] }[],
+  top: number,
+  类型: string,
+) => {
+  const 类型内 =
+    类型 === "all" ? 预处理 : 预处理.filter((x) => 类型含(类型, x.词));
+  return top > 0 ? 类型内.slice(0, top) : 类型内;
+};
+
 /** 按模式分组：保留非空位的元素序列（布局无关），返回 键→词列表。
  *  键构造与 阶重统计.ts/阶重序列键（统计一、智能选根核心口径）严格一致：
  *  按 maxLength 补齐全部位（空位优先显示 *，序列越界补 "ε"）——
  *  短序列若不补位，尾部空位模式的通配符不会生成，会与同前缀长序列错误拆组。
- *  统计范围 = 「该类型的条目」按频率降序取前 top 条（0=全部），两条判定都在切片前做，
- *  与统计一的 阶重filterRelevant 完全同序。入参用 预处理条目 的结果（同一列表分多个
- *  模式/类型时排序与下转换不重复做）。 */
+ *  入参「范围」是 取分组范围 已筛好的条目列表。 */
 const 分组按模式 = (
-  预处理: { 词: string; 码: string[] }[],
+  范围: { 词: string; 码: string[] }[],
   空位: number[],
-  top: number,
-  类型: string,
   maxLength: number,
 ) => {
-  const 类型内 =
-    类型 === "all" ? 预处理 : 预处理.filter((x) => 类型含(类型, x.词));
-  const scope = top > 0 ? 类型内.slice(0, top) : 类型内;
+  // 空位判定摊成定长表：内层循环里原来每条每个模式都要 空位.includes(i)
+  const 空位集 = new Set(空位);
   const map = new Map<string, string[]>();
-  for (const { 词, 码 } of scope) {
-    const 键 = range(maxLength)
-      .map((i) => (空位.includes(i) ? "*" : 码[i]!))
-      .join("\u0001");
+  for (const { 词, 码 } of 范围) {
+    // 原为 range(maxLength).map(...).join("\u0001")：每条每个模式都临时建一个数组；直接拼串
+    let 键 = "";
+    for (let i = 0; i < maxLength; i++) {
+      if (i > 0) 键 += "\u0001";
+      键 += 空位集.has(i) ? "*" : 码[i]!;
+    }
     // push 而非展开重建：全空位模式（如 ****）会把全部字放进同一组，
     // 展开写法是 O(n²)（8230 字 ≈ 3400 万次拷贝），是旧版单次重算的大头
     const 列表 = map.get(键);
@@ -1048,6 +1061,19 @@ function 手动分析面板() {
     () => range(maxLength + 1).flatMap((阶) => combinations(maxLength, 阶)),
     [maxLength],
   );
+  /** 「空位模式」多选框的分组选项：只随码长变。原先写在 JSX 里，每次重渲染（每张表各一份）
+   *  都要重新枚举 2^码长 个模式、逐个拼 label/JSON。 */
+  const 模式分组选项 = useMemo(
+    () =>
+      range(maxLength + 1).map((阶) => ({
+        label: `${数字标签(阶)}阶`,
+        options: combinations(maxLength, 阶).map((空位) => ({
+          label: 模式名称(空位, maxLength),
+          value: JSON.stringify(空位),
+        })),
+      })),
+    [maxLength],
+  );
 
   const 添加操作 = () => {
     设错误("");
@@ -1175,6 +1201,10 @@ function 手动分析面板() {
       ...操作列表.filter((x) => x.类型 === "加"),
     ];
     设运行中(true);
+    // 让出一拍再算：准备方案/变更字根/组装选根方案 是同步重活，同一微任务里连着跑的话
+    // React 会把「运行中」的更新和结束时的 false 一起批掉——Spin 和按钮 loading 根本来不及画出来，
+    // 整段分析期间界面就像卡死。等一帧，先把加载态显示出来再开始算。
+    await new Promise((r) => setTimeout(r, 0));
     try {
       const 上下文 = 准备方案(配置, {
         字库,
@@ -1223,17 +1253,15 @@ function 手动分析面板() {
     消息.success("已把分析结果写入方案的字根映射");
   };
 
-  /** 单个阶重模式的变化量与变化组（top 为统计范围前 N 条，0 为全部；类型 = 统计对象，
-   *  与统计一的三档同义。入参为预处理后的全条目列表） */
+  /** 单个阶重模式的变化量与变化组（入参为 预处理条目 后、已按 取分组范围 筛好的基线/候选范围，
+   *  同一张表的所有模式共用这两份范围） */
   const 阶重变化 = (
     空位: number[],
-    top: number,
-    类型: string,
-    基线预处理: { 词: string; 码: string[] }[],
-    候选预处理: { 词: string; 码: string[] }[],
+    基线范围: { 词: string; 码: string[] }[],
+    候选范围: { 词: string; 码: string[] }[],
   ) => {
-    const 基线分组 = 分组按模式(基线预处理, 空位, top, 类型, maxLength);
-    const 候选分组 = 分组按模式(候选预处理, 空位, top, 类型, maxLength);
+    const 基线分组 = 分组按模式(基线范围, 空位, maxLength);
+    const 候选分组 = 分组按模式(候选范围, 空位, maxLength);
     const 基线值 = 估计选重(基线分组, 空位, alphabet.length);
     const 候选值 = 估计选重(候选分组, 空位, alphabet.length);
     // 成员构成发生变化（人数或成员互换）的组
@@ -1323,17 +1351,22 @@ function 手动分析面板() {
       let 原始合计 = 0;
       let 候选合计 = 0;
       let 变化合计 = 0;
+      // 同一张表的全部模式共用同一份「类型 × 前 top 条」范围：放在模式循环外只筛一次
+      const 基线范围 = 取分组范围(基线预处理, 表.top, 表.类型);
+      const 候选范围 = 候选预处理
+        ? 取分组范围(候选预处理, 表.top, 表.类型)
+        : null;
       const 行 = 表模式(表).map((空位) => {
         const 变化结果 =
-          候选预处理 && 候选
-            ? 阶重变化(空位, 表.top, 表.类型, 基线预处理, 候选预处理)
+          候选 && 候选范围
+            ? 阶重变化(空位, 基线范围, 候选范围)
             : null;
         // 有候选时复用 阶重变化 里已经算好的基态值：同一份 基线分组 原先在这里被
         // 分组按模式 建了两遍（每表每模式两遍），带词库时是实打实的重复开销。
         const 基线值 =
           变化结果?.基线 ??
           估计选重(
-            分组按模式(基线预处理, 空位, 表.top, 表.类型, maxLength),
+            分组按模式(基线范围, 空位, maxLength),
             空位,
             alphabet.length,
           );
@@ -1665,13 +1698,7 @@ function 手动分析面板() {
                   placeholder="空位模式（置空为全选）"
                   值={表.模式}
                   className="min-w-80"
-                  options={range(maxLength + 1).map((阶) => ({
-                    label: `${数字标签(阶)}阶`,
-                    options: combinations(maxLength, 阶).map((空位) => ({
-                      label: 模式名称(空位, maxLength),
-                      value: JSON.stringify(空位),
-                    })),
-                  }))}
+                  options={模式分组选项}
                   设值={(vs) => 写表(表序, { 模式: vs })}
                 />
                 <Flex gap="small" align="center">
@@ -1774,11 +1801,16 @@ function 评分表面板() {
     } as 智能选根配置);
   };
 
-  const 模式选项 = range(maxLength + 1).flatMap((阶) =>
-    combinations(maxLength, 阶).map((空位) => ({
-      label: `${数字标签(阶)}阶 ${模式名称(空位, maxLength)}`,
-      value: JSON.stringify(空位),
-    })),
+  // 只随码长变：别在每次重渲染（每次改表都触发重渲染）时重新枚举 2^码长 个模式
+  const 模式选项 = useMemo(
+    () =>
+      range(maxLength + 1).flatMap((阶) =>
+        combinations(maxLength, 阶).map((空位) => ({
+          label: `${数字标签(阶)}阶 ${模式名称(空位, maxLength)}`,
+          value: JSON.stringify(空位),
+        })),
+      ),
+    [maxLength],
   );
 
   return (
@@ -2374,6 +2406,16 @@ function 智能选根面板() {
   // 字频按「同一个词的多行相加」（唯一实现 汇总字频）：直接 Map 直构是末行取胜，
   // 的/了/和/都 这类高频字的 0 频读法排在后面，整字会被当成 0 频排到最末。
   const 频率表 = useMemo(() => 汇总字频(原始词典), [原始词典]);
+  /** 「字频范围」规则展开时要的：按字频降序排好的单字名单。
+   *  原先写在渲染分支里，这个面板每重渲染一次（搜索跑起来时每个进度消息都会触发）
+   *  就重新 filter + sort 全词表一遍。 */
+  const 字频排名单 = useMemo(
+    () =>
+      [...频率表.entries()]
+        .filter(([w]) => [...w].length === 1)
+        .sort((a, b) => b[1] - a[1]),
+    [频率表],
+  );
   const 笔顺索引 = useMemo(() => {
     const 串到代表 = new Map<string, { 名: string; 串: string; 频: number }>();
     const 名到串 = new Map<string, string>();
@@ -3540,9 +3582,7 @@ function 智能选根面板() {
                     });
                   }
                 } else if (r.类型 === "字频范围") {
-                  const 排名单 = [...频率表.entries()]
-                    .filter(([w]) => [...w].length === 1)
-                    .sort((a, b) => b[1] - a[1]);
+                  const 排名单 = 字频排名单;
                   let 可用数 = 0;
                   for (
                     let k = 起 - 1;

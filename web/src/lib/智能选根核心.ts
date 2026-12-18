@@ -74,12 +74,22 @@ export function 规范表类型(t: { name?: string; type?: string }): 表类型 
   );
 }
 
+/** 是否单字（按 Unicode 码点计，与 `[...词].length === 1` 同义）。
+ *  不走展开运算符：类型过滤在热路径上（逐条 × 逐模式），每次展开都会临时分配一个数组。 */
+function 是单字(名: string): boolean {
+  const n = 名.length;
+  if (n === 1) return true;
+  if (n !== 2) return false;
+  const 首 = 名.charCodeAt(0);
+  return 首 >= 0xd800 && 首 <= 0xdbff; // 代理对 = 一个扩展区汉字
+}
+
 /** 类型判据（唯一实现）：按词的字符数，与统计一 filterRelevant 的 `[...词].length` 判定同义。
  *  字符串入参是为了让「未规范化的原始 yaml 值」也能走同一判据（非法值按一字词处理，报错交给 规范表类型）。 */
 export function 类型含(类型: string, 名: string): boolean {
   const 规 = 类型别名[类型] ?? "single";
   if (规 === "all") return true;
-  const 单字 = [...名].length === 1;
+  const 单字 = 是单字(名);
   return 规 === "multi" ? !单字 : 单字;
 }
 

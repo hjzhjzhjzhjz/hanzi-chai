@@ -108,6 +108,81 @@ function 取选根字库() {
   return { 字符列表, 字形列表 };
 }
 
+/** 自动挑一个「空闲」码当占位码（自动搜索「字根编码」的缺省值，替代原来留空点开始报错）。
+ *  输入：当前方案键盘的 mapping、方案字母表、编码类型（码长）。
+ *  口径：字符串键位安排与逐位安排里的字符串格才算占码（归并目标对象不占）。
+ *  优先选没有任何根用作整码的组合；其次按逐位占用之和最小；并列取字母表顺序靠前的，输出确定。
+ *  码长小（组合数 ≤ 10 万，26²/26³ 都远低于此）时穷举，更大时退化为逐位挑最空的键。 */
+const 挑空闲码 = (
+  mapping: Record<string, any> | undefined,
+  字母表: string,
+  码长: number,
+): string => {
+  const 键列 = [...new Set([...(字母表 || "")])];
+  if (键列.length === 0) return "";
+  const 长 = Math.max(1, Math.floor(码长) || 1);
+  const 位置占用 = Array.from({ length: 长 }, () => new Map<string, number>());
+  const 已用整码 = new Set<string>();
+  for (const v of Object.values(mapping ?? {})) {
+    const 码 =
+      typeof v === "string"
+        ? v
+        : Array.isArray(v)
+          ? v.map((c: any) => (typeof c === "string" ? c : "")).join("")
+          : "";
+    const 字列 = [...码].filter((k) => 键列.includes(k));
+    if (字列.length === 0) continue;
+    if (字列.length >= 长) 已用整码.add(字列.slice(0, 长).join(""));
+    for (let i = 0; i < 长 && i < 字列.length; i++) {
+      const m = 位置占用[i]!;
+      m.set(字列[i]!, (m.get(字列[i]!) ?? 0) + 1);
+    }
+  }
+  const 占用 = (位: number, 键: string) => 位置占用[位]!.get(键) ?? 0;
+  let 候选数 = 1;
+  for (let i = 0; i < 长; i++) {
+    候选数 *= 键列.length;
+    if (候选数 > 100_000) {
+      候选数 = -1;
+      break;
+    }
+  }
+  if (候选数 > 0) {
+    let 最好 = "";
+    let 最好分 = Number.POSITIVE_INFINITY;
+    let 最好已用 = true;
+    const 下标 = Array<number>(长).fill(0);
+    for (;;) {
+      const 组合 = 下标.map((j) => 键列[j]!);
+      const 码 = 组合.join("");
+      const 已用 = 已用整码.has(码);
+      let 分 = 0;
+      for (let i = 0; i < 长; i++) 分 += 占用(i, 组合[i]!);
+      if ((最好已用 && !已用) || (已用 === 最好已用 && 分 < 最好分)) {
+        最好 = 码;
+        最好分 = 分;
+        最好已用 = 已用;
+      }
+      let p = 长 - 1;
+      while (p >= 0) {
+        下标[p] = (下标[p] ?? 0) + 1;
+        if (下标[p]! < 键列.length) break;
+        下标[p] = 0;
+        p--;
+      }
+      if (p < 0) break;
+    }
+    return 最好;
+  }
+  let 码 = "";
+  for (let i = 0; i < 长; i++) {
+    let 键 = 键列[0]!;
+    for (const k of 键列) if (占用(i, k) < 占用(i, 键)) 键 = k;
+    码 += 键;
+  }
+  return 码;
+};
+
 /** 自动搜索参数：随方案 yaml 走，存顶层 `autoselect` 块（键名与页面 state 一一对应，1:1 落盘）。
  *  只放"这次怎么跑"的旋钮；评分表仍在 `statistics.tables`，两者各司其职。 */
 export interface 自动搜索配置 {
@@ -2130,6 +2205,9 @@ function 帕累托曲线({
 
 function 智能选根面板() {
   const 字母表 = useAtomValue(字母表原子);
+  const 编码类型 = useAtomValue(编码类型原子);
+  // 键盘提前到「字根编码」初始化之前读：挑空闲码要看当前方案的 mapping
+  const 键盘 = useAtomValue(键盘原子);
   const 配置 = useAtomValue(配置原子);
   const 设配置 = useSetAtom(配置原子);
   const { 名称映射 } = useAtomValueUnwrapped(全部合法元素原子);
@@ -2185,11 +2263,16 @@ function 智能选根面板() {
   // 带预置归并键位引用（`口 1=人 2`）的根同样参与：它的安排长度和未引用的位都由这一条码决定，
   // 短到装不下要引用的位的那几条码自动落选（所以不必再提示"候选对它不参与"）。
   // 不做「功能相同的码合并成一类」这类智能省略，用户自己决定试哪几个。
-  // 一个字都没配时就是空的：不给缺省值，让用户自己填（留空点「开始」会报错）。
+  // 一个字都没配时自动挑一个空闲码当默认（挑空闲码 见上：没被任何根用作整码、且逐位最空的组合）——
+  // 以前留空让用户自己填、留空点「开始」直接报错，多一道拦路虎；现在打开就能直接搜，想换再改。
   // 「可多个」写在标题里而不是只放 placeholder（2026-10-30）：值会随参数写回方案，下次打开框里就有值，
   // placeholder 只有一个方案的首次曝光窗口，之后再没人看得到——而那恰恰是"想加第二个候选码"的时候。
-  const [字根编码文本, 设字根编码文本] = useState(() =>
-    [
+  const 建议占位码 = useMemo(
+    () => 挑空闲码((键盘 as any)?.mapping, 字母表, 编码类型),
+    [键盘, 字母表, 编码类型],
+  );
+  const [字根编码文本, 设字根编码文本] = useState(() => {
+    const 已配 = [
       ...new Set(
         [
           ...(初始配置.占位安排 ? [初始配置.占位安排] : []),
@@ -2201,8 +2284,9 @@ function 智能选根面板() {
           .map((s) => s.trim())
           .filter(Boolean),
       ),
-    ].join("，"),
-  );
+    ].join("，");
+    return 已配 || 建议占位码;
+  });
   const 码列表 = useMemo(
     () => [...new Set(按分隔拆分(字根编码文本))],
     [字根编码文本],
@@ -2308,7 +2392,6 @@ function 智能选根面板() {
   >([]);
 
   const 表列表 = (配置 as 智能选根配置).statistics?.tables ?? [];
-  const 键盘 = useAtomValue(键盘原子);
   const 起始安排引用 = useRef<键盘配置 | undefined>(undefined);
   const 起始mapping = (键盘 as any).mapping as Record<string, any>;
   // 根身份 = string 键位安排 ∪ 数组逐位安排（键位引用把根从 string 改写成数组，仍是根——
@@ -2918,10 +3001,13 @@ function 智能选根面板() {
     if (运行中) return;
     // 新搜索不受「停止后暂停」影响
     暂停挖掘.current = false;
-    if (!占位安排) {
+    // 输入框被清空时也用自动挑的空闲码兜底并回填，不再拦路报错
+    const 默认占位 = 占位安排 || 建议占位码;
+    if (!默认占位) {
       设错误("请先填字根编码（多个用逗号分隔，第一个是默认）");
       return;
     }
+    if (!占位安排) 设字根编码文本(默认占位);
     const 无效码 = 码列表.find((码) =>
       [...码].some((键) => !字母表.includes(键)),
     );
@@ -3080,7 +3166,7 @@ function 智能选根面板() {
             ? { ...r, 字根: 按分隔拆分(r.字根) }
             : r,
         ),
-        占位安排,
+        占位安排: 默认占位,
         ...(候选编码.length ? { 占位安排候选: 候选编码 } : {}),
         允许加根,
         允许减根,
@@ -3706,7 +3792,7 @@ function 智能选根面板() {
           字根编码（可多个）
           <失焦输入框
             className="w-40! text-center"
-            placeholder="如 qq，逗号分隔"
+            placeholder={`如 ${建议占位码 || "qq"}，逗号分隔`}
             值={字根编码文本}
             设值={设字根编码文本}
           />

@@ -273,7 +273,14 @@ export const AdjustableElementGroup = ({
         $shouldHighlight={from === currentElement}
         className={
           小
-            ? "py-0.5! text-[12.5px] leading-none text-[#4f5b6b]"
+            ? /* 卡片形态下把整体归并的别名做成琥珀色小标签：和灰蓝的码位、黑色的主根
+                 一眼分开，同时 py-0! + leading-[12px]! 让它正好占满 h-3 那一行，不撑高卡片。
+                 选中态沿用 ElementLabelWrapper 的高亮底，不再盖自己的底色。 */
+              `px-1! py-0! text-[11px] leading-[12px]! text-[#b45309] ${
+                from === currentElement
+                  ? ""
+                  : "rounded-[3px]! bg-[#fff3e0]! ring-1 ring-[#ffd591] ring-inset hover:bg-[#ffe8c4]!"
+              }`
             : "text-[0.85em]"
         }
       >
@@ -284,7 +291,11 @@ export const AdjustableElementGroup = ({
           hideTypeNames={displayMode}
           element={from}
           className={
-            !displayMode && isOptional(from) ? "text-[#9d9d9d]" : "text-black"
+            !displayMode && isOptional(from)
+              ? "text-[#9d9d9d]"
+              : 小
+                ? "text-[#b45309]"
+                : "text-black"
           }
         />
       </ElementLabelWrapper>
